@@ -7,7 +7,7 @@ import type { ImageAsset } from "@/content/types";
 
 /**
  * Galería: recortes de 24 px de radio sobre el vacío; las piezas recortadas
- * flotan bajo una luz de estudio neutra. Visor a pantalla completa. Teclado: ← → y Esc.
+ * flotan directamente sobre el negro. Visor a pantalla completa. Teclado: ← → y Esc.
  */
 export function Gallery({ images }: { images: ImageAsset[] }) {
   const [index, setIndex] = useState<number | null>(null);
@@ -31,7 +31,6 @@ export function Gallery({ images }: { images: ImageAsset[] }) {
                 style={{ aspectRatio: img.cutout ? "4 / 3" : img.ratio ? String(img.ratio) : "4 / 3" }}
                 aria-label={`Ampliar imagen: ${img.alt}`}
               >
-                {img.cutout && <span aria-hidden className="halo absolute inset-0 transition-opacity duration-500 group-hover:opacity-100 opacity-70" />}
                 <Image
                   src={img.src}
                   alt={img.alt}
@@ -143,7 +142,6 @@ function Viewer({
           </div>
           <div className="relative flex-1" onClick={onClose}>
             <div className="absolute inset-6 md:inset-x-10 md:inset-y-0">
-              {img.cutout && <div aria-hidden className="halo absolute inset-0" />}
               <Image src={img.src} alt={img.alt} fill sizes="100vw" className={img.cutout ? "object-contain p-6 md:p-16" : "object-contain"} onClick={(e) => e.stopPropagation()} />
             </div>
           </div>

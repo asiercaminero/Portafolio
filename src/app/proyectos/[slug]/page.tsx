@@ -192,7 +192,6 @@ async function ProjectContent({ params }: { params: PageProps<"/proyectos/[slug]
           <Reveal immediate delay={0.2} y={40} className="relative aspect-[5/4] md:col-span-6">
             {lead?.cutout ? (
               <>
-                <div aria-hidden className="halo absolute inset-[-10%]" />
                 <div aria-hidden className="absolute inset-0 opacity-40">
                   <Constellation seed={Number(number) * 7} count={300} motes={24} spread={1.15} />
                 </div>

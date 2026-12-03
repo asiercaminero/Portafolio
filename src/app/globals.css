@@ -155,23 +155,6 @@
     background-size: 100% 1px;
   }
 
-  /* Luz de estudio: un foco blanco muy tenue y un reflejo en el suelo que separan
-     las piezas negras del vacío. Sin color y sin panel. */
-  .halo {
-    background: radial-gradient(ellipse 48% 42% at 50% 46%, rgb(255 255 255 / 0.11), rgb(255 255 255 / 0.04) 55%, transparent 78%);
-  }
-  .halo::after {
-    content: "";
-    position: absolute;
-    left: 22%;
-    right: 22%;
-    bottom: 12%;
-    height: 9%;
-    border-radius: 50%;
-    background: radial-gradient(closest-side, rgb(255 255 255 / 0.16), transparent);
-    filter: blur(6px);
-  }
-
   /* Banda infinita */
   .marquee-track {
     animation: marquee var(--marquee-speed, 40s) linear infinite;

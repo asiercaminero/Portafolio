@@ -51,10 +51,10 @@ Desviación: el texto va en peso 300 en lugar de 200 para que se lea bien sobre 
 | Componente | Descripción |
 |---|---|
 | `SiteHeader` | Transparente sobre el vacío; se oculta al bajar y vuelve al subir. Logotipo con triángulo violeta → verde, enlaces en ceniza y botón violeta «Contacto». |
-| `ProjectFeature` | Dos columnas alternas. Las fotos recortadas flotan bajo una luz de estudio neutra, con partículas tenues detrás, siguen el scroll y se inclinan hacia el cursor. Nombre gigante, subtítulo, resumen y tres datos. |
+| `ProjectFeature` | Dos columnas alternas. Las fotos recortadas flotan directamente sobre el negro, con partículas tenues detrás, siguen el scroll y se inclinan hacia el cursor. Nombre gigante, subtítulo, resumen y tres datos. |
 | `ProjectIndex` | Nombres gigantes; al pasar el ratón, los demás se apagan y la pieza aparece junto al cursor. |
 | `StatRow` / `AwardList` | Cifras con contador y concursos con el premio en ámbar. |
-| `Gallery` | Imágenes con 24 px de radio; los recortes, bajo luz neutra. Visor a pantalla completa. |
+| `Gallery` | Imágenes con 24 px de radio; los recortes, directamente sobre negro. Visor a pantalla completa. |
 | `Constellation` | Nube de triángulos que se forma al cargar, gira despacio y se aparta del cursor. |
 
 ## 5. Movimiento
@@ -63,4 +63,4 @@ Titulares que aparecen palabra a palabra, apariciones con desenfoque, contadores
 
 ## 6. Imágenes
 
-Solo material real. Las piezas recortadas nunca se colocan sobre paneles: flotan bajo una luz de estudio neutra, sin color. Sin fotografía, se muestra solo la nube de partículas.
+Solo material real. Las piezas recortadas nunca se colocan sobre paneles: flotan directamente sobre el negro, sin luces ni reflejos añadidos. Sin fotografía, se muestra solo la nube de partículas.

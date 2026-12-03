@@ -121,7 +121,7 @@ Mientras esté todo vacío, no se muestra nada.
 
 Lo mismo funciona en `public/images/awards/making-cities-2030/` y `public/images/awards/youlead/`.
 
-Mientras un proyecto no tenga fotografía, en la portada se muestra solo la nube de partículas (nunca una foto inventada) y la galería no aparece. Las fotos recortadas con fondo transparente se marcan con `cutout: true` y flotan bajo una luz de estudio neutra.
+Mientras un proyecto no tenga fotografía, en la portada se muestra solo la nube de partículas (nunca una foto inventada) y la galería no aparece. Las fotos recortadas con fondo transparente se marcan con `cutout: true` y flotan directamente sobre el fondo negro.
 
 ### Vídeos
 - **Archivo propio**: copia el `.mp4` o `.webm` en `public/videos/fpv/<slug>/` (por ejemplo `public/videos/fpv/fpv-drone-02/vuelo-montana.mp4`). Aparece automáticamente en el proyecto. Comprime los vídeos antes (idealmente menos de 20 MB).
