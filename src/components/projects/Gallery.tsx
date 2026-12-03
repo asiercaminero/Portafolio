@@ -6,8 +6,8 @@ import { AnimatePresence, motion } from "motion/react";
 import type { ImageAsset } from "@/content/types";
 
 /**
- * Galería: marcos rectos, sin tarjeta, pie de foto en texto pequeño.
- * Visor a pantalla completa sobre negro absoluto. Teclado: ← → y Esc.
+ * Galería: recortes de 24 px de radio sobre el vacío; las piezas recortadas
+ * flotan sobre un halo violeta. Visor a pantalla completa. Teclado: ← → y Esc.
  */
 export function Gallery({ images }: { images: ImageAsset[] }) {
   const [index, setIndex] = useState<number | null>(null);
@@ -17,7 +17,7 @@ export function Gallery({ images }: { images: ImageAsset[] }) {
 
   return (
     <>
-      <ul className="grid gap-10">
+      <ul className="grid gap-x-8 gap-y-12 sm:grid-cols-2">
         {images.map((img, i) => (
           <li key={img.src}>
             <figure>
@@ -27,16 +27,24 @@ export function Gallery({ images }: { images: ImageAsset[] }) {
                 }}
                 type="button"
                 onClick={() => setIndex(i)}
-                className="relative block w-full overflow-hidden border border-calibration-gray bg-lab-white"
-                style={{ aspectRatio: img.ratio ? String(img.ratio) : "4 / 3" }}
+                className={`group relative block w-full overflow-hidden rounded-[24px] ${img.cutout ? "" : "bg-bone/5"}`}
+                style={{ aspectRatio: img.cutout ? "4 / 3" : img.ratio ? String(img.ratio) : "4 / 3" }}
                 aria-label={`Ampliar imagen: ${img.alt}`}
               >
-                <Image src={img.src} alt={img.alt} fill sizes="(min-width: 768px) 75vw, 100vw" className={img.cutout ? "object-contain p-6 md:p-10" : "object-contain"} loading="lazy" />
+                {img.cutout && <span aria-hidden className="halo absolute inset-0 transition-opacity duration-500 group-hover:opacity-100 opacity-70" />}
+                <Image
+                  src={img.src}
+                  alt={img.alt}
+                  fill
+                  sizes="(min-width: 640px) 45vw, 100vw"
+                  className={`transition-transform duration-700 ease-[var(--ease-out-soft)] group-hover:scale-[1.04] ${img.cutout ? "object-contain p-6" : "object-cover"}`}
+                  loading="lazy"
+                />
               </button>
               {(img.caption || img.credit) && (
-                <figcaption className="mt-4 flex flex-wrap justify-between gap-x-6 gap-y-2">
-                  {img.caption && <span className="t-body">{img.caption}</span>}
-                  {img.credit && <span className="t-nav text-machine-gray">{img.credit}</span>}
+                <figcaption className="mt-4 grid gap-1">
+                  {img.caption && <span className="t-small text-mist">{img.caption}</span>}
+                  {img.credit && <span className="t-label text-ash">{img.credit}</span>}
                 </figcaption>
               )}
             </figure>
@@ -98,7 +106,7 @@ function Viewer({
   }, [open, go, onClose]);
 
   const img = index !== null ? images[index] : null;
-  const control = "t-nav text-lab-white underline-control";
+  const control = "t-nav link-ghost text-mist hover:text-bone";
 
   return (
     <AnimatePresence>
@@ -107,14 +115,14 @@ function Viewer({
           role="dialog"
           aria-modal="true"
           aria-label="Visor de imágenes"
-          className="media fixed inset-0 z-[70] flex flex-col bg-absolute-black text-lab-white"
+          className="fixed inset-0 z-[95] flex flex-col bg-void text-bone"
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           exit={{ opacity: 0 }}
           transition={{ duration: 0.2 }}
         >
-          <div className="flex h-[72px] items-center justify-between px-5 md:h-[98px] md:px-10">
-            <p className="t-nav tabular-nums text-calibration-gray" aria-live="polite">
+          <div className="flex h-[76px] items-center justify-between px-6 md:h-[88px] md:px-10">
+            <p className="t-label tabular-nums text-spark" aria-live="polite">
               {String(index! + 1).padStart(2, "0")} / {String(count).padStart(2, "0")}
             </p>
             <div className="flex items-center gap-8">
@@ -134,13 +142,14 @@ function Viewer({
             </div>
           </div>
           <div className="relative flex-1" onClick={onClose}>
-            <div className={`absolute inset-5 md:inset-x-10 md:inset-y-0 ${img.cutout ? "bg-lab-white" : ""}`}>
-              <Image src={img.src} alt={img.alt} fill sizes="100vw" className={img.cutout ? "object-contain p-6 md:p-12" : "object-contain"} onClick={(e) => e.stopPropagation()} />
+            <div className="absolute inset-6 md:inset-x-10 md:inset-y-0">
+              {img.cutout && <div aria-hidden className="halo absolute inset-0" />}
+              <Image src={img.src} alt={img.alt} fill sizes="100vw" className={img.cutout ? "object-contain p-6 md:p-16" : "object-contain"} onClick={(e) => e.stopPropagation()} />
             </div>
           </div>
-          <div className="min-h-20 px-5 py-6 md:px-10">
-            {img.caption && <p className="t-body-lg">{img.caption}</p>}
-            {img.credit && <p className="t-nav mt-2 text-calibration-gray">{img.credit}</p>}
+          <div className="min-h-20 px-6 py-6 md:px-10">
+            {img.caption && <p className="t-body text-mist">{img.caption}</p>}
+            {img.credit && <p className="t-label mt-2 text-ash">{img.credit}</p>}
           </div>
         </motion.div>
       )}

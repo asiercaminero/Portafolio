@@ -2,10 +2,14 @@
 
 import { motion } from "motion/react";
 
-/** Entrada sobria entre páginas: solo opacidad. */
+/** Entrada entre páginas: el contenido sube desde el vacío. */
 export default function Template({ children }: { children: React.ReactNode }) {
   return (
-    <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ duration: 0.4, ease: [0.22, 1, 0.36, 1] }}>
+    <motion.div
+      initial={{ opacity: 0, y: 24 }}
+      animate={{ opacity: 1, y: 0 }}
+      transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
+    >
       {children}
     </motion.div>
   );

@@ -121,7 +121,7 @@ Mientras esté todo vacío, no se muestra nada.
 
 Lo mismo funciona en `public/images/awards/making-cities-2030/` y `public/images/awards/youlead/`.
 
-Mientras un proyecto no tenga fotografía, su capítulo de la portada queda en negro con el número del proyecto (nunca una foto inventada) y la galería no se muestra. Cuando añadas `portada.webp`, la foto ocupará el capítulo a sangre.
+Mientras un proyecto no tenga fotografía, en la portada se muestra solo la nube de partículas (nunca una foto inventada) y la galería no aparece. Las fotos recortadas con fondo transparente se marcan con `cutout: true` y flotan sobre un halo violeta.
 
 ### Vídeos
 - **Archivo propio**: copia el `.mp4` o `.webm` en `public/videos/fpv/<slug>/` (por ejemplo `public/videos/fpv/fpv-drone-02/vuelo-montana.mp4`). Aparece automáticamente en el proyecto. Comprime los vídeos antes (idealmente menos de 20 MB).
@@ -167,9 +167,10 @@ El portafolio se centra en proyectos y concursos. No hay página «Sobre mí» n
 
 ## 12. Colores y tipografías
 
-- **Colores**: variables al principio de `src/app/globals.css`. Blanco laboratorio `#ffffff`, negro Figure `#0c0c0c`, negro absoluto `#000000` (capítulos a sangre), gris máquina `#6d6d6d` y gris calibración `#cecece` (reglas de 1 px). Una sección con la clase `media` pasa a fondo negro con texto blanco.
-- **Tipografía**: Space Grotesk (sustituto de PP Neue Machina, variable `--font-machina-sub`) en peso 400 y mayúsculas para titulares, cifras y navegación; Inter (sustituto de Neue Haas Grotesk, variable `--font-haas`) para el texto y los botones. Clases de la escala: `t-display`, `t-stat`, `t-media`, `t-nav`, `t-heading`, `t-body-lg`, `t-body`, `t-button`.
-- Solo hay tema claro.
+- **Colores**: variables al principio de `src/app/globals.css`. Negro absoluto `#000000` (todo el fondo), blanco `#ffffff` (texto), ceniza `#9a9a9a` y niebla `#bdbdbd` (texto secundario), violeta `#8052ff` (solo el botón principal), ámbar `#ffb829` (etiquetas y cifras destacadas) y verde `#15846e` (logotipo). Sin bordes, tarjetas ni sombras.
+- **Tipografía**: una sola familia, Geist (sustituto de PP Neue Montreal, variable `--font-montreal`): 400 para titulares con interletraje negativo, 300 para el texto y 500–600 para navegación y etiquetas. Clases: `t-display`, `t-heading-lg`, `t-heading`, `t-subheading`, `t-title`, `t-body`, `t-small`, `t-label`, `t-nav`.
+- **Movimiento**: nube de partículas en `src/components/fx/Constellation.tsx` y efectos (titulares por palabras, contadores, piezas flotantes, bandas) en `src/components/fx/Interactive.tsx`. Todo se detiene con «reducir movimiento».
+- Solo hay tema oscuro.
 
 Consulta `DESIGN.md` para el sistema visual completo.
 

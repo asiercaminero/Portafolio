@@ -6,12 +6,14 @@ import { Suspense, type ReactNode } from "react";
 import { categories, chronological, getProject, projectNumber, projects } from "@/content/projects";
 import { getAward } from "@/content/achievements";
 import { projectMedia } from "@/lib/media";
-import { ExternalLinks, FactRows, Frame, Label, RuledList } from "@/components/ui/primitives";
+import { ExternalLinks, Facts, Frame, GhostLink, Label, SparkList } from "@/components/ui/primitives";
 import { Reveal } from "@/components/ui/Reveal";
+import { Constellation } from "@/components/fx/Constellation";
+import { FloatingPiece, SplitReveal } from "@/components/fx/Interactive";
 import { Gallery } from "@/components/projects/Gallery";
 import { VideoGallery } from "@/components/projects/VideoGallery";
-import { AwardRows } from "@/components/projects/AwardRows";
-import { DroneComparison, EnergySteps, FpvEquipment, RobotModes } from "@/components/projects/ProjectModules";
+import { AwardList } from "@/components/projects/AwardList";
+import { DroneComparison, EnergySteps, FpvEquipment, RobotModes, Steps } from "@/components/projects/ProjectModules";
 
 export function generateStaticParams() {
   return projects.map((p) => ({ slug: p.slug }));
@@ -73,13 +75,13 @@ async function ProjectContent({ params }: { params: PageProps<"/proyectos/[slug]
       content: (
         <>
           {s.body && (
-            <div className="flow t-body-lg max-w-[40rem] text-pretty">
+            <div className="flow t-body max-w-[40rem] text-mist text-pretty">
               {s.body.map((p) => (
                 <p key={p}>{p}</p>
               ))}
             </div>
           )}
-          {s.list && <RuledList items={s.list} className={s.body ? "mt-6" : ""} />}
+          {s.list && <SparkList items={s.list} className={s.body ? "mt-8" : ""} />}
         </>
       ),
     }),
@@ -93,7 +95,7 @@ async function ProjectContent({ params }: { params: PageProps<"/proyectos/[slug]
       id: "aportacion",
       title: "Mi aportación",
       content: (
-        <div className="flow t-body-lg max-w-[40rem] text-pretty">
+        <div className="flow t-body max-w-[40rem] text-mist text-pretty">
           {project.contribution.map((p) => (
             <p key={p}>{p}</p>
           ))}
@@ -105,19 +107,7 @@ async function ProjectContent({ params }: { params: PageProps<"/proyectos/[slug]
     blocks.push({
       id: "proceso",
       title: "Proceso",
-      content: (
-        <ol className="border-b border-calibration-gray">
-          {project.process.map((s, i) => (
-            <li key={s.title} className="grid gap-2 border-t border-calibration-gray py-5 sm:grid-cols-[64px_1fr] sm:gap-6">
-              <span className="t-nav tabular-nums text-machine-gray">{String(i + 1).padStart(2, "0")}</span>
-              <div>
-                <p className="t-heading">{s.title}</p>
-                {s.text && <p className="t-body mt-2 text-machine-gray">{s.text}</p>}
-              </div>
-            </li>
-          ))}
-        </ol>
-      ),
+      content: <Steps items={project.process} />,
     });
 
   if (project.challenges?.length)
@@ -125,7 +115,7 @@ async function ProjectContent({ params }: { params: PageProps<"/proyectos/[slug]
       id: "dificultades",
       title: "Dificultades",
       content: (
-        <div className="flow t-body-lg max-w-[40rem] text-pretty">
+        <div className="flow t-body max-w-[40rem] text-mist text-pretty">
           {project.challenges.map((c) => (
             <p key={c}>{c}</p>
           ))}
@@ -134,14 +124,14 @@ async function ProjectContent({ params }: { params: PageProps<"/proyectos/[slug]
     });
 
   if (project.learnings?.length)
-    blocks.push({ id: "aprendizajes", title: "Aprendizajes", content: <RuledList items={project.learnings} /> });
+    blocks.push({ id: "aprendizajes", title: "Aprendizajes", content: <SparkList items={project.learnings} /> });
 
   if (modules.includes("drone-evolution"))
     blocks.push({ id: "evolucion", title: "De un dron al siguiente", content: <DroneComparison current={project.slug} /> });
   if (modules.includes("fpv-equipment")) blocks.push({ id: "equipo", title: "Equipo de vuelo", content: <FpvEquipment /> });
 
   if (awards.length)
-    blocks.push({ id: "reconocimientos", title: "Reconocimientos, en equipo", content: <AwardRows awards={awards} /> });
+    blocks.push({ id: "reconocimientos", title: "Reconocimientos, en equipo", content: <AwardList awards={awards} /> });
 
   if (gallery.length)
     blocks.push({
@@ -158,13 +148,13 @@ async function ProjectContent({ params }: { params: PageProps<"/proyectos/[slug]
     content: (
       <div className="grid gap-10 sm:grid-cols-2">
         <div>
-          <Label>Aplicadas</Label>
-          <RuledList items={project.skills} className="mt-4" />
+          <Label tone="ash">Aplicadas</Label>
+          <SparkList items={project.skills} className="mt-6" />
         </div>
         {project.technologies?.length ? (
           <div>
-            <Label>Tecnologías y herramientas</Label>
-            <RuledList items={project.technologies} className="mt-4" />
+            <Label tone="ash">Tecnologías y herramientas</Label>
+            <SparkList items={project.technologies} className="mt-6" />
           </div>
         ) : null}
       </div>
@@ -175,94 +165,118 @@ async function ProjectContent({ params }: { params: PageProps<"/proyectos/[slug]
 
   return (
     <article>
-      {/* Apertura: material a la izquierda, título a la derecha */}
-      <header className="grid md:min-h-[100svh] md:grid-cols-2">
-        {lead ? (
-          <figure className="relative h-[52svh] min-h-[340px] overflow-hidden bg-lab-white md:h-auto">
-            <Image src={lead.src} alt={lead.alt} fill priority sizes="(min-width: 768px) 50vw, 100vw" className={lead.cutout ? "object-contain px-5 pb-16 pt-24 md:px-10 md:pb-24 md:pt-[140px]" : "object-cover"} />
-            {lead.caption && (
-              <figcaption className="t-nav absolute bottom-5 left-5 right-5 text-machine-gray md:bottom-10 md:left-10">
-                {lead.caption}
-              </figcaption>
-            )}
-          </figure>
-        ) : (
-          <div className="media relative h-[52svh] min-h-[340px] bg-surface text-ink md:h-auto">
-            <p aria-hidden className="t-display absolute bottom-5 left-5 tabular-nums md:bottom-10 md:left-10">
-              {number}
-            </p>
+      {/* Apertura: texto a la izquierda, pieza flotando a la derecha */}
+      <header className="relative overflow-hidden">
+        <Frame className="grid min-h-[100svh] items-center gap-10 pb-16 pt-32 md:grid-cols-12 md:pb-20">
+          <div className="relative z-10 md:col-span-6">
+            <Reveal immediate y={12}>
+              <GhostLink href="/proyectos">← Proyectos</GhostLink>
+              <Label className="mt-10">
+                {number} / {total} · {categories[project.category]} · {project.dateLabel}
+              </Label>
+            </Reveal>
+            <h1 className="t-display mt-6 break-words">
+              <SplitReveal text={project.title} immediate delay={0.1} stagger={0.05} />
+            </h1>
+            <Reveal immediate delay={0.35}>
+              {project.subtitle && <p className="t-title mt-6 max-w-[28rem] text-mist text-balance">{project.subtitle}</p>}
+              <p className="t-body mt-6 max-w-[30rem] text-ash text-pretty">{project.tagline}</p>
+              <p className="t-label mt-8 text-ash">
+                {project.type} · {project.status}
+              </p>
+            </Reveal>
           </div>
-        )}
 
-        <div className="flex flex-col justify-end px-5 pb-14 pt-10 md:px-10 md:pb-20 md:pt-[140px]">
-          <Reveal immediate>
-            <Link href="/proyectos" className="t-nav text-machine-gray hover:text-figure-black">
-              ← Proyectos
-            </Link>
-            <p className="t-nav mt-10 flex flex-wrap gap-x-5 gap-y-2 text-machine-gray">
-              <span className="tabular-nums text-figure-black">
-                {number} / {total}
-              </span>
-              <span>{categories[project.category]}</span>
-              <span>{project.dateLabel}</span>
-            </p>
-            <h1 className="t-display mt-8 text-[clamp(48px,6.4vw,104px)] text-balance">{project.title}</h1>
-            {project.subtitle && <p className="t-nav mt-5 text-machine-gray">{project.subtitle}</p>}
-            <p className="t-body mt-8 max-w-[30rem] text-pretty">{project.tagline}</p>
-            <p className="t-nav mt-8 text-machine-gray">
-              {project.type} · {project.status}
-            </p>
+          <Reveal immediate delay={0.2} y={40} className="relative aspect-[5/4] md:col-span-6">
+            {lead?.cutout ? (
+              <>
+                <div aria-hidden className="halo absolute inset-[-10%]" />
+                <div aria-hidden className="absolute inset-0 opacity-80">
+                  <Constellation seed={Number(number) * 7} count={520} motes={30} spread={1.05} />
+                </div>
+                <FloatingPiece className="absolute inset-[4%]" range={40}>
+                  <Image src={lead.src} alt={lead.alt} fill priority sizes="(min-width: 768px) 50vw, 100vw" className="object-contain" />
+                </FloatingPiece>
+              </>
+            ) : lead ? (
+              <figure className="absolute inset-0">
+                <div className="relative h-full w-full overflow-hidden rounded-[24px]">
+                  <Image src={lead.src} alt={lead.alt} fill priority sizes="(min-width: 768px) 50vw, 100vw" className="object-cover" />
+                </div>
+                {lead.caption && <figcaption className="t-small mt-4 text-ash">{lead.caption}</figcaption>}
+              </figure>
+            ) : (
+              <div aria-hidden className="absolute inset-0">
+                <Constellation seed={Number(number) * 7} count={1000} motes={50} />
+              </div>
+            )}
           </Reveal>
-        </div>
+        </Frame>
       </header>
 
       {/* Resumen y ficha */}
-      <section aria-label="Resumen" className="border-t border-calibration-gray">
-        <Frame className="grid gap-12 py-20 md:grid-cols-12 md:gap-10 md:py-28">
-          <Label className="md:col-span-3">Resumen</Label>
-          <div className="flow t-body-lg max-w-[40rem] text-pretty md:col-span-5">
-            {project.description.map((p) => (
-              <p key={p}>{p}</p>
-            ))}
+      <section aria-label="Resumen" className="py-20 md:py-28">
+        <Frame className="grid gap-14 md:grid-cols-12 md:gap-10">
+          <div className="md:col-span-8">
+            <Label>Resumen</Label>
+            <Reveal className="mt-8">
+              <p className="t-subheading text-pretty">{project.description[0]}</p>
+              {project.description.length > 1 && (
+                <div className="flow t-body mt-8 max-w-[40rem] text-mist text-pretty">
+                  {project.description.slice(1).map((p) => (
+                    <p key={p}>{p}</p>
+                  ))}
+                </div>
+              )}
+            </Reveal>
           </div>
-          {project.facts && <FactRows facts={project.facts} className="md:col-span-4" />}
+          {project.facts && (
+            <Reveal className="md:col-span-12" delay={0.1}>
+              <Facts facts={project.facts} columns={3} className="mt-6" />
+            </Reveal>
+          )}
         </Frame>
       </section>
 
       {/* Documentación por bloques */}
       {blocks.map((b, i) => (
-        <section key={b.id} id={b.id} aria-labelledby={`${b.id}-t`} className="border-t border-calibration-gray">
-          <Frame className="grid gap-8 py-16 md:grid-cols-12 md:gap-10 md:py-20">
-            <div className="md:col-span-3">
-              <p className="t-nav tabular-nums text-machine-gray">{String(i + 1).padStart(2, "0")}</p>
+        <section key={b.id} id={b.id} aria-labelledby={`${b.id}-t`} className="scroll-mt-24 py-16 md:py-24">
+          <Frame className="grid gap-10 md:grid-cols-12 md:gap-10">
+            <div className="md:col-span-4">
+              <p className="t-label tabular-nums text-spark">{String(i + 1).padStart(2, "0")}</p>
               <h2 id={`${b.id}-t`} className="t-heading mt-4 text-balance">
-                {b.title}
+                <SplitReveal text={b.title} />
               </h2>
             </div>
-            <div className="min-w-0 md:col-span-9">{b.content}</div>
+            <Reveal className="min-w-0 md:col-span-8 md:pt-2" delay={0.1}>
+              {b.content}
+            </Reveal>
           </Frame>
         </section>
       ))}
 
       {/* Anterior / siguiente */}
-      <nav aria-label="Navegación entre proyectos" className="grid border-t border-calibration-gray md:grid-cols-2">
-        {prev ? (
-          <Link href={`/proyectos/${prev.slug}`} className="group px-5 py-12 md:border-r md:border-calibration-gray md:px-10 md:py-16">
-            <span className="t-nav text-machine-gray">← Anterior · {projectNumber(prev.slug)}</span>
-            <span className="t-media mt-4 block group-hover:text-machine-gray">{prev.title}</span>
-          </Link>
-        ) : (
-          <span className="hidden md:block md:border-r md:border-calibration-gray" />
-        )}
-        {next && (
-          <Link
-            href={`/proyectos/${next.slug}`}
-            className="group border-t border-calibration-gray px-5 py-12 text-right md:border-t-0 md:px-10 md:py-16"
-          >
-            <span className="t-nav text-machine-gray">Siguiente · {projectNumber(next.slug)} →</span>
-            <span className="t-media mt-4 block group-hover:text-machine-gray">{next.title}</span>
-          </Link>
-        )}
+      <nav aria-label="Navegación entre proyectos" className="py-20 md:py-28">
+        <Frame className="grid gap-12 md:grid-cols-2">
+          {prev ? (
+            <Link href={`/proyectos/${prev.slug}`} className="group block">
+              <span className="t-label text-ash">← Anterior · {projectNumber(prev.slug)}</span>
+              <span className="t-heading-lg mt-4 block transition-[color,transform] duration-500 group-hover:-translate-x-2 group-hover:text-mist">
+                {prev.title}
+              </span>
+            </Link>
+          ) : (
+            <span className="hidden md:block" />
+          )}
+          {next && (
+            <Link href={`/proyectos/${next.slug}`} className="group block md:text-right">
+              <span className="t-label text-ash">Siguiente · {projectNumber(next.slug)} →</span>
+              <span className="t-heading-lg mt-4 block transition-[color,transform] duration-500 group-hover:translate-x-2 group-hover:text-mist">
+                {next.title}
+              </span>
+            </Link>
+          )}
+        </Frame>
       </nav>
     </article>
   );

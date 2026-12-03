@@ -1,59 +1,66 @@
-# Sistema de diseño · referencia FigureAI
+# Sistema de diseño · referencia Dala
 
-El portafolio se plantea como **un catálogo de laboratorio**: amplios campos blancos, texto negro exacto y capítulos negros a sangre. Todo sale de una sola referencia (FigureAI) y no se mezcla con sistemas anteriores. No hay ilustraciones generativas, colores saturados, degradados ni sombras.
+El portafolio es **un escenario negro**: texto blanco flotando en el vacío, un único violeta para la acción principal, chispas ámbar para las etiquetas y una nube de triángulos de colores como imagen de marca. No hay bordes, tarjetas ni sombras: la jerarquía la dan la escala y el espacio.
 
-## 1. Color
+## 1. Orden del contenido
+
+Primero el trabajo y los logros; lo personal, casi al final.
+
+1. Apertura: «Proyectos que vuelan, ruedan y compiten», sin datos personales.
+2. Banda con los nombres de los proyectos.
+3. Proyectos (del más reciente al más antiguo), en zigzag.
+4. Logros: cifras con contador y los dos concursos.
+5. Herramientas aplicadas en proyectos.
+6. Sobre mí: un párrafo, la formación actual y los idiomas.
+7. Contacto.
+
+## 2. Color
 
 | Nombre | Valor | Uso |
 |---|---|---|
-| Blanco laboratorio | `#ffffff` | Lienzo, superficies claras, texto sobre negro |
-| Negro Figure | `#0c0c0c` | Texto, botón relleno, controles subrayados |
-| Negro absoluto | `#000000` | Capítulos de proyecto a sangre y paneles de apertura sin foto |
-| Gris máquina | `#6d6d6d` | Cifras técnicas, etiquetas, metadatos y navegación inactiva |
-| Gris calibración | `#cecece` | Reglas de 1 px y separadores de navegación |
+| Vacío | `#000000` | Fondo de todas las secciones |
+| Hueso | `#ffffff` | Titulares y texto principal |
+| Ceniza | `#9a9a9a` | Navegación inactiva, etiquetas secundarias |
+| Niebla | `#bdbdbd` | Texto de apoyo |
+| Iris | `#8052ff` | Solo el botón principal de cada vista y el halo de las piezas |
+| Chispa | `#ffb829` | Etiquetas, números de paso y premios |
+| Verde | `#15846e` | Final del degradado del logotipo |
 
-Dentro de un capítulo negro (`.media`), los metadatos pasan a gris calibración y las reglas a gris máquina. Nunca se usa gris máquina para texto largo sobre negro.
+Partículas: violeta, ámbar, verde azulado, magenta y azul.
 
-## 2. Tipografía
+## 3. Tipografía
 
-| Clase | Familia | Tamaño / interlineado | Uso |
-|---|---|---|---|
-| `t-display` | Space Grotesk 400, mayúsculas | 122 px / 1, −1,22 px | Nombre de la portada y títulos de página |
-| `t-stat` | Space Grotesk 400 | 52 px / 1,11 | Cifras del raíl técnico y títulos de sección |
-| `t-media` | Space Grotesk 400, mayúsculas | 28 px / 1,11 | Títulos sobre capítulos negros y filas destacadas |
-| `t-nav` | Space Grotesk 400, mayúsculas | 14 px / 1, +0,28 px | Navegación, etiquetas y fechas |
-| `t-heading` | Inter 400 | 22 px / 1,1 | Encabezados editoriales en minúscula |
-| `t-body-lg` | Inter 400 | 17 px / 1,6 | Párrafos explicativos |
-| `t-body` | Inter 400 | 16 px / 1,5 | Texto general |
-| `t-button` | Inter 500 | 14 px / 1,2 | Botones y controles subrayados |
+Una sola familia: **Geist** (sustituto de PP Neue Montreal). Los titulares van siempre en 400 con interletraje negativo; nunca en negrita.
 
-Space Grotesk sustituye a PP Neue Machina e Inter a Neue Haas Grotesk. Nunca se usa negrita en los titulares.
+| Clase | Tamaño / interlineado | Uso |
+|---|---|---|
+| `t-display` | 56–120 px / 0,92, −0,045 em | Apertura y nombres de proyecto |
+| `t-heading-lg` | 44–78 px / 1, −0,04 em | Títulos de sección, premios |
+| `t-heading` | 32–48 px / 1,08 | Títulos de bloque |
+| `t-subheading` | 26–36 px / 1,15 | Entradillas y nombres en listas |
+| `t-title` | 22–27 px / 1,15 | Subtítulos y valores |
+| `t-body` | 18 px / 1,55, peso 300 | Texto |
+| `t-small` | 15 px / 1,5, peso 300 | Notas |
+| `t-label` | 12 px, 600, mayúsculas | Etiquetas ámbar o ceniza |
+| `t-nav` | 13 px, 500, mayúsculas | Navegación y botones |
 
-## 3. Formas y ritmo
-
-- Botón: negro, **24 px de radio**, 32 px de relleno lateral, sin relleno vertical. Al pasar el ratón se vacía.
-- Control secundario: solo texto con un subrayado de 1 px.
-- Imágenes, capítulos e inputs: **0 px** de radio. Sin tarjetas flotantes.
-- Campos de formulario: transparentes, con una sola línea negra inferior.
-- Ritmo base de 4 px; 20 px entre elementos, 32 px de relleno y 40 px entre grupos.
+Desviación: el texto va en peso 300 en lugar de 200 para que se lea bien sobre negro.
 
 ## 4. Componentes
 
 | Componente | Descripción |
 |---|---|
-| `SiteHeader` | 98 px de alto, blanco translúcido con desenfoque de 16 px. Nombre a la izquierda y seis enlaces técnicos separados por reglas de 1 px. En móvil, botón «Menú». |
-| Hero | Pieza real del proyecto (modelo del badén de Electrobump) sobre blanco a la izquierda y nombre a 122 px a la derecha, con texto de 16 px debajo. |
-| `SpecRail` | Seis filas alineadas a la derecha: cifra en Machina gris y etiqueta pequeña, separadas por reglas de 1 px. Solo cifras reales. |
-| `ProjectChapter` | Capítulo a sangre. Con fotografía recortada (fondo transparente), la pieza se presenta sobre blanco a la derecha y el texto a la izquierda, como en un catálogo. Con fotografía completa, la foto ocupa un capítulo negro. Sin fotografía, queda en negro con el número del proyecto. |
-| `AwardRows` | Concursos como filas de especificación: año y lugar, nombre del concurso y premio alineado a la derecha. |
-| `ContactSection` | Correo como control subrayado y formulario mínimo que abre la aplicación de correo. |
-| Pie | Matriz de navegación: secciones, proyectos y contacto en grupos separados 40 px. |
+| `SiteHeader` | Transparente sobre el vacío; se oculta al bajar y vuelve al subir. Logotipo con triángulo violeta → verde, enlaces en ceniza y botón violeta «Contacto». |
+| `ProjectFeature` | Dos columnas alternas. Las fotos recortadas flotan sobre un halo violeta y una nube de partículas, siguen el scroll y se inclinan hacia el cursor. Nombre gigante, subtítulo, resumen y tres datos. |
+| `ProjectIndex` | Nombres gigantes; al pasar el ratón, los demás se apagan y la pieza aparece junto al cursor. |
+| `StatRow` / `AwardList` | Cifras con contador y concursos con el premio en ámbar. |
+| `Gallery` | Imágenes con 24 px de radio; los recortes, sobre halo. Visor a pantalla completa. |
+| `Constellation` | Nube de triángulos que se forma al cargar, gira despacio y se aparta del cursor. |
 
-## 5. Imágenes
+## 5. Movimiento
 
-La fotografía es el sistema gráfico principal y funciona como prueba, no como decoración. Solo se usa material real: los drones y el robot se muestran con sus fotos recortadas sobre blanco (`cutout: true` en el contenido), también en el visor; un proyecto sin fotos queda en negro. Nunca se inventan imágenes.
+Titulares que aparecen palabra a palabra, apariciones con desenfoque, contadores, bandas infinitas, piezas flotantes con parallax, párrafo que se ilumina con el scroll, barra violeta de progreso y transición entre páginas. Todo se desactiva con «reducir movimiento».
 
-## 6. Movimiento y accesibilidad
+## 6. Imágenes
 
-- Motion: aparición con opacidad y 12 px, y transición de opacidad entre páginas. Todo se desactiva con «reducir movimiento».
-- HTML semántico, enlace «Saltar al contenido», foco visible de 1 px y navegación completa por teclado.
+Solo material real. Las piezas recortadas nunca se colocan sobre paneles: flotan sobre el halo. Sin fotografía, se muestra solo la nube de partículas.

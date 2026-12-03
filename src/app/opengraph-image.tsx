@@ -16,19 +16,19 @@ export default function OpengraphImage() {
           flexDirection: "column",
           justifyContent: "space-between",
           padding: 72,
-          background: "#ffffff",
-          color: "#0c0c0c",
+          background: "#000000",
+          color: "#ffffff",
         }}
       >
-        <div style={{ display: "flex", justifyContent: "space-between", fontSize: 22, letterSpacing: 3, color: "#6d6d6d" }}>
+        <div style={{ display: "flex", justifyContent: "space-between", fontSize: 22, letterSpacing: 3, color: "#ffb829" }}>
           <span>PORTAFOLIO</span>
-          <span>PROYECTOS · CONCURSOS</span>
+          <span>PROYECTOS · LOGROS</span>
         </div>
         <div style={{ display: "flex", flexDirection: "column" }}>
-                    <div style={{ fontSize: 150, fontWeight: 400, letterSpacing: -7, lineHeight: 0.95, marginTop: 24 }}>ASIER</div>
-          <div style={{ fontSize: 150, fontWeight: 400, letterSpacing: -7, lineHeight: 0.95, color: "#0c0c0c" }}>CAMINERO</div>
+                    <div style={{ fontSize: 96, fontWeight: 400, letterSpacing: -4, lineHeight: 0.95 }}>Proyectos que vuelan,</div>
+          <div style={{ fontSize: 96, fontWeight: 400, letterSpacing: -4, lineHeight: 0.95 }}>ruedan y compiten.</div>
         </div>
-        <div style={{ display: "flex", fontSize: 26, color: "#6d6d6d" }}>{profile.occupation}</div>
+        <div style={{ display: "flex", fontSize: 26, color: "#9a9a9a" }}>Asier Caminero · {profile.occupation}</div>
       </div>
     ),
     size,

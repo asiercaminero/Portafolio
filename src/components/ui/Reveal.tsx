@@ -8,29 +8,31 @@ export function MotionProvider({ children }: { children: ReactNode }) {
   return <MotionConfig reducedMotion="user">{children}</MotionConfig>;
 }
 
-/** Aparición discreta al entrar en pantalla: opacidad y 12 px. */
+/** Aparición al entrar en pantalla: sube 32 px y se enfoca. */
 export function Reveal({
   children,
   delay = 0,
   className,
   as = "div",
   immediate = false,
+  y = 32,
 }: {
   children: ReactNode;
   delay?: number;
   className?: string;
-  as?: "div" | "li" | "section" | "article";
+  as?: "div" | "li" | "section" | "article" | "p";
   immediate?: boolean;
+  y?: number;
 }) {
   const Comp = motion[as];
   return (
     <Comp
       className={className}
-      initial={{ opacity: 0, y: 12 }}
+      initial={{ opacity: 0, y, filter: "blur(6px)" }}
       {...(immediate
-        ? { animate: { opacity: 1, y: 0 } }
-        : { whileInView: { opacity: 1, y: 0 }, viewport: { once: true, margin: "0px 0px -8% 0px" } })}
-      transition={{ duration: 0.6, delay, ease: [0.22, 1, 0.36, 1] }}
+        ? { animate: { opacity: 1, y: 0, filter: "blur(0px)" } }
+        : { whileInView: { opacity: 1, y: 0, filter: "blur(0px)" }, viewport: { once: true, margin: "0px 0px -10% 0px" } })}
+      transition={{ duration: 0.9, delay, ease: [0.22, 1, 0.36, 1] }}
     >
       {children}
     </Comp>

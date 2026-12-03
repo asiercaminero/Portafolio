@@ -4,25 +4,51 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { AnimatePresence, motion } from "motion/react";
-import { nav } from "@/lib/site";
+import { nav, navCta } from "@/lib/site";
+import { Spark } from "@/components/fx/Interactive";
 
 function isActive(pathname: string, href: string) {
   return pathname === href || pathname.startsWith(`${href}/`);
 }
 
+/** Marca: un triángulo con degradado violeta → verde y el nombre en blanco. */
+export function Logo() {
+  return (
+    <span className="flex items-center gap-3">
+      <svg viewBox="0 0 24 24" className="h-5 w-5" aria-hidden>
+        <defs>
+          <linearGradient id="logo-g" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0" stopColor="#8052ff" />
+            <stop offset="1" stopColor="#15846e" />
+          </linearGradient>
+        </defs>
+        <path d="M12 2.5 L22 20.5 H2Z" fill="url(#logo-g)" />
+      </svg>
+      <span className="text-[15px] font-medium tracking-[-0.01em]">Asier Caminero</span>
+    </span>
+  );
+}
+
 /**
- * Cabecera de 98 px, blanca translúcida con desenfoque de 16 px.
- * Al hacer scroll aparece la regla inferior de 1 px.
+ * Cabecera transparente sobre el vacío. Se oculta al bajar y reaparece al subir;
+ * cuando hay contenido detrás, gana un fondo negro translúcido para seguir siendo legible.
  */
 export function SiteHeader() {
   const pathname = usePathname();
   const [open, setOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
+  const [hidden, setHidden] = useState(false);
   const firstLink = useRef<HTMLAnchorElement>(null);
   const toggleRef = useRef<HTMLButtonElement>(null);
 
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 8);
+    let last = window.scrollY;
+    const onScroll = () => {
+      const y = window.scrollY;
+      setScrolled(y > 24);
+      setHidden(y > 240 && y > last + 4 ? true : y < last - 4 ? false : (h) => h);
+      last = y;
+    };
     onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
@@ -46,43 +72,55 @@ export function SiteHeader() {
     };
   }, [open]);
 
+  const items = [...nav, ...(navCta ? [navCta] : [])];
+
   return (
     <>
       <a
         href="#contenido"
-        className="t-button fixed left-4 top-3 z-[60] -translate-y-20 rounded-[24px] bg-figure-black px-8 py-3 text-lab-white focus:translate-y-0"
+        className="t-nav fixed left-4 top-3 z-[90] -translate-y-24 rounded-full bg-iris px-6 py-3 text-bone focus:translate-y-0"
       >
         Saltar al contenido
       </a>
       <header
-        className={`fixed inset-x-0 top-0 z-50 border-b bg-lab-white/80 backdrop-blur-[16px] transition-colors duration-300 ${
-          scrolled || open ? "border-calibration-gray" : "border-transparent"
-        }`}
+        className={`fixed inset-x-0 top-0 z-50 transition-[transform,background-color] duration-500 ease-[var(--ease-out-soft)] ${
+          hidden && !open ? "-translate-y-full" : "translate-y-0"
+        } ${scrolled && !open ? "bg-void/75 backdrop-blur-md" : "bg-transparent"}`}
       >
-        <div className="flex h-[72px] items-center justify-between gap-8 px-5 md:h-[98px] md:px-10">
-          <Link href="/" className="t-nav whitespace-nowrap text-figure-black" aria-label="Asier Caminero, inicio">
-            Asier Caminero
+        <div className="mx-auto flex h-[76px] max-w-[1280px] items-center justify-between gap-8 px-6 md:h-[88px] md:px-10">
+          <Link href="/" aria-label="Asier Caminero, inicio">
+            <Logo />
           </Link>
 
-          <nav aria-label="Principal" className="hidden lg:block">
-            <ul className="flex items-center">
-              {nav.map((item, i) => {
+          <nav aria-label="Principal" className="hidden items-center gap-9 lg:flex">
+            <ul className="flex items-center gap-8">
+              {nav.map((item) => {
                 const active = isActive(pathname, item.href);
                 return (
-                  <li key={item.href} className={`flex items-center ${i > 0 ? "border-l border-calibration-gray" : ""}`}>
+                  <li key={item.href}>
                     <Link
                       href={item.href}
                       aria-current={active ? "page" : undefined}
-                      className={`t-nav px-5 py-2 transition-colors ${
-                        active ? "text-figure-black" : "text-machine-gray hover:text-figure-black"
-                      }`}
+                      className={`t-nav relative py-2 transition-colors ${active ? "text-bone" : "text-ash hover:text-bone"}`}
                     >
                       {item.label}
+                      {active && (
+                        <motion.span layoutId="nav-dot" className="absolute -bottom-1 left-1/2 h-1 w-1 -translate-x-1/2 rounded-full bg-spark" />
+                      )}
                     </Link>
                   </li>
                 );
               })}
             </ul>
+            {navCta && (
+              <Link
+                href={navCta.href}
+                aria-current={isActive(pathname, navCta.href) ? "page" : undefined}
+                className="t-nav inline-flex h-11 items-center rounded-full bg-iris px-6 text-bone transition-colors hover:bg-[#6c3cff]"
+              >
+                {navCta.label}
+              </Link>
+            )}
           </nav>
 
           <button
@@ -91,9 +129,13 @@ export function SiteHeader() {
             onClick={() => setOpen((o) => !o)}
             aria-expanded={open}
             aria-controls="menu"
-            className="t-button inline-flex h-11 items-center rounded-[24px] border border-figure-black bg-figure-black px-8 text-lab-white transition-colors hover:bg-transparent hover:text-figure-black lg:hidden"
+            className="t-nav inline-flex h-11 items-center gap-3 rounded-full px-2 text-bone lg:hidden"
           >
-            {open ? "Cerrar" : "Menú"}
+            <span>{open ? "Cerrar" : "Menú"}</span>
+            <span aria-hidden className="relative block h-3 w-5">
+              <span className={`absolute left-0 h-px w-5 bg-bone transition-all duration-300 ${open ? "top-1.5 rotate-45" : "top-0"}`} />
+              <span className={`absolute left-0 h-px w-5 bg-bone transition-all duration-300 ${open ? "top-1.5 -rotate-45" : "top-3"}`} />
+            </span>
           </button>
         </div>
       </header>
@@ -108,24 +150,29 @@ export function SiteHeader() {
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
-            transition={{ duration: 0.2 }}
-            className="fixed inset-0 z-40 overflow-y-auto bg-lab-white pt-[72px] md:pt-[98px]"
+            transition={{ duration: 0.25 }}
+            className="fixed inset-0 z-40 overflow-y-auto bg-void pt-[96px]"
           >
-            <nav aria-label="Menú" className="px-5 md:px-10">
-              <ol className="border-b border-calibration-gray">
-                {[{ href: "/", label: "Inicio" }, ...nav].map((item, i) => (
-                  <li key={item.href} className="border-t border-calibration-gray">
+            <nav aria-label="Menú" className="px-6 pb-12">
+              <ol className="grid gap-2">
+                {[{ href: "/", label: "Inicio" }, ...items].map((item, i) => (
+                  <motion.li
+                    key={item.href}
+                    initial={{ opacity: 0, y: 24 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    transition={{ duration: 0.5, delay: 0.05 + i * 0.05, ease: [0.22, 1, 0.36, 1] }}
+                  >
                     <Link
                       ref={i === 0 ? firstLink : undefined}
                       href={item.href}
                       onClick={() => setOpen(false)}
                       aria-current={(item.href === "/" ? pathname === "/" : isActive(pathname, item.href)) ? "page" : undefined}
-                      className="flex items-baseline justify-between gap-6 py-5"
+                      className="flex items-center gap-4 py-2 text-[44px] leading-[1.05] tracking-[-0.04em] text-bone aria-[current=page]:text-spark"
                     >
-                      <span className="t-media">{item.label}</span>
-                      <span className="t-nav tabular-nums text-machine-gray">{String(i).padStart(2, "0")}</span>
+                      <Spark index={i} className="h-4 w-4" />
+                      {item.label}
                     </Link>
-                  </li>
+                  </motion.li>
                 ))}
               </ol>
             </nav>

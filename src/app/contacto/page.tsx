@@ -16,9 +16,5 @@ export const metadata: Metadata = {
 
 export default function ContactPage() {
   if (!hasContact) notFound();
-  return (
-    <div className="pt-[72px] md:pt-[98px]">
-      <ContactSection headingLevel="h1" />
-    </div>
-  );
+  return <ContactSection />;
 }

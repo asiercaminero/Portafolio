@@ -1,72 +1,60 @@
 @import "tailwindcss";
 
 /* ──────────────────────────────────────────────────────────────
-   Sistema de diseño · referencia FigureAI
-   Catálogo de laboratorio: lienzo blanco, texto negro exacto,
-   capítulos negros a sangre y reglas de 1 px. Sin color, sin
-   degradados, sin sombras. Documentado en DESIGN.md.
+   Sistema de diseño · referencia Dala
+   Escenario negro absoluto, texto blanco, un único violeta para
+   la acción principal y chispas ámbar para las etiquetas.
+   Sin bordes, sin tarjetas, sin sombras. Jerarquía por escala.
+   Documentado en DESIGN.md.
    ────────────────────────────────────────────────────────────── */
 
-@custom-variant media (&:where(.media, .media *));
-
 :root {
-  color-scheme: light;
-  --lab-white: #ffffff;
-  --figure-black: #0c0c0c;
-  --absolute-black: #000000;
-  --machine-gray: #6d6d6d;
-  --calibration-gray: #cecece;
-
-  /* Papeles por superficie (se invierten dentro de .media) */
-  --surface: var(--lab-white);
-  --ink: var(--figure-black);
-  --muted: var(--machine-gray);
-  --rule: var(--calibration-gray);
-}
-
-/* Capítulo negro a sangre: texto blanco, metadatos en gris calibración */
-.media {
   color-scheme: dark;
-  --surface: var(--absolute-black);
-  --ink: var(--lab-white);
-  --muted: var(--calibration-gray);
-  --rule: var(--machine-gray);
+  --void: #000000;
+  --bone: #ffffff;
+  --ash: #9a9a9a;
+  --mist: #bdbdbd;
+  --iris: #8052ff;
+  --spark: #ffb829;
+  --verdant: #15846e;
+
+  /* Colores de las partículas */
+  --p-violet: #8052ff;
+  --p-amber: #ffb829;
+  --p-teal: #15c4a2;
+  --p-magenta: #e0479e;
+  --p-blue: #3d8bff;
 }
 
 @theme inline {
-  --color-surface: var(--surface);
-  --color-ink: var(--ink);
-  --color-muted: var(--muted);
-  --color-rule: var(--rule);
-  --color-lab-white: #ffffff;
-  --color-figure-black: #0c0c0c;
-  --color-absolute-black: #000000;
-  --color-machine-gray: #6d6d6d;
-  --color-calibration-gray: #cecece;
+  --color-void: var(--void);
+  --color-bone: var(--bone);
+  --color-ash: var(--ash);
+  --color-mist: var(--mist);
+  --color-iris: var(--iris);
+  --color-spark: var(--spark);
+  --color-verdant: var(--verdant);
 
-  --font-sans: var(--font-haas), ui-sans-serif, system-ui, sans-serif;
-  --font-machina: var(--font-machina-sub), ui-sans-serif, system-ui, sans-serif;
+  --font-sans: var(--font-montreal), ui-sans-serif, system-ui, sans-serif;
 
-  --radius-button: 24px;
-  --radius-link: 8px;
-
+  --radius-card: 24px;
   --ease-out-soft: cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 @layer base {
   html {
-    background: var(--lab-white);
-    color: var(--figure-black);
+    background: var(--void);
+    color: var(--bone);
     -webkit-text-size-adjust: 100%;
     scroll-behavior: smooth;
-    scroll-padding-top: 110px;
+    scroll-padding-top: 96px;
   }
   body {
     font-family: var(--font-sans);
-    font-size: 16px;
+    font-size: 18px;
     line-height: 1.5;
-    letter-spacing: -0.16px;
-    font-weight: 400;
+    font-weight: 300;
+    font-feature-settings: "ss01" on;
     text-rendering: optimizeLegibility;
   }
   strong,
@@ -74,12 +62,13 @@
     font-weight: 500;
   }
   ::selection {
-    background: var(--figure-black);
-    color: var(--lab-white);
+    background: var(--iris);
+    color: var(--bone);
   }
   :focus-visible {
-    outline: 1px solid var(--ink);
-    outline-offset: 3px;
+    outline: 2px solid var(--spark);
+    outline-offset: 4px;
+    border-radius: 4px;
   }
   @media (prefers-reduced-motion: reduce) {
     html {
@@ -89,80 +78,100 @@
     *::before,
     *::after {
       animation-duration: 0.001ms !important;
+      animation-iteration-count: 1 !important;
       transition-duration: 0.001ms !important;
     }
   }
 }
 
-/* Escala tipográfica de la referencia. Machina siempre en 400 y mayúsculas. */
+/* Escala tipográfica: una sola familia; la jerarquía la da el tamaño, no el peso. */
 @layer components {
   .t-display {
-    font-family: var(--font-machina);
     font-weight: 400;
-    font-size: clamp(56px, 8.5vw, 122px);
+    font-size: clamp(56px, 9vw, 120px);
+    line-height: 0.92;
+    letter-spacing: -0.045em;
+  }
+  .t-heading-lg {
+    font-weight: 400;
+    font-size: clamp(44px, 6vw, 78px);
     line-height: 1;
-    letter-spacing: -0.01em; /* -1.22px a 122px */
-    text-transform: uppercase;
+    letter-spacing: -0.04em;
   }
-  .t-stat {
-    font-family: var(--font-machina);
+  .t-heading {
     font-weight: 400;
-    font-size: clamp(36px, 4.2vw, 52px);
-    line-height: 1.11;
-    letter-spacing: 0;
-    text-transform: uppercase;
+    font-size: clamp(32px, 3.6vw, 48px);
+    line-height: 1.08;
+    letter-spacing: -0.035em;
   }
-  .t-media {
-    font-family: var(--font-machina);
+  .t-subheading {
     font-weight: 400;
-    font-size: clamp(22px, 2.2vw, 28px);
-    line-height: 1.11;
-    letter-spacing: 0;
+    font-size: clamp(26px, 2.6vw, 36px);
+    line-height: 1.15;
+    letter-spacing: -0.025em;
+  }
+  .t-title {
+    font-weight: 400;
+    font-size: clamp(22px, 1.9vw, 27px);
+    line-height: 1.15;
+    letter-spacing: -0.02em;
+  }
+  .t-body {
+    font-weight: 300;
+    font-size: 18px;
+    line-height: 1.55;
+  }
+  .t-small {
+    font-weight: 300;
+    font-size: 15px;
+    line-height: 1.5;
+  }
+  .t-label {
+    font-weight: 600;
+    font-size: 12px;
+    line-height: 1.2;
+    letter-spacing: 0.08em;
     text-transform: uppercase;
   }
   .t-nav {
-    font-family: var(--font-machina);
-    font-weight: 400;
-    font-size: 14px;
-    line-height: 1;
-    letter-spacing: 0.28px;
-    text-transform: uppercase;
-  }
-  .t-heading {
-    font-family: var(--font-sans);
-    font-weight: 400;
-    font-size: 22px;
-    line-height: 1.1;
-    letter-spacing: -0.22px;
-  }
-  .t-body-lg {
-    font-size: 17px;
-    line-height: 1.6;
-    letter-spacing: -0.17px;
-  }
-  .t-body {
-    font-size: 16px;
-    line-height: 1.5;
-    letter-spacing: -0.16px;
-  }
-  .t-button {
-    font-family: var(--font-sans);
     font-weight: 500;
-    font-size: 14px;
+    font-size: 13px;
     line-height: 1.2;
-    letter-spacing: 0;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
   }
   .flow > * + * {
     margin-top: 1em;
   }
-  /* Control subrayado: el subrayado es el único indicador */
-  .underline-control {
-    text-decoration: underline;
-    text-decoration-thickness: 1px;
-    text-underline-offset: 4px;
+  .link-ghost {
+    background-image: linear-gradient(currentColor, currentColor);
+    background-size: 0% 1px;
+    background-position: 0 100%;
+    background-repeat: no-repeat;
+    transition: background-size 0.5s var(--ease-out-soft), color 0.3s;
   }
-  .underline-control:hover {
-    text-decoration-color: transparent;
+  .link-ghost:hover,
+  .group:hover .link-ghost {
+    background-size: 100% 1px;
+  }
+
+  /* Halo que separa las piezas negras del vacío: luz violeta tenue, no un panel. */
+  .halo {
+    background: radial-gradient(closest-side, rgb(128 82 255 / 0.34), rgb(128 82 255 / 0.1) 55%, transparent 100%);
+  }
+
+  /* Banda infinita */
+  .marquee-track {
+    animation: marquee var(--marquee-speed, 40s) linear infinite;
+  }
+  .marquee:hover .marquee-track {
+    animation-play-state: paused;
+  }
+}
+
+@keyframes marquee {
+  to {
+    transform: translateX(-50%);
   }
 }
 

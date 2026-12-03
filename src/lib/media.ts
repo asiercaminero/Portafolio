@@ -98,3 +98,12 @@ export function awardImages(award: Award) {
   return collectImages(award.images, [`/images/awards/${award.id}`], award.title);
 }
 
+
+/**
+ * Imagen principal de un proyecto en los listados: la portada o, si no hay,
+ * el material más visual de la galería (los bocetos quedan como último recurso).
+ */
+export function projectVisual(project: Project): ImageAsset | undefined {
+  const { cover, gallery } = projectMedia(project);
+  return cover ?? gallery.find((g) => !/boceto/i.test(g.src)) ?? gallery[0];
+}

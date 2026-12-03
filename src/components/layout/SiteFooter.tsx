@@ -1,73 +1,73 @@
 import Link from "next/link";
+import { profile, hasContact } from "@/content/profile";
+import { projects } from "@/content/projects";
 import { nav } from "@/lib/site";
-import { chronological } from "@/content/projects";
-import { contactLinks, profile } from "@/content/profile";
-import { Label } from "@/components/ui/primitives";
+import { Frame } from "@/components/ui/primitives";
+import { Logo } from "@/components/layout/SiteHeader";
 
-/** Matriz de navegación del pie: grupos densos, 40 px entre grupos. */
+/** Pie: enlaces agrupados flotando sobre el vacío, sin reglas ni cajas. */
 export function SiteFooter() {
   return (
-    <footer className="border-t border-calibration-gray bg-lab-white text-figure-black">
-      <div className="grid gap-10 px-5 py-20 md:grid-cols-12 md:px-10 md:py-24">
-        <div className="md:col-span-4">
-          <p className="t-nav">{profile.name}</p>
-          <p className="t-body mt-5 max-w-[22rem] text-machine-gray">{profile.occupation}. Bizkaia.</p>
-        </div>
+    <footer className="pb-10 pt-24 md:pt-32">
+      <Frame>
+        <div className="grid gap-14 md:grid-cols-12 md:gap-10">
+          <div className="md:col-span-5">
+            <Link href="/" aria-label="Asier Caminero, inicio">
+              <Logo />
+            </Link>
+            <p className="t-small mt-5 max-w-[22rem] text-ash">{profile.occupation}.</p>
+          </div>
 
-        <nav aria-label="Pie de página" className="grid gap-10 sm:grid-cols-3 md:col-span-8">
-          <div>
-            <Label as="h2">Secciones</Label>
-            <ul className="mt-5 grid gap-4">
-              <li>
-                <Link href="/" className="t-nav hover:text-machine-gray">
-                  Inicio
-                </Link>
-              </li>
-              {nav.map((n) => (
-                <li key={n.href}>
-                  <Link href={n.href} className="t-nav hover:text-machine-gray">
-                    {n.label}
+          <nav aria-label="Secciones" className="md:col-span-2">
+            <p className="t-label text-ash">Secciones</p>
+            <ul className="mt-5 grid gap-3">
+              {nav.map((item) => (
+                <li key={item.href}>
+                  <Link href={item.href} className="t-small link-ghost text-mist hover:text-bone">
+                    {item.label}
                   </Link>
                 </li>
               ))}
             </ul>
-          </div>
-          <div>
-            <Label as="h2">Proyectos</Label>
-            <ul className="mt-5 grid gap-4">
-              {chronological.map((p) => (
+          </nav>
+
+          <nav aria-label="Proyectos" className="md:col-span-2">
+            <p className="t-label text-ash">Proyectos</p>
+            <ul className="mt-5 grid gap-3">
+              {projects.map((p) => (
                 <li key={p.slug}>
-                  <Link href={`/proyectos/${p.slug}`} className="t-body hover:text-machine-gray">
+                  <Link href={`/proyectos/${p.slug}`} className="t-small link-ghost text-mist hover:text-bone">
                     {p.title}
                   </Link>
                 </li>
               ))}
             </ul>
-          </div>
-          {contactLinks.length > 0 && (
-            <div>
-              <Label as="h2">Contacto</Label>
-              <ul className="mt-5 grid gap-4">
-                {contactLinks.map((c) => (
-                  <li key={c.key}>
-                    <a
-                      href={c.href}
-                      className="t-button underline-control break-all"
-                      {...(c.key === "email" ? {} : { target: "_blank", rel: "noopener noreferrer" })}
-                    >
-                      {c.value}
-                    </a>
-                  </li>
-                ))}
+          </nav>
+
+          {hasContact && (
+            <div className="md:col-span-3">
+              <p className="t-label text-ash">Contacto</p>
+              <ul className="mt-5 grid gap-3">
+                <li>
+                  <a href={`mailto:${profile.contact.email}`} className="t-small link-ghost break-all text-mist hover:text-bone">
+                    {profile.contact.email}
+                  </a>
+                </li>
+                <li>
+                  <Link href="/contacto" className="t-small link-ghost text-mist hover:text-bone">
+                    Escribir un mensaje
+                  </Link>
+                </li>
               </ul>
             </div>
           )}
-        </nav>
-      </div>
-      <div className="flex flex-wrap items-center justify-between gap-4 border-t border-calibration-gray px-5 py-6 md:px-10">
-        <Label>© {profile.name}</Label>
-        <Label>Portafolio en evolución</Label>
-      </div>
+        </div>
+
+        <div className="t-small mt-20 flex flex-wrap justify-between gap-4 text-ash">
+          <p>© Asier Caminero</p>
+          <p>Portafolio en evolución</p>
+        </div>
+      </Frame>
     </footer>
   );
 }

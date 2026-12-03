@@ -1,20 +1,20 @@
 import type { VideoAsset } from "@/content/types";
 
-/** Vídeos de un proyecto, a ancho completo y con esquinas rectas. Solo si hay vídeos reales. */
+/** Vídeos de un proyecto, a ancho completo y con 24 px de radio. Solo si hay vídeos reales. */
 export function VideoGallery({ videos }: { videos: VideoAsset[] }) {
   if (!videos.length) return null;
-  const frame = "aspect-video w-full rounded-none bg-absolute-black";
+  const frame = "aspect-video w-full overflow-hidden rounded-[24px] bg-bone/5";
   return (
     <ul className="grid gap-10">
       {videos.map((v, i) => (
         <li key={i}>
           {v.kind === "link" ? (
-            <div className="border-y border-calibration-gray py-4">
-              <a href={v.href} target="_blank" rel="noopener noreferrer" className="t-button underline-control">
+            <div>
+              <a href={v.href} target="_blank" rel="noopener noreferrer" className="t-title link-ghost text-bone">
                 {v.title}
                 <span className="sr-only"> (se abre en una pestaña nueva)</span>
               </a>
-              <p className="t-nav mt-2 text-machine-gray">{v.platform}</p>
+              <p className="t-label mt-2 text-ash">{v.platform}</p>
             </div>
           ) : (
             <figure>
@@ -45,8 +45,8 @@ export function VideoGallery({ videos }: { videos: VideoAsset[] }) {
                 />
               )}
               <figcaption className="mt-4 flex justify-between gap-6">
-                <span className="t-body">{v.title}</span>
-                {v.date && <span className="t-nav text-machine-gray">{v.date}</span>}
+                <span className="t-small text-mist">{v.title}</span>
+                {v.date && <span className="t-label text-ash">{v.date}</span>}
               </figcaption>
             </figure>
           )}

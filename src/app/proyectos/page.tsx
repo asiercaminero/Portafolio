@@ -1,53 +1,42 @@
 import type { Metadata } from "next";
-import Link from "next/link";
-import { categories, chronological, projectNumber, projects } from "@/content/projects";
-import { projectMedia } from "@/lib/media";
+import { categories, projectNumber, projects } from "@/content/projects";
+import { projectVisual } from "@/lib/media";
 import { Frame, PageIntro } from "@/components/ui/primitives";
-import { ProjectChapter } from "@/components/projects/ProjectChapter";
+import { ProjectFeature } from "@/components/projects/ProjectFeature";
+import { ProjectIndex } from "@/components/projects/ProjectIndex";
 
 export const metadata: Metadata = {
   title: "Proyectos",
-  description: "Electrobump, dos drones FPV de 5 pulgadas construidos desde cero y un robot móvil con ESP32.",
+  description: "ONYX e IGNIS-5, dos drones FPV de 5 pulgadas; AXIOM-R1, un robot con ESP32; y Electrobump, una propuesta de energía urbana.",
   alternates: { canonical: "/proyectos" },
 };
 
 export default function ProjectsPage() {
   const total = String(projects.length).padStart(2, "0");
+  const rows = projects.map((p) => {
+    const v = projectVisual(p);
+    return {
+      slug: p.slug,
+      number: projectNumber(p.slug),
+      title: p.title,
+      subtitle: p.subtitle,
+      meta: `${categories[p.category]} · ${p.dateLabel}`,
+      image: v ? { src: v.src, cutout: !!v.cutout } : undefined,
+    };
+  });
+
   return (
     <>
-      <PageIntro label={`Proyectos · ${total}`} title="Proyectos">
-        Lo que he investigado, diseñado y construido. Una idea de energía urbana, dos drones y un robot: cada proyecto
-        empieza donde terminó el anterior.
+      <PageIntro label={`Proyectos · ${total}`} title="Lo que he construido.">
+        Dos drones, un robot y una idea de energía urbana. Cada proyecto empieza donde terminó el anterior.
       </PageIntro>
 
-      {/* Índice: una fila por proyecto */}
-      <Frame className="py-16 md:py-20">
-        <ol className="border-b border-calibration-gray">
-          {chronological.map((p) => (
-            <li key={p.slug} className="border-t border-calibration-gray">
-              <Link href={`/proyectos/${p.slug}`} className="group grid items-baseline gap-2 py-5 sm:grid-cols-12 sm:gap-6">
-                <span className="t-nav tabular-nums text-machine-gray sm:col-span-1">{projectNumber(p.slug)}</span>
-                <span className="sm:col-span-6">
-                  <span className="t-media block group-hover:text-machine-gray">{p.title}</span>
-                  {p.subtitle && <span className="t-nav mt-2 block text-machine-gray">{p.subtitle}</span>}
-                </span>
-                <span className="t-nav text-machine-gray sm:col-span-3">{categories[p.category]}</span>
-                <span className="t-nav text-machine-gray sm:col-span-2 sm:text-right">{p.dateLabel}</span>
-              </Link>
-            </li>
-          ))}
-        </ol>
+      <Frame className="pb-16 md:pb-24">
+        <ProjectIndex rows={rows} />
       </Frame>
 
-      {chronological.map((p, i) => (
-        <ProjectChapter
-          key={p.slug}
-          project={p}
-          cover={projectMedia(p).cover}
-          number={projectNumber(p.slug)}
-          total={total}
-          priority={i === 0}
-        />
+      {projects.map((p, i) => (
+        <ProjectFeature key={p.slug} project={p} visual={projectVisual(p)} number={projectNumber(p.slug)} index={i} headingLevel={2} />
       ))}
     </>
   );

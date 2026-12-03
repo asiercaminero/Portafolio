@@ -1,32 +1,44 @@
-import { profile } from "@/content/profile";
+import { profile, contactLinks } from "@/content/profile";
 import { Frame, Label } from "@/components/ui/primitives";
+import { SplitReveal } from "@/components/fx/Interactive";
+import { Reveal } from "@/components/ui/Reveal";
 import { ContactForm } from "./ContactBlock";
 
-/** Zona de contacto sobre blanco. Solo se muestra si hay correo público. */
-export function ContactSection({ headingLevel = "h2" }: { headingLevel?: "h1" | "h2" }) {
+/** Contacto: titular grande, correo y formulario mínimo. Solo se muestra si hay un correo público. */
+export function ContactSection() {
   const email = profile.contact.email;
   if (!email) return null;
-  const H = headingLevel;
+  const others = contactLinks.filter((l) => l.key !== "email");
+
   return (
-    <section aria-labelledby="contacto-titulo" className="border-t border-calibration-gray">
-      <Frame className="grid gap-14 py-24 md:grid-cols-12 md:gap-10 md:py-32">
-        <div className="md:col-span-5">
+    <section aria-labelledby="contacto-t">
+      <Frame className="grid gap-16 pb-12 pt-36 md:grid-cols-12 md:gap-10 md:pt-48">
+        <div className="md:col-span-6">
           <Label>Contacto</Label>
-          <H id="contacto-titulo" className={`${headingLevel === "h1" ? "t-display" : "t-stat"} mt-8 max-w-[12ch] text-balance`}>
-            Hablemos de proyectos.
-          </H>
-          <p className="t-body-lg mt-6 max-w-[28rem] text-pretty">
-            Para proponer un proyecto, unas prácticas o simplemente preguntar por algo de lo que hay aquí.
-          </p>
-          <p className="mt-8">
-            <a href={`mailto:${email}`} className="t-button underline-control break-all">
+          <h1 id="contacto-t" className="t-display mt-8 max-w-[10ch]">
+            <SplitReveal text="Hablemos de proyectos." immediate delay={0.1} />
+          </h1>
+          <Reveal immediate delay={0.4} className="mt-10">
+            <p className="t-body max-w-[26rem] text-mist">Para colaborar, preguntar por un proyecto o proponer una idea.</p>
+            <a href={`mailto:${email}`} className="t-title link-ghost mt-8 inline-block break-all text-bone">
               {email}
             </a>
-          </p>
+            {others.length > 0 && (
+              <ul className="mt-6 grid gap-3">
+                {others.map((l) => (
+                  <li key={l.key}>
+                    <a href={l.href} target="_blank" rel="noopener noreferrer" className="t-nav link-ghost text-ash hover:text-bone">
+                      {l.label} ↗<span className="sr-only"> (se abre en una pestaña nueva)</span>
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            )}
+          </Reveal>
         </div>
-        <div className="md:col-span-6 md:col-start-7 md:pt-3">
+        <Reveal immediate delay={0.5} className="md:col-span-5 md:col-start-8 md:pt-24">
           <ContactForm email={email} />
-        </div>
+        </Reveal>
       </Frame>
     </section>
   );
