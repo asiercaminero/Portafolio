@@ -17,6 +17,26 @@ const fpvDrone02: Project = {
   status: "Construido",
   accent: "var(--fg)",
   featured: true,
+  cover: {
+    src: "/images/projects/fpv-drone-02/portada.webp",
+    alt: "Segundo dron FPV, vista delantera, con la batería sujeta sobre el chasis.",
+    ratio: 1.7768,
+    cutout: true,
+  },
+  gallery: [
+    {
+      src: "/images/projects/fpv-drone-02/delantera-gopro.webp",
+      alt: "Segundo dron FPV, vista delantera con una cámara GoPro montada.",
+      ratio: 1.2928,
+      cutout: true,
+    },
+    {
+      src: "/images/projects/fpv-drone-02/trasera.webp",
+      alt: "Segundo dron FPV, vista trasera.",
+      ratio: 1.8660,
+      cutout: true,
+    },
+  ],
   facts: [
     { label: "Fecha", value: "16 feb 2026" },
     { label: "Tamaño", value: "5 pulgadas" },

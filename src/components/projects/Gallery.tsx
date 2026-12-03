@@ -31,7 +31,7 @@ export function Gallery({ images }: { images: ImageAsset[] }) {
                 style={{ aspectRatio: img.ratio ? String(img.ratio) : "4 / 3" }}
                 aria-label={`Ampliar imagen: ${img.alt}`}
               >
-                <Image src={img.src} alt={img.alt} fill sizes="(min-width: 768px) 75vw, 100vw" className="object-contain" loading="lazy" />
+                <Image src={img.src} alt={img.alt} fill sizes="(min-width: 768px) 75vw, 100vw" className={img.cutout ? "object-contain p-6 md:p-10" : "object-contain"} loading="lazy" />
               </button>
               {(img.caption || img.credit) && (
                 <figcaption className="mt-4 flex flex-wrap justify-between gap-x-6 gap-y-2">
@@ -134,8 +134,8 @@ function Viewer({
             </div>
           </div>
           <div className="relative flex-1" onClick={onClose}>
-            <div className="absolute inset-5 md:inset-x-10 md:inset-y-0">
-              <Image src={img.src} alt={img.alt} fill sizes="100vw" className="object-contain" onClick={(e) => e.stopPropagation()} />
+            <div className={`absolute inset-5 md:inset-x-10 md:inset-y-0 ${img.cutout ? "bg-lab-white" : ""}`}>
+              <Image src={img.src} alt={img.alt} fill sizes="100vw" className={img.cutout ? "object-contain p-6 md:p-12" : "object-contain"} onClick={(e) => e.stopPropagation()} />
             </div>
           </div>
           <div className="min-h-20 px-5 py-6 md:px-10">

@@ -44,14 +44,14 @@ Space Grotesk sustituye a PP Neue Machina e Inter a Neue Haas Grotesk. Nunca se 
 | `SiteHeader` | 98 px de alto, blanco translúcido con desenfoque de 16 px. Nombre a la izquierda y seis enlaces técnicos separados por reglas de 1 px. En móvil, botón «Menú». |
 | Hero | Pieza real del proyecto (modelo del badén de Electrobump) sobre blanco a la izquierda y nombre a 122 px a la derecha, con texto de 16 px debajo. |
 | `SpecRail` | Seis filas alineadas a la derecha: cifra en Machina gris y etiqueta pequeña, separadas por reglas de 1 px. Solo cifras reales. |
-| `ProjectChapter` | Capítulo negro a sangre. Con fotografía, la foto lo ocupa todo; sin fotografía, queda en negro con el número del proyecto. Título y resumen en blanco en la esquina inferior. |
+| `ProjectChapter` | Capítulo a sangre. Con fotografía recortada (fondo transparente), la pieza se presenta sobre blanco a la derecha y el texto a la izquierda, como en un catálogo. Con fotografía completa, la foto ocupa un capítulo negro. Sin fotografía, queda en negro con el número del proyecto. |
 | `AwardRows` | Concursos como filas de especificación: año y lugar, nombre del concurso y premio alineado a la derecha. |
 | `ContactSection` | Correo como control subrayado y formulario mínimo que abre la aplicación de correo. |
 | Pie | Matriz de navegación: secciones, proyectos y contacto en grupos separados 40 px. |
 
 ## 5. Imágenes
 
-La fotografía es el sistema gráfico principal y funciona como prueba, no como decoración. Solo se usa material real: mientras no haya fotos de los drones o del robot, sus capítulos quedan en negro. Nunca se inventan imágenes.
+La fotografía es el sistema gráfico principal y funciona como prueba, no como decoración. Solo se usa material real: los drones y el robot se muestran con sus fotos recortadas sobre blanco (`cutout: true` en el contenido), también en el visor; un proyecto sin fotos queda en negro. Nunca se inventan imágenes.
 
 ## 6. Movimiento y accesibilidad
 

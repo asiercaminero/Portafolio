@@ -13,6 +13,8 @@ export type ImageAsset = {
   credit?: string;
   /** Proporción natural (ancho / alto). Si se omite se usa un encuadre 4:3. */
   ratio?: number;
+  /** Recorte con fondo transparente: se presenta siempre sobre blanco y sin recortar. */
+  cutout?: boolean;
 };
 
 export type VideoAsset =

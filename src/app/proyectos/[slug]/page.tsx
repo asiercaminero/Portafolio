@@ -179,7 +179,7 @@ async function ProjectContent({ params }: { params: PageProps<"/proyectos/[slug]
       <header className="grid md:min-h-[100svh] md:grid-cols-2">
         {lead ? (
           <figure className="relative h-[52svh] min-h-[340px] overflow-hidden bg-lab-white md:h-auto">
-            <Image src={lead.src} alt={lead.alt} fill priority sizes="(min-width: 768px) 50vw, 100vw" className="object-cover" />
+            <Image src={lead.src} alt={lead.alt} fill priority sizes="(min-width: 768px) 50vw, 100vw" className={lead.cutout ? "object-contain px-5 pb-16 pt-24 md:px-10 md:pb-24 md:pt-[140px]" : "object-cover"} />
             {lead.caption && (
               <figcaption className="t-nav absolute bottom-5 left-5 right-5 text-machine-gray md:bottom-10 md:left-10">
                 {lead.caption}
