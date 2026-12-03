@@ -8,7 +8,7 @@ export default function NotFound() {
       <p className="t-body mt-8 max-w-[30rem] text-mist">Puede que el enlace haya cambiado o que la sección todavía no esté publicada.</p>
       <div className="mt-10 flex flex-wrap items-center gap-x-8 gap-y-4">
         <Button href="/">Volver al inicio</Button>
-        <GhostLink href="/proyectos">Ver proyectos</GhostLink>
+        <GhostLink href="/#proyectos">Ver proyectos</GhostLink>
       </div>
     </Frame>
   );

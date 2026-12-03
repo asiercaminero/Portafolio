@@ -51,27 +51,38 @@ export function RobotModes() {
   ];
   return (
     <>
-      <div className="grid gap-16">
-        {modes.map((m, i) => (
-          <Reveal key={m.mode} delay={i * 0.08}>
-            <p className="t-subheading">{m.mode}</p>
-            <ol className="mt-6 grid gap-6 sm:grid-cols-3">
-              {[
-                { k: "Entrada", v: m.input },
-                { k: "Procesamiento", v: m.process },
-                { k: "Salida", v: m.output },
-              ].map((s, j) => (
-                <li key={s.k} className="relative">
-                  <p className="t-label text-spark">
-                    {String(j + 1).padStart(2, "0")} · {s.k}
-                  </p>
-                  <p className="t-body mt-3 text-mist">{s.v}</p>
-                </li>
-              ))}
-            </ol>
-          </Reveal>
+      {/* Tabla compacta: cabecera una sola vez, un modo por fila. */}
+      <div className="hidden grid-cols-[11rem_1fr_7rem_1.3fr] gap-x-6 pb-3 sm:grid">
+        <span />
+        {["Entrada", "Procesamiento", "Salida"].map((k, j) => (
+          <span key={k} className="t-label text-spark">
+            {String(j + 1).padStart(2, "0")} · {k}
+          </span>
         ))}
       </div>
+      <ol className="border-t border-white/12">
+        {modes.map((m, i) => (
+          <Reveal
+            as="li"
+            key={m.mode}
+            delay={i * 0.06}
+            y={10}
+            className="grid gap-x-6 gap-y-2 border-b border-white/12 py-5 sm:grid-cols-[11rem_1fr_7rem_1.3fr] sm:items-baseline"
+          >
+            <p className="t-title">{m.mode}</p>
+            {[
+              { k: "Entrada", v: m.input },
+              { k: "Procesamiento", v: m.process },
+              { k: "Salida", v: m.output },
+            ].map((s) => (
+              <p key={s.k} className="t-small text-mist">
+                <span className="t-label mr-2 text-spark sm:hidden">{s.k}</span>
+                {s.v}
+              </p>
+            ))}
+          </Reveal>
+        ))}
+      </ol>
       <Note>Esquema conceptual. No representa el circuito eléctrico real.</Note>
     </>
   );

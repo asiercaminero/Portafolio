@@ -62,12 +62,9 @@ const esp32Robot: Project = {
       title: "Modo manual",
       list: ["Control mediante una interfaz web.", "Envío de instrucciones de movimiento al robot."],
     },
-    {
-      title: "Programación",
-      body: [
-        "Programé el robot en Arduino IDE y utilicé herramientas de inteligencia artificial como apoyo para desarrollar el código. Quiero ser claro: no escribí todo el código de forma independiente. La IA fue una herramienta dentro del proceso; mi trabajo fue integrarlo todo, probarlo y conseguir que funcionara en el robot real.",
-      ],
-    },
+  ],
+  contribution: [
+    "Programé el robot en Arduino IDE y utilicé herramientas de inteligencia artificial como apoyo para desarrollar el código. Quiero ser claro: no escribí todo el código de forma independiente. La IA fue una herramienta dentro del proceso; mi trabajo fue integrarlo todo, probarlo y conseguir que funcionara en el robot real.",
   ],
   challenges: [
     "Lo más difícil no fue que cada modo funcionara por separado, sino conseguir que el programa respondiera correctamente y que los distintos modos de conducción convivieran sin pisarse.",

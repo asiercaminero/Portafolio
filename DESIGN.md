@@ -4,15 +4,17 @@ El portafolio es **un escenario negro**: texto blanco flotando en el vacío, un 
 
 ## 1. Orden del contenido
 
-Primero el trabajo y los logros; lo personal, casi al final.
+Todo el portafolio vive en **una sola página**, hacia abajo. El menú (Proyectos, Concursos, Competencias, Sobre mí y el botón Contacto) baja a cada sección y marca la que está en pantalla. Solo cada proyecto tiene página propia. Las rutas antiguas (`/proyectos`, `/reconocimientos`, `/competencias`, `/sobre-mi`, `/formacion`, `/trayectoria`, `/contacto`) redirigen a su sección.
 
 1. Apertura: «Proyectos que vuelan, ruedan y compiten», sin datos personales.
 2. Banda con los nombres de los proyectos.
-3. Proyectos (del más reciente al más antiguo), en zigzag.
-4. Logros: cifras con contador y los dos concursos.
-5. Herramientas aplicadas en proyectos.
-6. Sobre mí: un párrafo, la formación actual y los idiomas.
-7. Contacto.
+3. Proyectos: lista a lo ancho con líneas finas, nombre grande, una frase y dos datos clave en monoespaciada.
+4. Concursos: cifras con contador y un panel por concurso, con el reconocimiento en ámbar. Siempre «en equipo».
+5. Competencias: etiquetas agrupadas con un punto de color por nivel.
+6. Sobre mí: párrafo, formación, idiomas y trayectoria.
+7. Contacto con formulario.
+
+Página de proyecto: apertura con 4 datos clave → «En breve» → galería → ficha técnica → concursos → «Más detalles del proyecto», plegado.
 
 ## 2. Color
 
@@ -53,8 +55,10 @@ Excepción: **Geist Mono** solo para los datos de las fichas técnicas (componen
 | Componente | Descripción |
 |---|---|
 | `SiteHeader` | Transparente sobre el vacío; se oculta al bajar y vuelve al subir. Logotipo con triángulo violeta → verde, enlaces en ceniza y botón violeta «Contacto». |
-| `ProjectFeature` | Dos columnas alternas. Las fotos recortadas van sobre una placa de estudio gris claro (24 px de radio), siguen el scroll y se inclinan hacia el cursor. Nombre gigante, subtítulo, resumen y tres datos. |
-| `ProjectIndex` | Nombres gigantes; al pasar el ratón, los demás se apagan y la pieza aparece junto al cursor. |
+| `ProjectList` | Lista de proyectos con líneas finas (blanco al 12 %). Variante con miniatura sobre placa, en prueba. |
+| `AwardShowcase` | Un panel por concurso (fondo blanco al 5 %, 24 px de radio): reconocimiento en ámbar, premio, texto, enlace al proyecto y a la prensa. |
+| `Chips` / competencias | Etiquetas en píldora con fondo blanco al 7 %; un punto de color indica el nivel (ámbar práctica, niebla básico, ceniza en formación). |
+| Detalle plegado | `<details>` con línea fina arriba y abajo y un «+» ámbar que gira al abrir. |
 | `StatRow` / `AwardList` | Cifras con contador y concursos con el premio en ámbar. |
 | `Gallery` | Imágenes con 24 px de radio; los recortes, sobre la placa de estudio. Visor a pantalla completa. |
 | `DroneSpecSheet` / `RobotSpecSheet` | Fichas técnicas tipo hoja de ingeniería: única excepción a «sin bordes», con líneas divisorias finas (blanco al 12 %). Datos en monoespaciada, valores clave en ámbar. En móvil, cada especificación muestra sus dos valores debajo. |
@@ -66,4 +70,4 @@ Titulares que aparecen palabra a palabra, apariciones con desenfoque, contadores
 
 ## 6. Imágenes
 
-Solo material real. Las piezas recortadas van sobre una placa gris claro (`.plate`, #ededed → #d3d3d3), sin halos, luces ni reflejos: las fotos se hicieron sobre fondo claro y así los drones negros y el metacrilato del robot conservan la silueta. Se exportan en WebP calidad 92 y se sirven con calidad 90. Sin fotografía, se muestra solo la nube de partículas.
+Solo material real. Las piezas recortadas van sobre una placa gris claro (`.plate`, #ededed → #d3d3d3), sin halos, luces ni reflejos: las fotos se hicieron sobre fondo claro y así los drones negros y el metacrilato del robot conservan la silueta. Se exportan en WebP calidad 92 con un enfoque suave y se sirven con calidad 90. Las piezas flotan en vertical sin girar y en píxeles enteros, para que la GPU no las reescale; solo se inclinan al pasar el ratón. Sin fotografía, se muestra solo la nube de partículas.

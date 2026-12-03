@@ -5,20 +5,26 @@ import { Reveal } from "@/components/ui/Reveal";
 import { ContactForm } from "./ContactBlock";
 
 /** Contacto: titular grande, correo y formulario mínimo. Solo se muestra si hay un correo público. */
-export function ContactSection() {
+export function ContactSection({ inline = false }: { inline?: boolean }) {
   const email = profile.contact.email;
   if (!email) return null;
   const others = contactLinks.filter((l) => l.key !== "email");
 
   return (
-    <section aria-labelledby="contacto-t">
-      <Frame className="grid gap-16 pb-12 pt-36 md:grid-cols-12 md:gap-10 md:pt-48">
+    <section id="contacto" aria-labelledby="contacto-t" className="scroll-mt-24">
+      <Frame className={`grid gap-16 md:grid-cols-12 md:gap-10 ${inline ? "py-20 md:py-28" : "pb-12 pt-36 md:pt-48"}`}>
         <div className="md:col-span-6">
           <Label>Contacto</Label>
-          <h1 id="contacto-t" className="t-display mt-8 max-w-[10ch]">
-            <SplitReveal text="Hablemos de proyectos." immediate delay={0.1} />
-          </h1>
-          <Reveal immediate delay={0.4} className="mt-10">
+          {inline ? (
+            <h2 id="contacto-t" className="t-display mt-8 max-w-[10ch]">
+              <SplitReveal text="Hablemos de proyectos." />
+            </h2>
+          ) : (
+            <h1 id="contacto-t" className="t-display mt-8 max-w-[10ch]">
+              <SplitReveal text="Hablemos de proyectos." immediate delay={0.1} />
+            </h1>
+          )}
+          <Reveal immediate={!inline} delay={0.4} className="mt-10">
             <p className="t-body max-w-[26rem] text-mist">Para colaborar, preguntar por un proyecto o proponer una idea.</p>
             <a href={`mailto:${email}`} className="t-title link-ghost mt-8 inline-block break-all text-bone">
               {email}
@@ -36,7 +42,7 @@ export function ContactSection() {
             )}
           </Reveal>
         </div>
-        <Reveal immediate delay={0.5} className="md:col-span-5 md:col-start-8 md:pt-24">
+        <Reveal immediate={!inline} delay={0.5} className="md:col-span-5 md:col-start-8 md:pt-24">
           <ContactForm email={email} />
         </Reveal>
       </Frame>

@@ -6,6 +6,9 @@
  * - Los originales nunca se modifican.
  * - Se respeta la proporción (solo se reduce si supera MAX_WIDTH).
  * - Se corrige la orientación EXIF.
+ * - Enfoque suave (máscara de enfoque): realza el detalle sin tocar la pieza.
+ *
+ * Con --force se regeneran todas aunque ya existan.
  *
  * Uso: npm run images
  */
@@ -17,6 +20,7 @@ const ROOT = process.cwd();
 const SRC = path.join(ROOT, "originales");
 const OUT = path.join(ROOT, "public", "images");
 const MAX_WIDTH = 2400;
+const FORCE = process.argv.includes("--force");
 const EXT = new Set([".jpg", ".jpeg", ".png", ".webp", ".avif", ".tif", ".tiff", ".heic"]);
 
 async function* walk(dir) {
@@ -36,13 +40,14 @@ for await (const file of walk(SRC)) {
 
   try {
     const [src, dst] = await Promise.all([stat(file), stat(target).catch(() => null)]);
-    if (dst && dst.mtimeMs > src.mtimeMs) continue; // ya optimizada
+    if (!FORCE && dst && dst.mtimeMs > src.mtimeMs) continue; // ya optimizada
   } catch {}
 
   await mkdir(path.dirname(target), { recursive: true });
   const info = await sharp(file)
     .rotate()
     .resize({ width: MAX_WIDTH, withoutEnlargement: true })
+    .sharpen({ sigma: 0.7, m1: 0.6, m2: 1.4 })
     .webp({ quality: 92, smartSubsample: true })
     .toFile(target);
   count++;

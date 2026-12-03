@@ -57,16 +57,6 @@ export const skillGroups: SkillGroup[] = [
     ],
   },
   {
-    id: "iot",
-    title: "IoT y comunicaciones",
-    note: "Conocimientos adquiridos durante la formación académica.",
-    skills: [
-      { name: "Node-RED", level: "formacion" },
-      { name: "MQTT", level: "formacion" },
-      { name: "MQTTX", level: "formacion" },
-    ],
-  },
-  {
     id: "sistemas",
     title: "Sistemas y bases de datos",
     note: "Conocimientos adquiridos durante la formación académica.",
@@ -75,6 +65,11 @@ export const skillGroups: SkillGroup[] = [
       { name: "Ubuntu", level: "formacion" },
       { name: "DBeaver", level: "formacion" },
     ],
+  },
+  {
+    id: "ofimatica",
+    title: "Ofimática",
+    skills: [{ name: "LibreOffice", level: "practica" }],
   },
   {
     id: "ia",

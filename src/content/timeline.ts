@@ -15,7 +15,7 @@ const manual: TimelineEntry[] = [
     kind: "reconocimiento",
     title: "Beca Summer Experience de EDEM",
     description: "Dos semanas de beca, el premio del primer puesto en YouLead con Electrobump.",
-    href: "/reconocimientos#youlead",
+    href: "/#youlead",
   },
   {
     date: "9999",
@@ -23,7 +23,7 @@ const manual: TimelineEntry[] = [
     kind: "formacion",
     title: "Automatización y Robótica Industrial",
     description: "Cursando en FP Barakaldo y sumando base técnica con cada proyecto.",
-    href: "/formacion",
+    href: "/#formacion",
   },
 ];
 
@@ -42,7 +42,7 @@ const fromAwards: TimelineEntry[] = awards.map((a) => ({
   kind: "reconocimiento",
   title: `${a.title} · ${a.recognition}`,
   description: [a.place, a.prize].filter(Boolean).join(" · "),
-  href: `/reconocimientos#${a.id}`,
+  href: `/#${a.id}`,
 }));
 
 const fromExperience: TimelineEntry[] = experience.map((e) => ({

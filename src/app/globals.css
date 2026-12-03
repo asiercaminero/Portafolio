@@ -17,6 +17,8 @@
   --iris: #8052ff;
   --spark: #ffb829;
   --verdant: #15846e;
+  /* Color propio de IGNIS-5 en la comparativa (sus detalles son rojos) */
+  --ignis: #ff6b4a;
 
   /* Colores de las partículas */
   --p-violet: #8052ff;
@@ -34,6 +36,7 @@
   --color-iris: var(--iris);
   --color-spark: var(--spark);
   --color-verdant: var(--verdant);
+  --color-ignis: var(--ignis);
 
   --font-sans: var(--font-montreal), ui-sans-serif, system-ui, sans-serif;
   --font-mono: var(--font-geist-mono), ui-monospace, SFMono-Regular, monospace;

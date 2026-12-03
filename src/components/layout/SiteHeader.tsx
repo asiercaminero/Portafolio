@@ -7,8 +7,35 @@ import { AnimatePresence, motion } from "motion/react";
 import { nav, navCta } from "@/lib/site";
 import { Spark } from "@/components/fx/Interactive";
 
-function isActive(pathname: string, href: string) {
-  return pathname === href || pathname.startsWith(`${href}/`);
+/** Los enlaces apuntan a secciones de la portada («/#proyectos»). */
+function isActive(pathname: string, section: string | null, href: string) {
+  const id = href.split("#")[1];
+  if (pathname.startsWith("/proyectos/")) return id === "proyectos";
+  return pathname === "/" && section === id;
+}
+
+/** Sección de la portada que ocupa el centro de la pantalla. */
+function useActiveSection(pathname: string, ids: string[]) {
+  const [active, setActive] = useState<string | null>(null);
+  const key = ids.join(",");
+  useEffect(() => {
+    if (pathname !== "/") return;
+    const els = key.split(",").map((id) => document.getElementById(id)).filter((e): e is HTMLElement => !!e);
+    const io = new IntersectionObserver(
+      (entries) => {
+        for (const e of entries) if (e.isIntersecting) setActive(e.target.id);
+      },
+      { rootMargin: "-45% 0px -50% 0px" },
+    );
+    els.forEach((el) => io.observe(el));
+    const onTop = () => window.scrollY < 200 && setActive(null);
+    window.addEventListener("scroll", onTop, { passive: true });
+    return () => {
+      io.disconnect();
+      window.removeEventListener("scroll", onTop);
+    };
+  }, [pathname, key]);
+  return pathname === "/" ? active : null;
 }
 
 /** Marca: un triángulo con degradado violeta → verde y el nombre en blanco. */
@@ -40,6 +67,7 @@ export function SiteHeader() {
   const [hidden, setHidden] = useState(false);
   const firstLink = useRef<HTMLAnchorElement>(null);
   const toggleRef = useRef<HTMLButtonElement>(null);
+  const section = useActiveSection(pathname, [...nav, ...(navCta ? [navCta] : [])].map((n) => n.href.split("#")[1]).filter(Boolean));
 
   useEffect(() => {
     let last = window.scrollY;
@@ -95,12 +123,12 @@ export function SiteHeader() {
           <nav aria-label="Principal" className="hidden items-center gap-9 lg:flex">
             <ul className="flex items-center gap-8">
               {nav.map((item) => {
-                const active = isActive(pathname, item.href);
+                const active = isActive(pathname, section, item.href);
                 return (
                   <li key={item.href}>
                     <Link
                       href={item.href}
-                      aria-current={active ? "page" : undefined}
+                      aria-current={active ? "location" : undefined}
                       className={`t-nav relative py-2 transition-colors ${active ? "text-bone" : "text-ash hover:text-bone"}`}
                     >
                       {item.label}
@@ -115,7 +143,7 @@ export function SiteHeader() {
             {navCta && (
               <Link
                 href={navCta.href}
-                aria-current={isActive(pathname, navCta.href) ? "page" : undefined}
+                aria-current={isActive(pathname, section, navCta.href) ? "location" : undefined}
                 className="t-nav inline-flex h-11 items-center rounded-full bg-iris px-6 text-bone transition-colors hover:bg-[#6c3cff]"
               >
                 {navCta.label}
@@ -166,8 +194,8 @@ export function SiteHeader() {
                       ref={i === 0 ? firstLink : undefined}
                       href={item.href}
                       onClick={() => setOpen(false)}
-                      aria-current={(item.href === "/" ? pathname === "/" : isActive(pathname, item.href)) ? "page" : undefined}
-                      className="flex items-center gap-4 py-2 text-[44px] leading-[1.05] tracking-[-0.04em] text-bone aria-[current=page]:text-spark"
+                      aria-current={(item.href === "/" ? pathname === "/" && !section : isActive(pathname, section, item.href)) ? "location" : undefined}
+                      className="flex items-center gap-4 py-2 text-[44px] leading-[1.05] tracking-[-0.04em] text-bone aria-[current=location]:text-spark"
                     >
                       <Spark index={i} className="h-4 w-4" />
                       {item.label}

@@ -9,14 +9,13 @@ export const siteDescription =
 
 export type NavItem = { href: string; label: string };
 
-/** Navegación principal. Primero el trabajo y los logros; lo personal, al final. */
+/** Navegación principal: todo vive en la portada; cada enlace baja a su sección. */
 export const nav: NavItem[] = [
-  { href: "/proyectos", label: "Proyectos" },
-  { href: "/reconocimientos", label: "Logros" },
-  { href: "/competencias", label: "Competencias" },
-  { href: "/trayectoria", label: "Trayectoria" },
-  { href: "/formacion", label: "Formación" },
+  { href: "/#proyectos", label: "Proyectos" },
+  { href: "/#concursos", label: "Concursos" },
+  { href: "/#competencias", label: "Competencias" },
+  { href: "/#sobre-mi", label: "Sobre mí" },
 ];
 
 /** Acción principal de la cabecera (botón violeta). */
-export const navCta: NavItem | null = hasContact ? { href: "/contacto", label: "Contacto" } : null;
+export const navCta: NavItem | null = hasContact ? { href: "/#contacto", label: "Contacto" } : null;

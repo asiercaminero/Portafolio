@@ -54,7 +54,7 @@ export function SiteFooter() {
                   </a>
                 </li>
                 <li>
-                  <Link href="/contacto" className="t-small link-ghost text-mist hover:text-bone">
+                  <Link href="/#contacto" className="t-small link-ghost text-mist hover:text-bone">
                     Escribir un mensaje
                   </Link>
                 </li>

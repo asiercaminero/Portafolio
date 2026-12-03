@@ -153,6 +153,20 @@ export function SparkList({ items, className = "" }: { items: ReactNode[]; class
   );
 }
 
+/** Etiquetas en línea: nombres cortos separados por espacio, sin cajas. */
+export function Chips({ items, className = "", tone = "text-mist" }: { items: ReactNode[]; className?: string; tone?: string }) {
+  if (!items.length) return null;
+  return (
+    <ul className={`flex flex-wrap gap-2 ${className}`}>
+      {items.map((it, i) => (
+        <li key={i} className={`t-small rounded-full bg-white/[0.07] px-3.5 py-1.5 ${tone}`}>
+          {it}
+        </li>
+      ))}
+    </ul>
+  );
+}
+
 export function ExternalLinks({ links }: { links: ExternalLink[] }) {
   if (!links.length) return null;
   return (

@@ -174,28 +174,29 @@ export function FloatingPiece({ children, className = "", range = 70 }: { childr
   const ref = useRef<HTMLDivElement>(null);
   const reduce = useReducedMotion();
   const { scrollYProgress } = useScroll({ target: ref, offset: ["start end", "end start"] });
-  const y = useTransform(scrollYProgress, [0, 1], reduce ? [0, 0] : [range, -range]);
-  const rotate = useTransform(scrollYProgress, [0, 1], reduce ? [0, 0] : [-3, 3]);
-  const rx = useSpring(0, { stiffness: 120, damping: 18 });
-  const ry = useSpring(0, { stiffness: 120, damping: 18 });
+  // Desplazamiento en píxeles enteros y sin giro en reposo: una foto girada o
+  // colocada entre píxeles se reescala en la GPU y pierde nitidez.
+  const y = useTransform(scrollYProgress, (p) => (reduce ? 0 : Math.round(range - 2 * range * p)));
+  const rx = useSpring(0, { stiffness: 120, damping: 18, restDelta: 0.01 });
+  const ry = useSpring(0, { stiffness: 120, damping: 18, restDelta: 0.01 });
 
   return (
     <div
       ref={ref}
       className={className}
-      style={{ perspective: 1200 }}
+      style={{ perspective: 1600 }}
       onPointerMove={(e) => {
         if (reduce || e.pointerType !== "mouse" || !ref.current) return;
         const r = ref.current.getBoundingClientRect();
-        ry.set(((e.clientX - r.left) / r.width - 0.5) * 14);
-        rx.set(-((e.clientY - r.top) / r.height - 0.5) * 10);
+        ry.set(((e.clientX - r.left) / r.width - 0.5) * 10);
+        rx.set(-((e.clientY - r.top) / r.height - 0.5) * 7);
       }}
       onPointerLeave={() => {
         rx.set(0);
         ry.set(0);
       }}
     >
-      <motion.div className="relative h-full w-full" style={{ y, rotate, rotateX: rx, rotateY: ry }}>
+      <motion.div className="relative h-full w-full" style={{ y, rotateX: rx, rotateY: ry }}>
         {children}
       </motion.div>
     </div>

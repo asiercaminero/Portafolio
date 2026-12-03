@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { Fragment, type ReactNode } from "react";
+import type { ReactNode } from "react";
 import { getProject } from "@/content/projects";
 import { Reveal } from "@/components/ui/Reveal";
 import { Frame, Label } from "@/components/ui/primitives";
@@ -7,30 +7,11 @@ import { SplitReveal } from "@/components/fx/Interactive";
 
 /**
  * Fichas técnicas con aspecto de hoja de ingeniería: líneas finas, etiquetas,
- * datos en monoespaciada y los valores clave en ámbar.
+ * datos en monoespaciada. En la comparativa, cada dron tiene su color (IGNIS-5 coral, ONYX blanco).
  * Solo componentes reales, tal y como los facilitó Asier. Sin mediciones inventadas.
  */
 
 const rule = "border-t border-white/12";
-
-/** Marca en ámbar los valores clave dentro de un texto. */
-function Hl({ text, keys = [] }: { text: string; keys?: string[] }) {
-  if (!keys.length) return <>{text}</>;
-  const re = new RegExp(`(${keys.map((k) => k.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")).join("|")})`);
-  return (
-    <>
-      {text.split(re).map((part, i) =>
-        keys.includes(part) ? (
-          <span key={i} className="text-spark">
-            {part}
-          </span>
-        ) : (
-          <Fragment key={i}>{part}</Fragment>
-        ),
-      )}
-    </>
-  );
-}
 
 function SheetHead({
   id,
@@ -72,17 +53,17 @@ function SheetHead({
 
 /* ───────────────────────── Drones ───────────────────────── */
 
-type Cell = { v: string; keys?: string[] };
+type Cell = { v: string };
 const DRONES = { v1: "fpv-drone-01", v2: "fpv-drone-02" } as const;
 
 const droneRows: { label: string; v1: Cell; v2: Cell }[] = [
   { label: "Tipo", v1: { v: "FPV 5″" }, v2: { v: "FPV 5″" } },
   { label: "Peso", v1: { v: "569 g" }, v2: { v: "645 g con GoPro" } },
   { label: "Motores", v1: { v: "iFlight XING-E Pro 2306" }, v2: { v: "AxisFlying AE2207 V2" } },
-  { label: "KV", v1: { v: "2450 KV", keys: ["2450 KV"] }, v2: { v: "1960 KV", keys: ["1960 KV"] } },
+  { label: "KV", v1: { v: "2450 KV" }, v2: { v: "1960 KV" } },
   { label: "Controlador de vuelo", v1: { v: "SpeedyBee F405 V4" }, v2: { v: "AxisFlying Argus F405" } },
-  { label: "ESC", v1: { v: "BLS 55 A · 4 en 1", keys: ["55 A"] }, v2: { v: "Argus 60 A", keys: ["60 A"] } },
-  { label: "Batería", v1: { v: "LiPo 4S · 1500 mAh", keys: ["4S"] }, v2: { v: "LiPo 6S · 1550 mAh", keys: ["6S"] } },
+  { label: "ESC", v1: { v: "BLS 55 A · 4 en 1" }, v2: { v: "Argus 60 A" } },
+  { label: "Batería", v1: { v: "LiPo 4S · 1500 mAh" }, v2: { v: "LiPo 6S · 1550 mAh" } },
   { label: "Protocolo de radio", v1: { v: "ExpressLRS 2,4 GHz" }, v2: { v: "ExpressLRS 2,4 GHz" } },
   { label: "Sistema de radio", v1: { v: "RadioMaster" }, v2: { v: "RadioMaster" } },
   { label: "Sistema de vídeo", v1: { v: "Analógico 5,8 GHz" }, v2: { v: "Analógico 5,8 GHz" } },
@@ -102,17 +83,18 @@ export function DroneSpecSheet({ current, headingLevel = 2 }: { current?: string
   const a = getProject(DRONES.v1);
   const b = getProject(DRONES.v2);
   if (!a || !b) return null;
+  // Cada dron con su color: IGNIS-5 en rojo coral (sus detalles rojos), ONYX en blanco.
   const cols = [
-    { key: "v1" as const, tag: "V1", p: a },
-    { key: "v2" as const, tag: "V2", p: b },
+    { key: "v1" as const, tag: "V1", p: a, tone: "text-ignis", dot: "bg-ignis" },
+    { key: "v2" as const, tag: "V2", p: b, tone: "text-bone", dot: "bg-bone" },
   ];
   const name = (c: (typeof cols)[number]) =>
     c.p.slug === current ? (
-      <span aria-current="page" className="text-bone">
+      <span aria-current="page" className={c.tone}>
         {c.p.title}
       </span>
     ) : (
-      <Link href={`/proyectos/${c.p.slug}`} className="link-ghost text-bone hover:text-mist">
+      <Link href={`/proyectos/${c.p.slug}`} className={`link-ghost ${c.tone} hover:opacity-80`}>
         {c.p.title}
       </Link>
     );
@@ -133,10 +115,11 @@ export function DroneSpecSheet({ current, headingLevel = 2 }: { current?: string
               <div className="mt-5 grid grid-cols-2 gap-4 font-mono">
                 {cols.map((c) => (
                   <div key={c.key}>
-                    <p className="text-[11px] uppercase tracking-[0.12em] text-ash">
-                      {c.tag} · {c.p.title}
+                    <p className="flex items-center gap-2 text-[11px] uppercase tracking-[0.12em] text-ash">
+                      <span aria-hidden className={`h-1.5 w-1.5 rounded-full ${c.dot}`} />
+                      {c.p.title}
                     </p>
-                    <p className="mt-2 whitespace-nowrap text-[clamp(22px,1.9vw,28px)] leading-none tracking-[-0.04em] text-spark">{k[c.key][0]}</p>
+                    <p className={`mt-2 whitespace-nowrap text-[clamp(22px,1.9vw,28px)] leading-none tracking-[-0.04em] ${c.tone}`}>{k[c.key][0]}</p>
                     <p className="mt-2 text-[12px] leading-snug text-mist">{k[c.key][1]}</p>
                   </div>
                 ))}
@@ -156,7 +139,8 @@ export function DroneSpecSheet({ current, headingLevel = 2 }: { current?: string
                 </th>
                 {cols.map((c) => (
                   <th key={c.key} scope="col" className="w-[36%] pb-5 pr-6 font-normal">
-                    <span className="block font-mono text-[11px] uppercase tracking-[0.12em] text-spark">
+                    <span className="flex items-center gap-2 font-mono text-[11px] uppercase tracking-[0.12em] text-ash">
+                      <span aria-hidden className={`h-1.5 w-1.5 rounded-full ${c.dot}`} />
                       {c.tag} · {c.p.dateLabel}
                     </span>
                     <span className="t-subheading mt-2 block">{name(c)}</span>
@@ -171,8 +155,8 @@ export function DroneSpecSheet({ current, headingLevel = 2 }: { current?: string
                     {r.label}
                   </th>
                   {cols.map((c) => (
-                    <td key={c.key} className={`py-4 pr-6 font-mono text-[15px] text-bone`}>
-                      <Hl text={r[c.key].v} keys={r[c.key].keys} />
+                    <td key={c.key} className={`py-4 pr-6 font-mono text-[15px] ${c.tone}`}>
+                      {r[c.key].v}
                     </td>
                   ))}
                 </Reveal>
@@ -186,7 +170,10 @@ export function DroneSpecSheet({ current, headingLevel = 2 }: { current?: string
           <div className="grid grid-cols-2 gap-4 pb-4">
             {cols.map((c) => (
               <p key={c.key}>
-                <span className="block font-mono text-[11px] uppercase tracking-[0.12em] text-spark">{c.tag}</span>
+                <span className="flex items-center gap-2 font-mono text-[11px] uppercase tracking-[0.12em] text-ash">
+                  <span aria-hidden className={`h-1.5 w-1.5 rounded-full ${c.dot}`} />
+                  {c.tag}
+                </span>
                 <span className="t-title mt-1 block">{name(c)}</span>
               </p>
             ))}
@@ -197,11 +184,11 @@ export function DroneSpecSheet({ current, headingLevel = 2 }: { current?: string
                 <dt className="t-label text-ash">
                   {r.label}
                 </dt>
-                <dd className={`mt-2 grid grid-cols-2 gap-4 font-mono text-[14px] text-bone`}>
+                <dd className="mt-2 grid grid-cols-2 gap-4 font-mono text-[14px]">
                   {cols.map((c) => (
-                    <span key={c.key}>
+                    <span key={c.key} className={c.tone}>
                       <span className="sr-only">{c.p.title}: </span>
-                      <Hl text={r[c.key].v} keys={r[c.key].keys} />
+                      {r[c.key].v}
                     </span>
                   ))}
                 </dd>

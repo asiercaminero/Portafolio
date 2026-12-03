@@ -16,6 +16,7 @@ export function Reveal({
   as = "div",
   immediate = false,
   y = 32,
+  "aria-labelledby": labelledBy,
 }: {
   children: ReactNode;
   delay?: number;
@@ -23,11 +24,13 @@ export function Reveal({
   as?: "div" | "li" | "section" | "article" | "p" | "tr";
   immediate?: boolean;
   y?: number;
+  "aria-labelledby"?: string;
 }) {
   const Comp = motion[as];
   return (
     <Comp
       className={className}
+      aria-labelledby={labelledBy}
       initial={{ opacity: 0, y, filter: "blur(6px)" }}
       {...(immediate
         ? { animate: { opacity: 1, y: 0, filter: "blur(0px)" } }

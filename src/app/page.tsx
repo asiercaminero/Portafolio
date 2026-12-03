@@ -1,27 +1,34 @@
 import Link from "next/link";
-import { projectNumber, projects } from "@/content/projects";
+import { projects, getProject } from "@/content/projects";
 import { awards } from "@/content/achievements";
 import { profile, hasContact } from "@/content/profile";
-import { education } from "@/content/education";
-import { skillGroups } from "@/content/skills";
-import { projectVisual } from "@/lib/media";
-import { Button, Frame, GhostLink, Label, SectionHead } from "@/components/ui/primitives";
+import { education, experience } from "@/content/education";
+import { timeline, timelineKinds } from "@/content/timeline";
+import type { TimelineEntry } from "@/content/types";
+import { Button, Chips, Frame, GhostLink, Label, SectionHead } from "@/components/ui/primitives";
 import { Reveal } from "@/components/ui/Reveal";
 import { Constellation } from "@/components/fx/Constellation";
-import { Magnetic, Marquee, ScrollText, SplitReveal } from "@/components/fx/Interactive";
-import { ProjectFeature } from "@/components/projects/ProjectFeature";
-import { AwardList, StatRow } from "@/components/projects/AwardList";
+import { Magnetic, Marquee, ScrollText, Spark, SplitReveal } from "@/components/fx/Interactive";
+import { ProjectList } from "@/components/projects/ProjectList";
+import { AwardShowcase } from "@/components/projects/AwardShowcase";
+import { StatRow } from "@/components/projects/AwardList";
+import { SkillGroups } from "@/components/home/SkillGroups";
+import { ContactSection } from "@/components/contact/ContactSection";
+import { HashScroll } from "@/components/home/HashScroll";
 
+const kindIndex: Record<TimelineEntry["kind"], number> = { proyecto: 0, reconocimiento: 1, formacion: 2, experiencia: 3, personal: 4 };
+
+/**
+ * Todo el portafolio en una sola página, hacia abajo.
+ * El menú de arriba salta a cada sección; solo los proyectos tienen página propia.
+ */
 export default function HomePage() {
   const drones = projects.filter((p) => p.category === "drones").length;
-  const current = education[0];
-
-  // Herramientas aplicadas en proyectos reales (nivel «práctica»).
-  const tools = skillGroups.flatMap((g) => g.skills).filter((s) => s.level === "practica").map((s) => s.name);
 
   return (
     <>
-      {/* ── 1. Apertura: el trabajo, no la persona ── */}
+      <HashScroll />
+      {/* ── Apertura ── */}
       <section aria-labelledby="hero-title" className="relative overflow-hidden">
         <div aria-hidden className="absolute inset-x-0 top-0 h-[60%] opacity-60 md:inset-y-0 md:left-[38%] md:h-auto md:opacity-100">
           <Constellation seed={11} count={1500} motes={110} spread={0.95} />
@@ -33,22 +40,17 @@ export default function HomePage() {
           <h1 id="hero-title" className="t-display mt-8 max-w-[11ch]">
             <SplitReveal text={"Proyectos que\nvuelan, ruedan\ny compiten."} immediate delay={0.15} />
           </h1>
-          <Reveal immediate delay={0.7} className="mt-10 grid gap-10 md:grid-cols-12 md:items-end">
-            <p className="t-body max-w-[30rem] text-mist text-pretty md:col-span-6">
-              Dos drones FPV de 5″ montados pieza a pieza, un robot con ESP32 y Electrobump, una propuesta de energía
-              urbana premiada en equipo en dos concursos de innovación.
-            </p>
-            <div className="flex flex-wrap items-center gap-x-8 gap-y-4 md:col-span-6 md:justify-end">
+          <Reveal immediate delay={0.7} className="mt-12">
+            <div className="flex flex-wrap items-center gap-x-8 gap-y-4">
               <Magnetic>
                 <Button href="#proyectos">Ver proyectos</Button>
               </Magnetic>
-              <GhostLink href="#logros">Logros</GhostLink>
+              <GhostLink href="#concursos">Concursos</GhostLink>
             </div>
           </Reveal>
         </Frame>
       </section>
 
-      {/* ── 2. Banda con los nombres de los proyectos ── */}
       <Marquee
         speed={36}
         className="py-10"
@@ -59,28 +61,27 @@ export default function HomePage() {
         ))}
       />
 
-      {/* ── 3. Proyectos, del más reciente al más antiguo ── */}
-      <section id="proyectos" aria-labelledby="proyectos-t" className="scroll-mt-10 pt-24 md:pt-36">
+      {/* ── Proyectos ── */}
+      <section id="proyectos" aria-labelledby="proyectos-t" className="scroll-mt-24 py-20 md:py-28">
         <Frame>
           <SectionHead id="proyectos-t" label={`Proyectos · ${String(projects.length).padStart(2, "0")}`} title="Del primer boceto al primer vuelo.">
-            {drones} drones, un robot y una idea de energía urbana. Cada proyecto empieza donde terminó el anterior.
+            {drones} drones, un robot y una idea de energía urbana. Cada proyecto empieza donde terminó el anterior: entra en
+            cualquiera para ver fotos, ficha técnica y todo el proceso.
           </SectionHead>
+          <div className="mt-14 md:mt-20">
+            <ProjectList projects={projects} />
+          </div>
         </Frame>
-        <div className="mt-8 md:mt-12">
-          {projects.map((p, i) => (
-            <ProjectFeature key={p.slug} project={p} visual={projectVisual(p)} number={projectNumber(p.slug)} index={i} priority={i === 0} />
-          ))}
-        </div>
       </section>
 
-      {/* ── 4. Logros ── */}
-      <section id="logros" aria-labelledby="logros-t" className="scroll-mt-10 py-24 md:py-36">
+      {/* ── Concursos ── */}
+      <section id="concursos" aria-labelledby="concursos-t" className="scroll-mt-24 py-20 md:py-28">
         <Frame>
-          <SectionHead id="logros-t" label="Logros · en equipo" title="Electrobump, en dos escenarios.">
-            Una propuesta conceptual de badenes que aprovechan la energía del paso de los coches, presentada en Bilbao y en
-            Valencia. Los reconocimientos pertenecen a los cuatro miembros del equipo.
+          <SectionHead id="concursos-t" label="Concursos · en equipo" title="Dos concursos, dos premios.">
+            Con Electrobump, badenes que aprovechan la energía del paso de los coches, competimos en Bilbao y en Valencia.
+            Lo desarrollamos cuatro estudiantes de Bachillerato en La Salle Bilbao: los reconocimientos son de los cuatro.
           </SectionHead>
-          <div className="mt-20 md:mt-28">
+          <div className="mt-14 md:mt-20">
             <StatRow
               stats={[
                 { value: String(awards.length).padStart(2, "0"), label: "Concursos de innovación con Electrobump" },
@@ -89,93 +90,136 @@ export default function HomePage() {
               ]}
             />
           </div>
-          <div className="mt-24 md:mt-32">
-            <AwardList awards={awards} />
+          <div className="mt-14 md:mt-20">
+            <AwardShowcase awards={awards} />
           </div>
         </Frame>
       </section>
 
-      {/* ── 5. Herramientas aplicadas ── */}
-      <section aria-labelledby="herramientas-t" className="py-16 md:py-24">
-        <Frame className="flex flex-wrap items-end justify-between gap-6">
-          <div>
-            <Label>Herramientas · aplicadas en proyectos</Label>
-            <h2 id="herramientas-t" className="t-heading mt-5">
-              <SplitReveal text="Con las manos dentro." />
-            </h2>
+      {/* ── Competencias ── */}
+      <section id="competencias" aria-labelledby="competencias-t" className="scroll-mt-24 py-20 md:py-28">
+        <Frame>
+          <SectionHead id="competencias-t" label="Competencias" title="Lo que sé hacer, y lo que estoy aprendiendo.">
+            Sin porcentajes ni barras: cada competencia indica si la he aplicado en un proyecto, si es básica o si la estoy
+            aprendiendo en el ciclo.
+          </SectionHead>
+          <div className="mt-14 md:mt-16">
+            <SkillGroups />
           </div>
-          <GhostLink href="/competencias">Todas las competencias</GhostLink>
         </Frame>
-        <Marquee
-          speed={48}
-          className="mt-12"
-          items={tools.map((t) => (
-            <span key={t} className="t-subheading whitespace-nowrap text-mist">
-              {t}
-            </span>
-          ))}
-        />
       </section>
 
-      {/* ── 6. Sobre mí: breve y al final ── */}
-      <section aria-labelledby="sobre-t" className="py-24 md:py-36">
-        <Frame className="grid gap-12 md:grid-cols-12 md:gap-10">
-          <div className="md:col-span-4">
-            <Label>Sobre mí</Label>
-            <h2 id="sobre-t" className="sr-only">
-              Sobre mí
-            </h2>
-          </div>
-          <div className="md:col-span-8">
+      {/* ── Sobre mí: formación, idiomas y trayectoria ── */}
+      <section id="sobre-mi" aria-labelledby="sobre-t" className="scroll-mt-24 py-20 md:py-28">
+        <Frame>
+          <div className="grid gap-10 md:grid-cols-12">
+            <div className="md:col-span-4">
+              <Label>Sobre mí</Label>
+              <h2 id="sobre-t" className="sr-only">
+                Sobre mí
+              </h2>
+            </div>
             <ScrollText
-              className="t-subheading text-balance"
+              className="t-subheading text-balance md:col-span-8"
               text="Estudio Automatización* y* Robótica* Industrial* y aprendo como mejor sé: con las manos dentro del proyecto. Monto y reparo mis propios drones, he construido un robot con ESP32 y, en equipo, llevamos una idea de energía urbana a dos concursos."
             />
-            <dl className="mt-16 grid gap-10 sm:grid-cols-2">
-              {current && (
-                <div>
-                  <dt className="t-label text-ash">Formación actual</dt>
-                  <dd className="t-title mt-3">{current.title}</dd>
-                  <dd className="t-small mt-1 text-ash">
-                    {current.center} · {current.status.toLowerCase()}
-                  </dd>
-                </div>
-              )}
-              <div>
-                <dt className="t-label text-ash">Idiomas</dt>
-                <dd className="t-title mt-3">{profile.languages.map((l) => l.name).join(" · ")}</dd>
-                <dd className="t-small mt-1 text-ash">{profile.languagesNote}</dd>
-              </div>
+          </div>
+
+          {/* Formación */}
+          <div id="formacion" className="mt-20 grid scroll-mt-24 gap-10 md:mt-28 md:grid-cols-12">
+            <h3 className="t-heading md:col-span-4">Formación</h3>
+            <ol className="grid gap-12 md:col-span-8">
+              {education.map((e) => {
+                const related = (e.relatedProjects ?? []).map(getProject).filter((p) => p !== undefined);
+                return (
+                  <Reveal as="li" key={e.id}>
+                    <p className="t-label text-ash">
+                      {[e.center, e.kind, e.status, e.language && `En ${e.language.toLowerCase()}`, e.period].filter(Boolean).join(" · ")}
+                    </p>
+                    <p className="t-subheading mt-3">{e.title}</p>
+                    {e.description?.[0] && <p className="t-body mt-4 max-w-[40rem] text-mist text-pretty">{e.description[0]}</p>}
+                    {e.areas && <Chips items={e.areas} className="mt-5" />}
+                    {related.length > 0 && (
+                      <p className="mt-5 flex flex-wrap gap-x-6 gap-y-2">
+                        {related.map((p) => (
+                          <Link key={p.slug} href={`/proyectos/${p.slug}`} className="t-nav link-ghost text-bone">
+                            {p.title} →
+                          </Link>
+                        ))}
+                      </p>
+                    )}
+                  </Reveal>
+                );
+              })}
+              {experience.map((x) => (
+                <Reveal as="li" key={x.id}>
+                  <p className="t-label text-spark">{x.period}</p>
+                  <p className="t-subheading mt-3">
+                    {x.role} · {x.company}
+                  </p>
+                  {x.description?.[0] && <p className="t-body mt-4 max-w-[40rem] text-mist">{x.description[0]}</p>}
+                </Reveal>
+              ))}
+            </ol>
+          </div>
+
+          {/* Idiomas */}
+          <div className="mt-20 grid gap-10 md:mt-24 md:grid-cols-12">
+            <div className="md:col-span-4">
+              <h3 className="t-heading">Idiomas</h3>
+              <p className="t-small mt-3 text-ash">{profile.languagesNote}</p>
+            </div>
+            <dl className="grid gap-8 sm:grid-cols-3 md:col-span-8">
+              {profile.languages.map((l, i) => (
+                <Reveal key={l.name} delay={i * 0.08}>
+                  <dt className="t-subheading">{l.name}</dt>
+                  <dd className="t-label mt-3 text-spark">{l.level}</dd>
+                  {"note" in l && l.note && <dd className="t-small mt-2 text-ash">{l.note}</dd>}
+                </Reveal>
+              ))}
             </dl>
-            <p className="mt-12 flex flex-wrap gap-x-8 gap-y-4">
-              <GhostLink href="/formacion">Formación</GhostLink>
-              <GhostLink href="/trayectoria">Trayectoria</GhostLink>
-            </p>
+          </div>
+
+          {/* Trayectoria */}
+          <div id="trayectoria" className="mt-20 grid scroll-mt-24 gap-10 md:mt-24 md:grid-cols-12">
+            <h3 className="t-heading md:col-span-4">Trayectoria</h3>
+            <ol className="md:col-span-8">
+              {timeline.map((e) => (
+                <Reveal
+                  as="li"
+                  key={`${e.date}-${e.title}`}
+                  y={12}
+                  className="grid grid-cols-[4.5rem_20px_1fr] items-baseline gap-x-4 border-b border-white/12 py-5 first:pt-0"
+                >
+                  <span className="t-label tabular-nums text-ash">{e.date === "9999" ? "Hoy" : e.date.slice(0, 4)}</span>
+                  <Spark index={kindIndex[e.kind]} className="h-3.5 w-3.5 translate-y-0.5" />
+                  <span>
+                    <span className="t-label block text-spark">{timelineKinds[e.kind]}</span>
+                    {e.href ? (
+                      <Link href={e.href} className="t-title link-ghost mt-2 inline-block text-bone">
+                        {e.title}
+                      </Link>
+                    ) : (
+                      <span className="t-title mt-2 block">{e.title}</span>
+                    )}
+                  </span>
+                </Reveal>
+              ))}
+            </ol>
           </div>
         </Frame>
       </section>
 
-      {/* ── 7. Contacto ── */}
+      {/* ── Contacto ── */}
       {hasContact && (
-        <section aria-labelledby="contacto-t" className="relative overflow-hidden py-28 md:py-40">
-          <div aria-hidden className="absolute inset-0 opacity-70">
+        <div className="relative overflow-hidden">
+          <div aria-hidden className="absolute inset-0 opacity-50">
             <Constellation seed={29} count={700} motes={60} spread={1.2} />
           </div>
-          <Frame className="relative text-center">
-            <Label>Contacto</Label>
-            <h2 id="contacto-t" className="t-display mx-auto mt-8 max-w-[12ch]">
-              <SplitReveal text="¿Hablamos de proyectos?" />
-            </h2>
-            <Reveal delay={0.3} className="mt-12 flex flex-col items-center gap-6">
-              <Magnetic>
-                <Button href="/contacto">Escribir un mensaje</Button>
-              </Magnetic>
-              <a href={`mailto:${profile.contact.email}`} className="t-title link-ghost text-mist hover:text-bone">
-                {profile.contact.email}
-              </a>
-            </Reveal>
-          </Frame>
-        </section>
+          <div className="relative">
+            <ContactSection inline />
+          </div>
+        </div>
       )}
     </>
   );
