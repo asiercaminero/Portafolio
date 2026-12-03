@@ -6,8 +6,8 @@ import { AnimatePresence, motion } from "motion/react";
 import type { ImageAsset } from "@/content/types";
 
 /**
- * Galería: recortes de 24 px de radio sobre el vacío; las piezas recortadas
- * flotan directamente sobre el negro. Visor a pantalla completa. Teclado: ← → y Esc.
+ * Galería: recortes de 24 px de radio; las piezas recortadas, sobre la placa
+ * de estudio gris claro. Visor a pantalla completa. Teclado: ← → y Esc.
  */
 export function Gallery({ images }: { images: ImageAsset[] }) {
   const [index, setIndex] = useState<number | null>(null);
@@ -27,7 +27,7 @@ export function Gallery({ images }: { images: ImageAsset[] }) {
                 }}
                 type="button"
                 onClick={() => setIndex(i)}
-                className={`group relative block w-full overflow-hidden rounded-[24px] ${img.cutout ? "" : "bg-bone/5"}`}
+                className={`group relative block w-full overflow-hidden rounded-[24px] ${img.cutout ? "plate" : "bg-bone/5"}`}
                 style={{ aspectRatio: img.cutout ? "4 / 3" : img.ratio ? String(img.ratio) : "4 / 3" }}
                 aria-label={`Ampliar imagen: ${img.alt}`}
               >
@@ -36,6 +36,7 @@ export function Gallery({ images }: { images: ImageAsset[] }) {
                   alt={img.alt}
                   fill
                   sizes="(min-width: 640px) 45vw, 100vw"
+                  quality={img.cutout ? 90 : undefined}
                   className={`transition-transform duration-700 ease-[var(--ease-out-soft)] group-hover:scale-[1.04] ${img.cutout ? "object-contain p-6" : "object-cover"}`}
                   loading="lazy"
                 />
@@ -142,7 +143,13 @@ function Viewer({
           </div>
           <div className="relative flex-1" onClick={onClose}>
             <div className="absolute inset-6 md:inset-x-10 md:inset-y-0">
-              <Image src={img.src} alt={img.alt} fill sizes="100vw" className={img.cutout ? "object-contain p-6 md:p-16" : "object-contain"} onClick={(e) => e.stopPropagation()} />
+              {img.cutout ? (
+                <div className="plate relative mx-auto h-full max-w-[1400px]" onClick={(e) => e.stopPropagation()}>
+                  <Image src={img.src} alt={img.alt} fill sizes="100vw" quality={90} className="object-contain p-8 md:p-16" />
+                </div>
+              ) : (
+                <Image src={img.src} alt={img.alt} fill sizes="100vw" className="object-contain" onClick={(e) => e.stopPropagation()} />
+              )}
             </div>
           </div>
           <div className="min-h-20 px-6 py-6 md:px-10">

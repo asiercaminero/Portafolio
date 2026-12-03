@@ -190,14 +190,11 @@ async function ProjectContent({ params }: { params: PageProps<"/proyectos/[slug]
 
           <Reveal immediate delay={0.2} y={40} className="relative aspect-[5/4] md:col-span-6">
             {lead?.cutout ? (
-              <>
-                <div aria-hidden className="absolute inset-0 opacity-40">
-                  <Constellation seed={Number(number) * 7} count={300} motes={24} spread={1.15} />
-                </div>
-                <FloatingPiece className="absolute inset-[4%]" range={40}>
-                  <Image src={lead.src} alt={lead.alt} fill priority sizes="(min-width: 768px) 50vw, 100vw" className="object-contain" />
+              <div className="plate absolute inset-0">
+                <FloatingPiece className="absolute inset-[7%]" range={30}>
+                  <Image src={lead.src} alt={lead.alt} fill priority quality={90} sizes="(min-width: 768px) 50vw, 100vw" className="object-contain" />
                 </FloatingPiece>
-              </>
+              </div>
             ) : lead ? (
               <figure className="absolute inset-0">
                 <div className="relative h-full w-full overflow-hidden rounded-[24px]">

@@ -88,7 +88,9 @@ export function ProjectIndex({ rows }: { rows: Row[] }) {
             transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
           >
             {current.image.cutout ? (
-              <Image src={current.image.src} alt="" fill sizes="340px" className="object-contain" />
+              <div className="plate relative h-full w-full">
+                <Image src={current.image.src} alt="" fill sizes="340px" quality={90} className="object-contain p-5" />
+              </div>
             ) : (
               <div className="relative h-full w-full overflow-hidden rounded-[24px]">
                 <Image src={current.image.src} alt="" fill sizes="340px" className="object-cover" />

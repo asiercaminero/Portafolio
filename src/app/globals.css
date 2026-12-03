@@ -156,6 +156,15 @@
     background-size: 100% 1px;
   }
 
+  /* Placa de estudio: fondo gris claro para las piezas recortadas.
+     Las fotos se tomaron sobre fondo claro; así los drones negros y el
+     metacrilato del robot conservan su silueta. */
+  .plate {
+    background: linear-gradient(180deg, #ededed 0%, #d3d3d3 100%);
+    border-radius: 24px;
+    overflow: hidden;
+  }
+
   /* Banda infinita */
   .marquee-track {
     animation: marquee var(--marquee-speed, 40s) linear infinite;

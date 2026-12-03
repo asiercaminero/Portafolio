@@ -9,7 +9,7 @@ import { Frame, Label } from "@/components/ui/primitives";
 
 /**
  * Proyecto en dos columnas, alternando lados (zigzag).
- * - Foto recortada: la pieza flota directamente sobre el negro, con partículas tenues detrás.
+ * - Foto recortada: la pieza sobre una placa de estudio gris claro.
  * - Foto o lámina completa: recorte de 24 px de radio, sin marco.
  * - Sin material: solo la nube de partículas. Nunca se inventa una imagen.
  */
@@ -97,21 +97,19 @@ export function ProjectFeature({
 function Visual({ visual, seed, priority }: { visual?: ImageAsset; seed: number; priority: boolean }) {
   if (visual?.cutout)
     return (
-      <>
-        <div aria-hidden className="absolute inset-0 opacity-40">
-          <Constellation seed={seed} count={260} motes={24} spread={1.15} />
-        </div>
-        <FloatingPiece className="absolute inset-[6%]">
+      <div className="plate absolute inset-0">
+        <FloatingPiece className="absolute inset-[7%]" range={30}>
           <Image
             src={visual.src}
             alt={visual.alt}
             fill
             priority={priority}
+            quality={90}
             sizes="(min-width: 768px) 55vw, 100vw"
             className="object-contain"
           />
         </FloatingPiece>
-      </>
+      </div>
     );
 
   if (visual)

@@ -43,7 +43,7 @@ for await (const file of walk(SRC)) {
   const info = await sharp(file)
     .rotate()
     .resize({ width: MAX_WIDTH, withoutEnlargement: true })
-    .webp({ quality: 82 })
+    .webp({ quality: 92, smartSubsample: true })
     .toFile(target);
   count++;
   console.log(`✓ ${rel} → ${path.relative(ROOT, target)} (${info.width}×${info.height}, ${Math.round(info.size / 1024)} KB)`);

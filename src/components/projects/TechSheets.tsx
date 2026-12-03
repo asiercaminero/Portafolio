@@ -77,25 +77,25 @@ const DRONES = { v1: "fpv-drone-01", v2: "fpv-drone-02" } as const;
 
 const droneRows: { label: string; v1: Cell; v2: Cell }[] = [
   { label: "Tipo", v1: { v: "FPV 5″" }, v2: { v: "FPV 5″" } },
-  { label: "Peso", v1: { v: "645 g con GoPro" }, v2: { v: "569 g" } },
-  { label: "Motores", v1: { v: "AxisFlying AE2207 V2" }, v2: { v: "iFlight XING-E Pro 2306" } },
-  { label: "KV", v1: { v: "1960 KV", keys: ["1960 KV"] }, v2: { v: "2450 KV", keys: ["2450 KV"] } },
-  { label: "Controlador de vuelo", v1: { v: "AxisFlying Argus F405" }, v2: { v: "SpeedyBee F405 V4" } },
-  { label: "ESC", v1: { v: "Argus 60 A", keys: ["60 A"] }, v2: { v: "BLS 55 A · 4 en 1", keys: ["55 A"] } },
-  { label: "Batería", v1: { v: "LiPo 6S · 1550 mAh", keys: ["6S"] }, v2: { v: "LiPo 4S · 1500 mAh", keys: ["4S"] } },
+  { label: "Peso", v1: { v: "569 g" }, v2: { v: "645 g con GoPro" } },
+  { label: "Motores", v1: { v: "iFlight XING-E Pro 2306" }, v2: { v: "AxisFlying AE2207 V2" } },
+  { label: "KV", v1: { v: "2450 KV", keys: ["2450 KV"] }, v2: { v: "1960 KV", keys: ["1960 KV"] } },
+  { label: "Controlador de vuelo", v1: { v: "SpeedyBee F405 V4" }, v2: { v: "AxisFlying Argus F405" } },
+  { label: "ESC", v1: { v: "BLS 55 A · 4 en 1", keys: ["55 A"] }, v2: { v: "Argus 60 A", keys: ["60 A"] } },
+  { label: "Batería", v1: { v: "LiPo 4S · 1500 mAh", keys: ["4S"] }, v2: { v: "LiPo 6S · 1550 mAh", keys: ["6S"] } },
   { label: "Protocolo de radio", v1: { v: "ExpressLRS 2,4 GHz" }, v2: { v: "ExpressLRS 2,4 GHz" } },
   { label: "Sistema de radio", v1: { v: "RadioMaster" }, v2: { v: "RadioMaster" } },
   { label: "Sistema de vídeo", v1: { v: "Analógico 5,8 GHz" }, v2: { v: "Analógico 5,8 GHz" } },
-  { label: "VTX", v1: { v: "Rush Tank Solo · 1,6 W" }, v2: { v: "SpeedyBee TX800 · 48CH" } },
-  { label: "Antena FPV", v1: { v: "Rush Cherry 5,8 GHz" }, v2: { v: "SpeedyBee 5,8 GHz" } },
+  { label: "VTX", v1: { v: "SpeedyBee TX800 · 48CH" }, v2: { v: "Rush Tank Solo · 1,6 W" } },
+  { label: "Antena FPV", v1: { v: "SpeedyBee 5,8 GHz" }, v2: { v: "Rush Cherry 5,8 GHz" } },
 ];
 
 /** Las cuatro diferencias que definen cada configuración. */
 const droneKeys: { label: string; v1: [string, string]; v2: [string, string] }[] = [
-  { label: "Alimentación", v1: ["6S", "LiPo · 1550 mAh"], v2: ["4S", "LiPo · 1500 mAh"] },
-  { label: "Motorización", v1: ["1960 KV", "AE2207 V2"], v2: ["2450 KV", "XING-E Pro 2306"] },
-  { label: "ESC", v1: ["60 A", "Argus"], v2: ["55 A", "BLS · 4 en 1"] },
-  { label: "Transmisión de vídeo", v1: ["1,6 W", "Rush Tank Solo"], v2: ["48CH", "SpeedyBee TX800"] },
+  { label: "Alimentación", v1: ["4S", "LiPo · 1500 mAh"], v2: ["6S", "LiPo · 1550 mAh"] },
+  { label: "Motorización", v1: ["2450 KV", "XING-E Pro 2306"], v2: ["1960 KV", "AE2207 V2"] },
+  { label: "ESC", v1: ["55 A", "BLS · 4 en 1"], v2: ["60 A", "Argus"] },
+  { label: "Transmisión de vídeo", v1: ["48CH", "SpeedyBee TX800"], v2: ["1,6 W", "Rush Tank Solo"] },
 ];
 
 export function DroneSpecSheet({ current, headingLevel = 2 }: { current?: string; headingLevel?: 2 | 3 }) {
