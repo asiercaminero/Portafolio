@@ -2,40 +2,27 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { skillGroups, skillLevels, softSkills } from "@/content/skills";
 import { getProject, projectNumber } from "@/content/projects";
-import type { SkillLevel } from "@/content/types";
-import { Container, PageIntro } from "@/components/ui/primitives";
-import { Reveal } from "@/components/ui/Reveal";
+import { Frame, PageIntro } from "@/components/ui/primitives";
 
 export const metadata: Metadata = {
   title: "Competencias",
   description:
-    "Conocimientos técnicos organizados por áreas: electrónica, drones FPV, automatización industrial, diseño, IoT y sistemas, diferenciando experiencia práctica, conocimientos básicos y formación en curso.",
+    "Conocimientos técnicos por áreas: electrónica, drones FPV, automatización industrial, diseño, IoT y sistemas, diferenciando experiencia práctica, conocimientos básicos y formación en curso.",
   alternates: { canonical: "/competencias" },
 };
 
-const levelStyle: Record<SkillLevel, string> = {
-  practica: "bg-accent",
-  basico: "border border-accent bg-transparent",
-  formacion: "border border-dashed border-fg-3 bg-transparent",
-};
-
+/** Referencias a proyectos como números enlazados: 01, 02… */
 function ProjectRefs({ slugs }: { slugs?: string[] }) {
   if (!slugs?.length) return null;
   return (
-    <span className="flex flex-wrap gap-1.5">
+    <span className="flex flex-wrap gap-3">
       {slugs.map((s) => {
         const p = getProject(s);
         if (!p) return null;
         return (
-          <Link
-            key={s}
-            href={`/proyectos/${s}`}
-            title={p.title}
-            className="inline-flex items-center gap-1.5 rounded-full border border-line px-2 py-0.5 font-mono text-[0.66rem] text-fg-2 transition-colors hover:border-line-strong hover:text-fg"
-          >
-            <span className="h-1.5 w-1.5 rounded-full" style={{ background: p.accent }} aria-hidden />
+          <Link key={s} href={`/proyectos/${s}`} title={p.title} className="t-nav tabular-nums text-machine-gray underline-control hover:text-figure-black">
             {projectNumber(s)}
-            <span className="sr-only">{p.title}</span>
+            <span className="sr-only"> {p.title}</span>
           </Link>
         );
       })}
@@ -46,71 +33,62 @@ function ProjectRefs({ slugs }: { slugs?: string[] }) {
 export default function SkillsPage() {
   return (
     <>
-      <PageIntro
-        index="06"
-        eyebrow="Competencias"
-        title="Competencias"
-        lede="Lo que ya he puesto en práctica y lo que estoy aprendiendo, contado con honestidad: sin porcentajes ni barras de nivel. Si una competencia la he usado en un proyecto real, la encontrarás enlazada a él."
-      />
+      <PageIntro label="Competencias" title="Competencias">
+        Lo que ya he puesto en práctica y lo que estoy aprendiendo, sin porcentajes ni barras de nivel. Los números
+        enlazan con los proyectos donde lo he aplicado.
+      </PageIntro>
 
-      <Container className="mt-14">
-        <ul className="flex flex-wrap gap-x-8 gap-y-3 border-y border-line py-4" aria-label="Leyenda">
-          {(Object.keys(skillLevels) as SkillLevel[]).map((l) => (
-            <li key={l} className="flex items-center gap-3 text-sm">
-              <span className={`h-2.5 w-2.5 rounded-full ${levelStyle[l]}`} aria-hidden />
-              <span className="text-fg">{skillLevels[l].label}</span>
-              <span className="text-fg-3">{skillLevels[l].description}</span>
-            </li>
-          ))}
-        </ul>
-      </Container>
-
-      <Container className="mt-16 md:mt-20">
-        <div className="grid gap-x-6 gap-y-16 md:grid-cols-2 xl:grid-cols-3">
-          {skillGroups.map((g, i) => (
-            <Reveal key={g.id} delay={(i % 3) * 0.06} as="section">
-              <div className="border-t border-line pt-5">
-                <p className="label tabular-nums text-spark">{String(i + 1).padStart(2, "0")}</p>
-                <h2 className="mt-3 text-2xl font-medium tracking-[-0.02em]">{g.title}</h2>
-                {g.note && <p className="mt-2 text-sm text-fg-3">{g.note}</p>}
-                <ul className="mt-6 divide-y divide-line border-y border-line">
-                  {g.skills.map((s) => (
-                    <li key={s.name} className="flex flex-wrap items-center justify-between gap-x-4 gap-y-2 py-3">
-                      <span className="flex items-center gap-3">
-                        {s.level ? (
-                          <span className={`h-2.5 w-2.5 shrink-0 rounded-full ${levelStyle[s.level]}`} title={skillLevels[s.level].label} aria-hidden />
-                        ) : (
-                          <span className="h-2.5 w-2.5 shrink-0" aria-hidden />
-                        )}
-                        <span className="text-sm">{s.name}</span>
-                        {s.level && <span className="sr-only">({skillLevels[s.level].label})</span>}
-                      </span>
-                      <ProjectRefs slugs={s.projects} />
-                    </li>
-                  ))}
-                </ul>
-              </div>
-            </Reveal>
-          ))}
+      <Frame className="py-16 md:py-20">
+        {/* Cabecera de la tabla */}
+        <div className="hidden grid-cols-12 gap-6 pb-4 md:grid">
+          <span className="t-nav col-span-3 text-machine-gray">Área</span>
+          <span className="t-nav col-span-4 text-machine-gray">Competencia</span>
+          <span className="t-nav col-span-3 text-machine-gray">Nivel</span>
+          <span className="t-nav col-span-2 text-right text-machine-gray">Proyectos</span>
         </div>
-      </Container>
 
-      <Container className="mt-28">
-        <div className="grid gap-8 border-t border-line pt-6 md:grid-cols-12">
+        {skillGroups.map((g) => (
+          <section key={g.id} aria-labelledby={`g-${g.id}`} className="grid gap-4 border-t border-calibration-gray py-8 md:grid-cols-12 md:gap-6">
+            <div className="md:col-span-3">
+              <h2 id={`g-${g.id}`} className="t-heading">
+                {g.title}
+              </h2>
+              {g.note && <p className="t-body mt-2 text-machine-gray">{g.note}</p>}
+            </div>
+            <ul className="md:col-span-9">
+              {g.skills.map((s) => (
+                <li key={s.name} className="grid grid-cols-12 gap-x-6 gap-y-1 border-t border-calibration-gray py-3 first:border-t-0 first:pt-0 md:first:pt-0">
+                  <span className="t-body col-span-12 sm:col-span-5 md:col-span-5">{s.name}</span>
+                  <span className="t-nav col-span-8 text-machine-gray sm:col-span-4 sm:pt-1">{s.level ? skillLevels[s.level].label : "—"}</span>
+                  <span className="col-span-4 flex justify-end sm:col-span-3 sm:pt-1">
+                    <ProjectRefs slugs={s.projects} />
+                  </span>
+                </li>
+              ))}
+            </ul>
+          </section>
+        ))}
+        <div className="border-t border-calibration-gray" />
+      </Frame>
+
+      <section aria-labelledby="transversales" className="border-t border-calibration-gray">
+        <Frame className="grid gap-10 py-20 md:grid-cols-12 md:py-24">
           <div className="md:col-span-3">
-            <h2 className="label">Competencias transversales</h2>
-            <p className="mt-3 text-sm text-fg-3">Relacionadas con los proyectos donde las he puesto en práctica.</p>
+            <h2 id="transversales" className="t-heading">
+              Competencias transversales
+            </h2>
+            <p className="t-body mt-3 text-machine-gray">Con los proyectos donde las he puesto en práctica.</p>
           </div>
-          <ul className="grid gap-px overflow-hidden rounded-none border border-line bg-line sm:grid-cols-2 md:col-span-9 lg:grid-cols-4">
+          <ul className="border-b border-calibration-gray md:col-span-9">
             {softSkills.map((s) => (
-              <li key={s.name} className="flex flex-col justify-between gap-6 bg-bg p-5">
-                <span className="font-medium">{s.name}</span>
+              <li key={s.name} className="flex items-baseline justify-between gap-6 border-t border-calibration-gray py-4">
+                <span className="t-media">{s.name}</span>
                 <ProjectRefs slugs={s.projects} />
               </li>
             ))}
           </ul>
-        </div>
-      </Container>
+        </Frame>
+      </section>
     </>
   );
 }

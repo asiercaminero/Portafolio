@@ -1,25 +1,44 @@
 import Link from "next/link";
 import { nav } from "@/lib/site";
-import { profile, contactLinks } from "@/content/profile";
+import { chronological } from "@/content/projects";
+import { contactLinks, profile } from "@/content/profile";
+import { Label } from "@/components/ui/primitives";
 
+/** Matriz de navegación del pie: grupos densos, 40 px entre grupos. */
 export function SiteFooter() {
   return (
-    <footer className="relative overflow-hidden border-t border-line">
-      <div className="mx-auto grid max-w-[1280px] gap-14 px-6 pb-12 pt-28 md:grid-cols-12 md:px-10 md:pt-40">
-        <div className="md:col-span-6">
-          <p className="display text-[clamp(2.6rem,5vw,4.4rem)]">{profile.headline}</p>
-          <p className="lede mt-6 max-w-sm text-fg-2">
-            {profile.occupation} en {profile.location}. Este portafolio crece con cada proyecto nuevo: vuelve pronto.
-          </p>
+    <footer className="border-t border-calibration-gray bg-lab-white text-figure-black">
+      <div className="grid gap-10 px-5 py-20 md:grid-cols-12 md:px-10 md:py-24">
+        <div className="md:col-span-4">
+          <p className="t-nav">{profile.name}</p>
+          <p className="t-body mt-5 max-w-[22rem] text-machine-gray">{profile.occupation}. Bizkaia.</p>
         </div>
-        <nav aria-label="Pie de página" className="grid gap-10 sm:grid-cols-2 md:col-span-6">
+
+        <nav aria-label="Pie de página" className="grid gap-10 sm:grid-cols-3 md:col-span-8">
           <div>
-            <p className="label mb-5">Secciones</p>
-            <ul className="grid gap-2.5">
+            <Label as="h2">Secciones</Label>
+            <ul className="mt-5 grid gap-4">
+              <li>
+                <Link href="/" className="t-nav hover:text-machine-gray">
+                  Inicio
+                </Link>
+              </li>
               {nav.map((n) => (
                 <li key={n.href}>
-                  <Link href={n.href} className="link-underline text-[0.95rem] text-fg-3 transition-colors hover:text-fg">
+                  <Link href={n.href} className="t-nav hover:text-machine-gray">
                     {n.label}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </div>
+          <div>
+            <Label as="h2">Proyectos</Label>
+            <ul className="mt-5 grid gap-4">
+              {chronological.map((p) => (
+                <li key={p.slug}>
+                  <Link href={`/proyectos/${p.slug}`} className="t-body hover:text-machine-gray">
+                    {p.title}
                   </Link>
                 </li>
               ))}
@@ -27,17 +46,16 @@ export function SiteFooter() {
           </div>
           {contactLinks.length > 0 && (
             <div>
-              <p className="label mb-5">Contacto</p>
-              <ul className="grid gap-2.5">
+              <Label as="h2">Contacto</Label>
+              <ul className="mt-5 grid gap-4">
                 {contactLinks.map((c) => (
                   <li key={c.key}>
                     <a
                       href={c.href}
-                      className="link-underline text-[0.95rem] text-fg-3 transition-colors hover:text-fg"
-                      rel="noopener noreferrer"
-                      target={c.key === "email" ? undefined : "_blank"}
+                      className="t-button underline-control break-all"
+                      {...(c.key === "email" ? {} : { target: "_blank", rel: "noopener noreferrer" })}
                     >
-                      {c.label}
+                      {c.value}
                     </a>
                   </li>
                 ))}
@@ -46,16 +64,9 @@ export function SiteFooter() {
           )}
         </nav>
       </div>
-      <p
-        aria-hidden
-        className="display pointer-events-none mx-auto max-w-[1280px] select-none whitespace-nowrap px-4 text-center leading-[0.9] tracking-[-0.03em] text-fg"
-        style={{ fontSize: "clamp(2.6rem, 10.4vw, 9.6rem)" }}
-      >
-        {profile.name}
-      </p>
-      <div className="mx-auto flex max-w-[1280px] flex-wrap items-center justify-between gap-3 px-6 py-8 md:px-10">
-        <p className="label">© {profile.name}</p>
-        <p className="label">Bizkaia · Diseñado y construido como espacio en evolución</p>
+      <div className="flex flex-wrap items-center justify-between gap-4 border-t border-calibration-gray px-5 py-6 md:px-10">
+        <Label>© {profile.name}</Label>
+        <Label>Portafolio en evolución</Label>
       </div>
     </footer>
   );

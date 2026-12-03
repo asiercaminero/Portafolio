@@ -1,215 +1,137 @@
 import Link from "next/link";
 import type { ReactNode } from "react";
-import { ArrowUpRight, ArrowRight } from "lucide-react";
 import type { ExternalLink, Fact } from "@/content/types";
-import { Magnetic, SplitReveal } from "@/components/fx/Interactive";
-import { Constellation } from "@/components/fx/Constellation";
 
-export function Container({
-  children,
-  className = "",
-}: {
-  children: ReactNode;
-  className?: string;
-}) {
-  return (
-    <div className={`mx-auto w-full max-w-[1280px] px-6 md:px-10 ${className}`}>
+/** Márgenes laterales de la página: composición de borde a borde, sin caja centrada. */
+export function Frame({ children, className = "" }: { children: ReactNode; className?: string }) {
+  return <div className={`px-5 md:px-10 ${className}`}>{children}</div>;
+}
+
+/** Etiqueta técnica: Machina 14 px en mayúsculas, gris máquina. */
+export function Label({ children, className = "", as: Tag = "p" }: { children: ReactNode; className?: string; as?: "p" | "span" | "h2" | "h3" | "dt" }) {
+  return <Tag className={`t-nav text-muted ${className}`}>{children}</Tag>;
+}
+
+/** Botón negro: radio de 24 px, 32 px de relleno lateral, sin relleno vertical. */
+export function Button({ href, children, className = "" }: { href: string; children: ReactNode; className?: string }) {
+  const cls = `t-button inline-flex h-11 items-center rounded-[24px] border border-ink bg-ink px-8 text-surface transition-colors duration-300 hover:bg-transparent hover:text-ink ${className}`;
+  return /^(https?:|mailto:)/.test(href) ? (
+    <a href={href} className={cls}>
       {children}
-    </div>
-  );
-}
-
-/** Etiqueta pequeña en ámbar, con número opcional. */
-export function Eyebrow({ index, children, className = "" }: { index?: string; children: ReactNode; className?: string }) {
-  return (
-    <p className={`label flex items-center gap-3 ${className}`}>
-      {index && <span className="tabular-nums text-fg">{index}</span>}
-      <span>{children}</span>
-    </p>
-  );
-}
-
-/** Cabecera de sección: titular enorme a la izquierda, texto ligero a la derecha. */
-export function SectionHeader({
-  index,
-  eyebrow,
-  title,
-  children,
-  action,
-  id,
-}: {
-  index?: string;
-  eyebrow: string;
-  title: ReactNode;
-  children?: ReactNode;
-  action?: ReactNode;
-  id?: string;
-}) {
-  return (
-    <div className="grid gap-8 md:grid-cols-12 md:gap-10">
-      <h2 id={id} className="display text-[clamp(2.3rem,5.2vw,4.6rem)] text-balance md:col-span-7">
-        {typeof title === "string" ? <SplitReveal text={title} /> : title}
-      </h2>
-      <div className="flex flex-col justify-end gap-6 md:col-span-5 md:pb-2">
-        <Eyebrow index={index}>{eyebrow}</Eyebrow>
-        {children && <div className="lede max-w-[30rem] text-fg-2 text-pretty">{children}</div>}
-        {action && <div>{action}</div>}
-      </div>
-    </div>
-  );
-}
-
-/** Introducción de página interior: titular a la izquierda y una pequeña constelación. */
-export function PageIntro({
-  index,
-  eyebrow,
-  title,
-  lede,
-  children,
-}: {
-  index: string;
-  eyebrow: string;
-  title: ReactNode;
-  lede?: ReactNode;
-  children?: ReactNode;
-}) {
-  return (
-    <div className="relative overflow-hidden border-b border-line">
-      <div className="absolute inset-y-0 right-0 hidden w-[42%] bg-bg-3 md:block">
-        <Constellation seed={(parseInt(index, 10) || 1) * 13} count={700} motes={40} spread={0.8} />
-      </div>
-      <Container className="relative pb-20 pt-36 md:pb-28 md:pt-48">
-        <Eyebrow index={index}>{eyebrow}</Eyebrow>
-        <h1 className="display mt-8 max-w-4xl text-[clamp(2.8rem,7.6vw,6.4rem)] text-balance md:max-w-[54%]">
-          {typeof title === "string" ? <SplitReveal text={title} immediate /> : title}
-        </h1>
-        {lede && <p className="lede mt-10 max-w-[34rem] text-pretty md:max-w-[46%]">{lede}</p>}
-        {children}
-      </Container>
-    </div>
-  );
-}
-
-export function Tag({
-  children,
-  tone = "default",
-}: {
-  children: ReactNode;
-  tone?: "default" | "accent";
-}) {
-  return (
-    <span
-      className={`inline-flex items-center rounded-full px-3 py-1 font-display text-[0.75rem] uppercase tracking-[0.02em] ring-1 ring-inset ${
-        tone === "accent" ? "text-accent-text ring-accent/40" : "text-fg-2 ring-line-strong"
-      }`}
-    >
-      {children}
-    </span>
-  );
-}
-
-/** Enlace fantasma: texto en mayúsculas sin contenedor. */
-export function ArrowLink({
-  href,
-  children,
-  className = "",
-}: {
-  href: string;
-  children: ReactNode;
-  className?: string;
-}) {
-  const external = /^https?:/.test(href);
-  const Icon = external ? ArrowUpRight : ArrowRight;
-  const cls = `group inline-flex items-center gap-2 py-2 font-display text-[0.8125rem] uppercase tracking-[0.02em] text-fg-3 transition-colors duration-300 hover:text-fg ${className}`;
-  const inner = (
-    <>
-      <span className="link-underline">{children}</span>
-      <Icon
-        className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-px"
-        aria-hidden
-      />
-    </>
-  );
-  return external ? (
-    <a href={href} target="_blank" rel="noopener noreferrer" className={cls}>
-      {inner}
-      <span className="sr-only">(se abre en una pestaña nueva)</span>
     </a>
   ) : (
     <Link href={href} className={cls}>
-      {inner}
+      {children}
     </Link>
   );
 }
 
-/** Botón: píldora violeta (acción principal, una por vista) o enlace fantasma. */
-export function Button({
-  href,
-  children,
-  variant = "solid",
-}: {
-  href: string;
-  children: ReactNode;
-  variant?: "solid" | "ghost";
-}) {
-  if (variant === "ghost") return <ArrowLink href={href}>{children}</ArrowLink>;
+/** Control subrayado: acción secundaria, solo texto y una línea de 1 px. */
+export function TextLink({ href, children, className = "" }: { href: string; children: ReactNode; className?: string }) {
+  const cls = `t-button underline-control text-ink ${className}`;
+  if (/^https?:/.test(href))
+    return (
+      <a href={href} target="_blank" rel="noopener noreferrer" className={cls}>
+        {children}
+        <span className="sr-only"> (se abre en una pestaña nueva)</span>
+      </a>
+    );
+  if (href.startsWith("mailto:"))
+    return (
+      <a href={href} className={cls}>
+        {children}
+      </a>
+    );
   return (
-    <Magnetic strength={0.2}>
-      <Link
-        href={href}
-        className="group inline-flex h-12 items-center gap-3 rounded-[24px] border border-accent bg-accent px-8 text-[0.875rem] font-medium text-accent-fg transition-colors duration-300 hover:bg-transparent hover:text-fg"
-      >
-        <span>{children}</span>
-        <ArrowRight className="h-4 w-4 transition-transform duration-500 group-hover:translate-x-1" aria-hidden />
-      </Link>
-    </Magnetic>
+    <Link href={href} className={cls}>
+      {children}
+    </Link>
   );
 }
 
-export function FactList({
-  facts,
-  className = "",
-  columns = 2,
-}: {
-  facts: Fact[];
-  className?: string;
-  columns?: 1 | 2;
-}) {
-  if (!facts.length) return null;
+/** Apertura de página interior: etiqueta, titular de 122 px y texto de 16 px debajo. */
+export function PageIntro({ label, title, children }: { label: string; title: ReactNode; children?: ReactNode }) {
   return (
-    <dl className={`grid ${columns === 1 ? "grid-cols-1" : "grid-cols-2"} gap-x-8 gap-y-7 ${className}`}>
-      {facts.map((f) => (
-        <div key={f.label}>
-          <dt className="label">{f.label}</dt>
-          <dd className="mt-2 text-[1.05rem] font-normal text-fg">{f.value}</dd>
+    <header className="border-b border-calibration-gray">
+      <Frame className="pb-14 pt-[136px] md:pb-20 md:pt-[178px]">
+        <Label>{label}</Label>
+        <h1 className="t-display mt-8 max-w-[14ch] text-balance">{title}</h1>
+        {children && <div className="t-body mt-8 max-w-[34rem] text-figure-black text-pretty">{children}</div>}
+      </Frame>
+    </header>
+  );
+}
+
+/** Título de sección sobre blanco: Machina en mayúsculas con su etiqueta. */
+export function SectionTitle({ label, title, id, children }: { label: string; title: ReactNode; id?: string; children?: ReactNode }) {
+  return (
+    <div className="grid gap-5 md:grid-cols-12 md:gap-10">
+      <Label className="md:col-span-3 md:pt-3">{label}</Label>
+      <div className="md:col-span-9">
+        <h2 id={id} className="t-stat max-w-[18ch] text-balance text-ink">
+          {title}
+        </h2>
+        {children && <div className="t-body-lg mt-5 max-w-[36rem] text-ink text-pretty">{children}</div>}
+      </div>
+    </div>
+  );
+}
+
+/**
+ * Raíl de especificaciones: filas alineadas a la derecha, separadas por reglas de 1 px.
+ * El valor va en Machina gris máquina; la etiqueta, en texto pequeño.
+ */
+export function SpecRail({ rows, className = "" }: { rows: { value: string; label: string }[]; className?: string }) {
+  if (!rows.length) return null;
+  return (
+    <dl className={`border-b border-rule ${className}`}>
+      {rows.map((r) => (
+        <div key={r.label} className="flex flex-col items-end border-t border-rule py-5 text-right">
+          <dd className="t-stat tabular-nums text-muted">{r.value}</dd>
+          <dt className="t-body mt-1 max-w-[22rem] text-muted">{r.label}</dt>
         </div>
       ))}
     </dl>
   );
 }
 
+/** Ficha de datos con valores de texto: etiqueta a la izquierda, valor a la derecha. */
+export function FactRows({ facts, className = "" }: { facts: Fact[]; className?: string }) {
+  if (!facts.length) return null;
+  return (
+    <dl className={`border-b border-rule ${className}`}>
+      {facts.map((f) => (
+        <div key={f.label} className="flex items-baseline justify-between gap-6 border-t border-rule py-4">
+          <dt className="t-nav shrink-0 text-muted">{f.label}</dt>
+          <dd className="t-body text-right text-ink">{f.value}</dd>
+        </div>
+      ))}
+    </dl>
+  );
+}
+
+/** Lista con reglas de 1 px. */
+export function RuledList({ items, className = "" }: { items: ReactNode[]; className?: string }) {
+  if (!items.length) return null;
+  return (
+    <ul className={`border-b border-rule ${className}`}>
+      {items.map((it, i) => (
+        <li key={i} className="t-body border-t border-rule py-3 text-ink">
+          {it}
+        </li>
+      ))}
+    </ul>
+  );
+}
+
 export function ExternalLinks({ links }: { links: ExternalLink[] }) {
   if (!links.length) return null;
   return (
-    <ul className="grid gap-1">
+    <ul className="border-b border-rule">
       {links.map((l) => (
-        <li key={l.href}>
-          <a
-            href={l.href}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="group flex items-start justify-between gap-6 py-3"
-          >
-            <span>
-              <span className="link-underline text-[1.05rem] font-normal">{l.label}</span>
-              {l.note && <span className="mt-1 block text-sm text-fg-3">{l.note}</span>}
-            </span>
-            <ArrowUpRight
-              className="mt-1 h-4 w-4 shrink-0 text-fg-3 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-fg"
-              aria-hidden
-            />
-            <span className="sr-only">(se abre en una pestaña nueva)</span>
-          </a>
+        <li key={l.href} className="border-t border-rule py-4">
+          <TextLink href={l.href}>{l.label}</TextLink>
+          {l.note && <p className="t-body mt-2 text-muted">{l.note}</p>}
         </li>
       ))}
     </ul>

@@ -1,50 +1,59 @@
-# Sistema de diseño · «Dossier técnico»
+# Sistema de diseño · referencia FigureAI
 
-El portafolio se lee como **la documentación de un laboratorio de robótica**: lienzo blanco, texto negro exacto y titulares técnicos en mayúsculas. Los proyectos aparecen como **capítulos negros a sangre**, con la lámina o la foto ocupando todo el ancho. No hay color: la jerarquía la dan la escala, las reglas de 1 px y el cambio blanco/negro.
-
-Reglas duras: **sin colores saturados, sin degradados, sin sombras, sin tarjetas flotantes**. Las imágenes van con esquinas rectas.
+El portafolio se plantea como **un catálogo de laboratorio**: amplios campos blancos, texto negro exacto y capítulos negros a sangre. Todo sale de una sola referencia (FigureAI) y no se mezcla con sistemas anteriores. No hay ilustraciones generativas, colores saturados, degradados ni sombras.
 
 ## 1. Color
 
-| Token | Valor | Uso |
+| Nombre | Valor | Uso |
 |---|---|---|
-| `--bg` | `#ffffff` blanco laboratorio | Lienzo |
-| `--bg-3` | `#f2f2f2` | Fondo de láminas y de la ilustración del hero |
-| `--fg` | `#0c0c0c` negro Figure | Texto, botón relleno, marca |
-| `--fg-3` | `#6d6d6d` gris máquina | Etiquetas, datos secundarios, navegación inactiva |
-| `--line` | `#cecece` gris calibración | Reglas de 1 px |
+| Blanco laboratorio | `#ffffff` | Lienzo, superficies claras, texto sobre negro |
+| Negro Figure | `#0c0c0c` | Texto, botón relleno, controles subrayados |
+| Negro absoluto | `#000000` | Capítulos de proyecto a sangre y paneles de apertura sin foto |
+| Gris máquina | `#6d6d6d` | Cifras técnicas, etiquetas, metadatos y navegación inactiva |
+| Gris calibración | `#cecece` | Reglas de 1 px y separadores de navegación |
 
-Los **capítulos negros** (`#000`) se crean poniendo la clase `dark` en la sección: las variables cambian solas a texto blanco y reglas oscuras. El mismo bloque sirve de tema oscuro opcional (botón de la cabecera).
+Dentro de un capítulo negro (`.media`), los metadatos pasan a gris calibración y las reglas a gris máquina. Nunca se usa gris máquina para texto largo sobre negro.
 
 ## 2. Tipografía
 
-- **Space Grotesk** (`font-display`, sustituto de PP Neue Machina): titulares en mayúsculas (`.display`), cifras de la ficha técnica y navegación (`.label`). Siempre peso 400.
-- **Inter** (sustituto de Neue Haas Grotesk): texto de lectura a 16–17 px con interlineado 1,5–1,6 y botones en peso 500.
+| Clase | Familia | Tamaño / interlineado | Uso |
+|---|---|---|---|
+| `t-display` | Space Grotesk 400, mayúsculas | 122 px / 1, −1,22 px | Nombre de la portada y títulos de página |
+| `t-stat` | Space Grotesk 400 | 52 px / 1,11 | Cifras del raíl técnico y títulos de sección |
+| `t-media` | Space Grotesk 400, mayúsculas | 28 px / 1,11 | Títulos sobre capítulos negros y filas destacadas |
+| `t-nav` | Space Grotesk 400, mayúsculas | 14 px / 1, +0,28 px | Navegación, etiquetas y fechas |
+| `t-heading` | Inter 400 | 22 px / 1,1 | Encabezados editoriales en minúscula |
+| `t-body-lg` | Inter 400 | 17 px / 1,6 | Párrafos explicativos |
+| `t-body` | Inter 400 | 16 px / 1,5 | Texto general |
+| `t-button` | Inter 500 | 14 px / 1,2 | Botones y controles subrayados |
 
-## 3. Formas
+Space Grotesk sustituye a PP Neue Machina e Inter a Neue Haas Grotesk. Nunca se usa negrita en los titulares.
 
-- Botones: radio de **24 px**, relleno negro, 32 px de padding lateral. Al pasar el ratón se vacían.
-- Imágenes y láminas: **0 px** de radio, a sangre en la portada.
-- Filas de datos separadas por reglas de 1 px.
+## 3. Formas y ritmo
+
+- Botón: negro, **24 px de radio**, 32 px de relleno lateral, sin relleno vertical. Al pasar el ratón se vacía.
+- Control secundario: solo texto con un subrayado de 1 px.
+- Imágenes, capítulos e inputs: **0 px** de radio. Sin tarjetas flotantes.
+- Campos de formulario: transparentes, con una sola línea negra inferior.
+- Ritmo base de 4 px; 20 px entre elementos, 32 px de relleno y 40 px entre grupos.
 
 ## 4. Componentes
 
 | Componente | Descripción |
 |---|---|
-| `SiteHeader` | Transparente; al hacer scroll, blanco translúcido con desenfoque de 16 px y regla inferior. Marca escalonada, enlaces técnicos en mayúsculas y botón «Índice». |
-| Hero | Ilustración generativa (nube de puntos monocroma) a la izquierda, nombre gigante a la derecha. |
-| Ficha técnica | Filas con etiqueta a la izquierda y cifra alineada a la derecha, separadas por reglas. Solo cifras reales. |
-| Capítulos de proyecto | Lámina o foto a sangre sobre negro; debajo, número, categoría, título, resumen y enlace. |
-| Concursos | Filas con año y lugar, nombre del concurso en grande y reconocimiento alineado a la derecha. |
-| `ProjectPlate` | Lámina sin foto: motivo técnico de trazo fino. Es claramente una ilustración. |
-| `Constellation` | Nube de triángulos de trazo fino en canvas que sigue el tema (`var(--fg)`, grises). Decorativa. |
+| `SiteHeader` | 98 px de alto, blanco translúcido con desenfoque de 16 px. Nombre a la izquierda y seis enlaces técnicos separados por reglas de 1 px. En móvil, botón «Menú». |
+| Hero | Pieza real del proyecto (modelo del badén de Electrobump) sobre blanco a la izquierda y nombre a 122 px a la derecha, con texto de 16 px debajo. |
+| `SpecRail` | Seis filas alineadas a la derecha: cifra en Machina gris y etiqueta pequeña, separadas por reglas de 1 px. Solo cifras reales. |
+| `ProjectChapter` | Capítulo negro a sangre. Con fotografía, la foto lo ocupa todo; sin fotografía, queda en negro con el número del proyecto. Título y resumen en blanco en la esquina inferior. |
+| `AwardRows` | Concursos como filas de especificación: año y lugar, nombre del concurso y premio alineado a la derecha. |
+| `ContactSection` | Correo como control subrayado y formulario mínimo que abre la aplicación de correo. |
+| Pie | Matriz de navegación: secciones, proyectos y contacto en grupos separados 40 px. |
 
-## 5. Composición de la portada
+## 5. Imágenes
 
-Hero → ficha técnica → proyectos en capítulos negros → concursos → pie. No hay páginas de información personal.
+La fotografía es el sistema gráfico principal y funciona como prueba, no como decoración. Solo se usa material real: mientras no haya fotos de los drones o del robot, sus capítulos quedan en negro. Nunca se inventan imágenes.
 
 ## 6. Movimiento y accesibilidad
 
-- Motion (`motion/react`): aparición con opacidad y 18 px, titulares palabra a palabra, contadores en la ficha técnica.
-- Todo se desactiva con «reducir movimiento».
-- HTML semántico, enlace «Saltar al contenido», foco visible de 1 px y navegación completa por teclado. Las ilustraciones son `aria-hidden`.
+- Motion: aparición con opacidad y 12 px, y transición de opacidad entre páginas. Todo se desactiva con «reducir movimiento».
+- HTML semántico, enlace «Saltar al contenido», foco visible de 1 px y navegación completa por teclado.

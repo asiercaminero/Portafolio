@@ -5,16 +5,16 @@ export const siteUrl = (process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:30
 
 export const siteName = "Asier Caminero";
 export const siteDescription =
-  "Portafolio personal de Asier Caminero, estudiante de Automatización y Robótica Industrial: proyectos de drones FPV, robótica con ESP32 e innovación, reconocimientos y trayectoria.";
+  "Portafolio de Asier Caminero, estudiante de Automatización y Robótica Industrial: Electrobump, dos drones FPV, un robot móvil con ESP32 y los concursos de innovación.";
 
-export type NavItem = { href: string; label: string; primary?: boolean };
+export type NavItem = { href: string; label: string };
 
+/** Navegación técnica de la cabecera (seis etiquetas, como en la referencia). */
 export const nav: NavItem[] = [
-  { href: "/", label: "Inicio" },
-  { href: "/proyectos", label: "Proyectos", primary: true },
-  { href: "/reconocimientos", label: "Concursos", primary: true },
-  { href: "/trayectoria", label: "Trayectoria", primary: true },
-  { href: "/formacion", label: "Formación", primary: true },
+  { href: "/proyectos", label: "Proyectos" },
+  { href: "/reconocimientos", label: "Concursos" },
+  { href: "/trayectoria", label: "Trayectoria" },
+  { href: "/formacion", label: "Formación" },
   { href: "/competencias", label: "Competencias" },
   ...(hasContact ? [{ href: "/contacto", label: "Contacto" }] : []),
 ];

@@ -1,8 +1,9 @@
 import type { Metadata } from "next";
-import { chronological, projectNumber } from "@/content/projects";
+import Link from "next/link";
+import { categories, chronological, projectNumber, projects } from "@/content/projects";
 import { projectMedia } from "@/lib/media";
-import { Container, PageIntro } from "@/components/ui/primitives";
-import { ProjectsExplorer } from "@/components/projects/ProjectsExplorer";
+import { Frame, PageIntro } from "@/components/ui/primitives";
+import { ProjectChapter } from "@/components/projects/ProjectChapter";
 
 export const metadata: Metadata = {
   title: "Proyectos",
@@ -11,18 +12,40 @@ export const metadata: Metadata = {
 };
 
 export default function ProjectsPage() {
-  const items = chronological.map((p) => ({ project: p, cover: projectMedia(p).cover, number: projectNumber(p.slug) }));
+  const total = String(projects.length).padStart(2, "0");
   return (
     <>
-      <PageIntro
-        index="03"
-        eyebrow="Proyectos"
-        title="Proyectos"
-        lede="Lo que he investigado, diseñado y construido. Una idea de energía urbana, dos drones y un robot: cada proyecto empieza donde terminó el anterior."
-      />
-      <Container className="mt-16 md:mt-24">
-        <ProjectsExplorer items={items} />
-      </Container>
+      <PageIntro label={`Proyectos · ${total}`} title="Proyectos">
+        Lo que he investigado, diseñado y construido. Una idea de energía urbana, dos drones y un robot: cada proyecto
+        empieza donde terminó el anterior.
+      </PageIntro>
+
+      {/* Índice: una fila por proyecto */}
+      <Frame className="py-16 md:py-20">
+        <ol className="border-b border-calibration-gray">
+          {chronological.map((p) => (
+            <li key={p.slug} className="border-t border-calibration-gray">
+              <Link href={`/proyectos/${p.slug}`} className="group grid items-baseline gap-2 py-5 sm:grid-cols-12 sm:gap-6">
+                <span className="t-nav tabular-nums text-machine-gray sm:col-span-1">{projectNumber(p.slug)}</span>
+                <span className="t-media group-hover:text-machine-gray sm:col-span-6">{p.title}</span>
+                <span className="t-nav text-machine-gray sm:col-span-3">{categories[p.category]}</span>
+                <span className="t-nav text-machine-gray sm:col-span-2 sm:text-right">{p.dateLabel}</span>
+              </Link>
+            </li>
+          ))}
+        </ol>
+      </Frame>
+
+      {chronological.map((p, i) => (
+        <ProjectChapter
+          key={p.slug}
+          project={p}
+          cover={projectMedia(p).cover}
+          number={projectNumber(p.slug)}
+          total={total}
+          priority={i === 0}
+        />
+      ))}
     </>
   );
 }

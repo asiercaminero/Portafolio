@@ -21,12 +21,11 @@ export default function OpengraphImage() {
         }}
       >
         <div style={{ display: "flex", justifyContent: "space-between", fontSize: 22, letterSpacing: 3, color: "#6d6d6d" }}>
-          <span>PORTAFOLIO PERSONAL</span>
-          <span>BIZKAIA</span>
+          <span>PORTAFOLIO</span>
+          <span>PROYECTOS · CONCURSOS</span>
         </div>
         <div style={{ display: "flex", flexDirection: "column" }}>
-          <div style={{ fontSize: 30, color: "#6d6d6d", letterSpacing: 2 }}>{profile.headline}</div>
-          <div style={{ fontSize: 150, fontWeight: 400, letterSpacing: -7, lineHeight: 0.95, marginTop: 24 }}>ASIER</div>
+                    <div style={{ fontSize: 150, fontWeight: 400, letterSpacing: -7, lineHeight: 0.95, marginTop: 24 }}>ASIER</div>
           <div style={{ fontSize: 150, fontWeight: 400, letterSpacing: -7, lineHeight: 0.95, color: "#0c0c0c" }}>CAMINERO</div>
         </div>
         <div style={{ display: "flex", fontSize: 26, color: "#6d6d6d" }}>{profile.occupation}</div>

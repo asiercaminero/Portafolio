@@ -86,7 +86,7 @@ Eso es todo: aparecerá automáticamente en Proyectos, en la página de inicio (
 
 Campos disponibles (todos los opcionales se ocultan si no tienen contenido): `facts`, `cover`, `gallery`, `videos`, `skills`, `technologies`, `contribution`, `sections`, `process`, `challenges`, `learnings`, `awards`, `links`, `related`, `modules`. Consulta `src/content/types.ts`.
 
-`category` admite `innovacion`, `drones` o `robotica`. Para crear una categoría nueva, añádela al tipo `ProjectCategory` en `types.ts` y a `categories` en `projects/index.ts` (y, si quieres, un motivo gráfico en `components/projects/ProjectPlate.tsx`).
+`category` admite `innovacion`, `drones` o `robotica`. Para crear una categoría nueva, añádela al tipo `ProjectCategory` en `types.ts` y a `categories` en `projects/index.ts`.
 
 ## 7. Modificar la información personal
 
@@ -121,7 +121,7 @@ Mientras esté todo vacío, no se muestra nada.
 
 Lo mismo funciona en `public/images/awards/making-cities-2030/` y `public/images/awards/youlead/`.
 
-Mientras una carpeta esté vacía, la web muestra una ilustración técnica abstracta (nunca una foto inventada) o, directamente, oculta la galería.
+Mientras un proyecto no tenga fotografía, su capítulo de la portada queda en negro con el número del proyecto (nunca una foto inventada) y la galería no se muestra. Cuando añadas `portada.webp`, la foto ocupará el capítulo a sangre.
 
 ### Vídeos
 - **Archivo propio**: copia el `.mp4` o `.webm` en `public/videos/fpv/<slug>/` (por ejemplo `public/videos/fpv/fpv-drone-02/vuelo-montana.mp4`). Aparece automáticamente en el proyecto. Comprime los vídeos antes (idealmente menos de 20 MB).
@@ -167,9 +167,9 @@ El portafolio se centra en proyectos y concursos. No hay página «Sobre mí» n
 
 ## 12. Colores y tipografías
 
-- **Colores**: todas las variables están al principio de `src/app/globals.css` (bloques `:root, .light` y `.dark`). Paleta monocroma: blanco `#ffffff`, negro `#0c0c0c`, gris máquina `#6d6d6d` y reglas en gris calibración `#cecece`. Los capítulos negros usan la clase `dark` en la propia sección. El campo `accent` de cada proyecto vale `var(--fg)`.
-- **Tipografía**: Space Grotesk (variable `--font-tech`) para titulares en mayúsculas, cifras y navegación; Inter (variable `--font-body`) para el texto. Ambas en `src/app/layout.tsx` con `next/font/google`, en peso 400.
-- **Tema por defecto**: claro. Se cambia en `themeScript` (`src/components/layout/theme.tsx`).
+- **Colores**: variables al principio de `src/app/globals.css`. Blanco laboratorio `#ffffff`, negro Figure `#0c0c0c`, negro absoluto `#000000` (capítulos a sangre), gris máquina `#6d6d6d` y gris calibración `#cecece` (reglas de 1 px). Una sección con la clase `media` pasa a fondo negro con texto blanco.
+- **Tipografía**: Space Grotesk (sustituto de PP Neue Machina, variable `--font-machina-sub`) en peso 400 y mayúsculas para titulares, cifras y navegación; Inter (sustituto de Neue Haas Grotesk, variable `--font-haas`) para el texto y los botones. Clases de la escala: `t-display`, `t-stat`, `t-media`, `t-nav`, `t-heading`, `t-body-lg`, `t-body`, `t-button`.
+- Solo hay tema claro.
 
 Consulta `DESIGN.md` para el sistema visual completo.
 
