@@ -116,7 +116,6 @@ export function DroneSpecSheet({ current, headingLevel = 2 }: { current?: string
         {c.p.title}
       </Link>
     );
-  const same = (r: (typeof droneRows)[number]) => r.v1.v === r.v2.v;
 
   return (
     <section id="cara-a-cara" aria-labelledby="cara-a-cara-t" className="scroll-mt-24 py-20 md:py-28">
@@ -148,7 +147,7 @@ export function DroneSpecSheet({ current, headingLevel = 2 }: { current?: string
 
         {/* Ficha completa · escritorio */}
         <Reveal delay={0.1} y={24} className="mt-20 hidden md:block">
-          <table className="w-full border-collapse text-left">
+          <table className="w-full border-collapse border-b border-white/12 text-left">
             <caption className="sr-only">Especificaciones de los drones IGNIS-5 y ONYX</caption>
             <thead>
               <tr className="align-bottom">
@@ -169,17 +168,10 @@ export function DroneSpecSheet({ current, headingLevel = 2 }: { current?: string
               {droneRows.map((r, i) => (
                 <Reveal as="tr" key={r.label} delay={0.15 + i * 0.03} y={8} className={`${rule} align-baseline`}>
                   <th scope="row" className="t-label py-4 pr-6 font-semibold text-ash">
-                    <span className="inline-flex items-center gap-2">
-                      {r.label}
-                      {!same(r) && (
-                        <span aria-hidden className="font-mono text-spark">
-                          ≠
-                        </span>
-                      )}
-                    </span>
+                    {r.label}
                   </th>
                   {cols.map((c) => (
-                    <td key={c.key} className={`py-4 pr-6 font-mono text-[15px] ${same(r) ? "text-ash" : "text-bone"}`}>
+                    <td key={c.key} className={`py-4 pr-6 font-mono text-[15px] text-bone`}>
                       <Hl text={r[c.key].v} keys={r[c.key].keys} />
                     </td>
                   ))}
@@ -190,7 +182,7 @@ export function DroneSpecSheet({ current, headingLevel = 2 }: { current?: string
         </Reveal>
 
         {/* Ficha completa · móvil: cada especificación con los dos valores debajo */}
-        <div className="mt-16 md:hidden">
+        <div className="mt-16 border-b border-white/12 md:hidden">
           <div className="grid grid-cols-2 gap-4 pb-4">
             {cols.map((c) => (
               <p key={c.key}>
@@ -202,15 +194,10 @@ export function DroneSpecSheet({ current, headingLevel = 2 }: { current?: string
           <dl>
             {droneRows.map((r) => (
               <div key={r.label} className={`${rule} py-4`}>
-                <dt className="t-label flex items-center gap-2 text-ash">
+                <dt className="t-label text-ash">
                   {r.label}
-                  {!same(r) && (
-                    <span aria-hidden className="font-mono text-spark">
-                      ≠
-                    </span>
-                  )}
                 </dt>
-                <dd className={`mt-2 grid grid-cols-2 gap-4 font-mono text-[14px] ${same(r) ? "text-ash" : "text-bone"}`}>
+                <dd className={`mt-2 grid grid-cols-2 gap-4 font-mono text-[14px] text-bone`}>
                   {cols.map((c) => (
                     <span key={c.key}>
                       <span className="sr-only">{c.p.title}: </span>
@@ -222,10 +209,6 @@ export function DroneSpecSheet({ current, headingLevel = 2 }: { current?: string
             ))}
           </dl>
         </div>
-
-        <p className={`${rule} t-small pt-5 text-ash md:mt-0`}>
-          <span className="font-mono text-spark">≠</span> Configuración distinta en cada dron. En gris, lo que comparten.
-        </p>
       </Frame>
     </section>
   );

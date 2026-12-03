@@ -57,7 +57,7 @@ Excepción: **Geist Mono** solo para los datos de las fichas técnicas (componen
 | `ProjectIndex` | Nombres gigantes; al pasar el ratón, los demás se apagan y la pieza aparece junto al cursor. |
 | `StatRow` / `AwardList` | Cifras con contador y concursos con el premio en ámbar. |
 | `Gallery` | Imágenes con 24 px de radio; los recortes, sobre la placa de estudio. Visor a pantalla completa. |
-| `DroneSpecSheet` / `RobotSpecSheet` | Fichas técnicas tipo hoja de ingeniería: única excepción a «sin bordes», con líneas divisorias finas (blanco al 12 %). Datos en monoespaciada, valores clave en ámbar y marca ≠ en las filas que difieren. En móvil, cada especificación muestra sus dos valores debajo. |
+| `DroneSpecSheet` / `RobotSpecSheet` | Fichas técnicas tipo hoja de ingeniería: única excepción a «sin bordes», con líneas divisorias finas (blanco al 12 %). Datos en monoespaciada, valores clave en ámbar. En móvil, cada especificación muestra sus dos valores debajo. |
 | `Constellation` | Nube de triángulos que se forma al cargar, gira despacio y se aparta del cursor. |
 
 ## 5. Movimiento
