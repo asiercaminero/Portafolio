@@ -9,7 +9,7 @@ import { Frame, Label } from "@/components/ui/primitives";
 
 /**
  * Proyecto en dos columnas, alternando lados (zigzag).
- * - Foto recortada: la pieza flota sobre un halo violeta y una nube de partículas.
+ * - Foto recortada: la pieza flota bajo una luz de estudio neutra, con su sombra en el suelo.
  * - Foto o lámina completa: recorte de 24 px de radio, sin marco.
  * - Sin material: solo la nube de partículas. Nunca se inventa una imagen.
  */
@@ -52,7 +52,7 @@ export function ProjectFeature({
               {number} · {categories[project.category]} · {project.dateLabel}
             </Label>
           </Reveal>
-          <H id={`p-${project.slug}`} className="t-display mt-6 break-words text-[clamp(56px,7.5vw,112px)]">
+          <H id={`p-${project.slug}`} className={`t-display mt-6 whitespace-nowrap ${project.title.length > 7 ? "text-[clamp(48px,5.4vw,84px)]" : "text-[clamp(56px,7.5vw,112px)]"}`}>
             <Link href={href} className="transition-colors hover:text-mist">
               <SplitReveal text={project.title} stagger={0.05} />
             </Link>
@@ -99,8 +99,8 @@ function Visual({ visual, seed, priority }: { visual?: ImageAsset; seed: number;
     return (
       <>
         <div aria-hidden className="halo absolute inset-[-8%]" />
-        <div aria-hidden className="absolute inset-0 opacity-80">
-          <Constellation seed={seed} count={420} motes={30} spread={1.05} />
+        <div aria-hidden className="absolute inset-0 opacity-40">
+          <Constellation seed={seed} count={260} motes={24} spread={1.15} />
         </div>
         <FloatingPiece className="absolute inset-[6%]">
           <Image
@@ -109,7 +109,7 @@ function Visual({ visual, seed, priority }: { visual?: ImageAsset; seed: number;
             fill
             priority={priority}
             sizes="(min-width: 768px) 55vw, 100vw"
-            className="object-contain drop-shadow-[0_30px_60px_rgba(128,82,255,0.25)]"
+            className="object-contain drop-shadow-[0_0_24px_rgba(255,255,255,0.07)]"
           />
         </FloatingPiece>
       </>

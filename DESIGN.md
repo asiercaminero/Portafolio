@@ -22,7 +22,7 @@ Primero el trabajo y los logros; lo personal, casi al final.
 | Hueso | `#ffffff` | Titulares y texto principal |
 | Ceniza | `#9a9a9a` | Navegación inactiva, etiquetas secundarias |
 | Niebla | `#bdbdbd` | Texto de apoyo |
-| Iris | `#8052ff` | Solo el botón principal de cada vista y el halo de las piezas |
+| Iris | `#8052ff` | Solo el botón principal de cada vista  |
 | Chispa | `#ffb829` | Etiquetas, números de paso y premios |
 | Verde | `#15846e` | Final del degradado del logotipo |
 
@@ -51,10 +51,10 @@ Desviación: el texto va en peso 300 en lugar de 200 para que se lea bien sobre 
 | Componente | Descripción |
 |---|---|
 | `SiteHeader` | Transparente sobre el vacío; se oculta al bajar y vuelve al subir. Logotipo con triángulo violeta → verde, enlaces en ceniza y botón violeta «Contacto». |
-| `ProjectFeature` | Dos columnas alternas. Las fotos recortadas flotan sobre un halo violeta y una nube de partículas, siguen el scroll y se inclinan hacia el cursor. Nombre gigante, subtítulo, resumen y tres datos. |
+| `ProjectFeature` | Dos columnas alternas. Las fotos recortadas flotan bajo una luz de estudio neutra, con partículas tenues detrás, siguen el scroll y se inclinan hacia el cursor. Nombre gigante, subtítulo, resumen y tres datos. |
 | `ProjectIndex` | Nombres gigantes; al pasar el ratón, los demás se apagan y la pieza aparece junto al cursor. |
 | `StatRow` / `AwardList` | Cifras con contador y concursos con el premio en ámbar. |
-| `Gallery` | Imágenes con 24 px de radio; los recortes, sobre halo. Visor a pantalla completa. |
+| `Gallery` | Imágenes con 24 px de radio; los recortes, bajo luz neutra. Visor a pantalla completa. |
 | `Constellation` | Nube de triángulos que se forma al cargar, gira despacio y se aparta del cursor. |
 
 ## 5. Movimiento
@@ -63,4 +63,4 @@ Titulares que aparecen palabra a palabra, apariciones con desenfoque, contadores
 
 ## 6. Imágenes
 
-Solo material real. Las piezas recortadas nunca se colocan sobre paneles: flotan sobre el halo. Sin fotografía, se muestra solo la nube de partículas.
+Solo material real. Las piezas recortadas nunca se colocan sobre paneles: flotan bajo una luz de estudio neutra, sin color. Sin fotografía, se muestra solo la nube de partículas.

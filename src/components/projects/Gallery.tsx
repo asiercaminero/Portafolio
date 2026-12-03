@@ -7,7 +7,7 @@ import type { ImageAsset } from "@/content/types";
 
 /**
  * Galería: recortes de 24 px de radio sobre el vacío; las piezas recortadas
- * flotan sobre un halo violeta. Visor a pantalla completa. Teclado: ← → y Esc.
+ * flotan bajo una luz de estudio neutra. Visor a pantalla completa. Teclado: ← → y Esc.
  */
 export function Gallery({ images }: { images: ImageAsset[] }) {
   const [index, setIndex] = useState<number | null>(null);

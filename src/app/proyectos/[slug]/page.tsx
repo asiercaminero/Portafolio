@@ -175,7 +175,9 @@ async function ProjectContent({ params }: { params: PageProps<"/proyectos/[slug]
                 {number} / {total} · {categories[project.category]} · {project.dateLabel}
               </Label>
             </Reveal>
-            <h1 className="t-display mt-6 break-words">
+            <h1
+              className={`t-display mt-6 whitespace-nowrap ${project.title.length > 7 ? "text-[clamp(48px,5.6vw,88px)]" : "text-[clamp(56px,7vw,120px)]"}`}
+            >
               <SplitReveal text={project.title} immediate delay={0.1} stagger={0.05} />
             </h1>
             <Reveal immediate delay={0.35}>
@@ -191,8 +193,8 @@ async function ProjectContent({ params }: { params: PageProps<"/proyectos/[slug]
             {lead?.cutout ? (
               <>
                 <div aria-hidden className="halo absolute inset-[-10%]" />
-                <div aria-hidden className="absolute inset-0 opacity-80">
-                  <Constellation seed={Number(number) * 7} count={520} motes={30} spread={1.05} />
+                <div aria-hidden className="absolute inset-0 opacity-40">
+                  <Constellation seed={Number(number) * 7} count={300} motes={24} spread={1.15} />
                 </div>
                 <FloatingPiece className="absolute inset-[4%]" range={40}>
                   <Image src={lead.src} alt={lead.alt} fill priority sizes="(min-width: 768px) 50vw, 100vw" className="object-contain" />
