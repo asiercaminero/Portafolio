@@ -57,21 +57,18 @@ public/
   images/
     projects/<slug>/        Fotos de cada proyecto (WebP optimizado)
     awards/<id>/            Fotos de cada premio
-    interests/mountain/     Fotos de montaña
-    interests/alpinism/     Fotos de alpinismo
   videos/fpv/<slug>/        Vídeos de vuelo de cada dron
 scripts/optimize-images.mjs Conversión de originales a WebP
 src/
   app/                      Páginas (rutas en castellano)
   components/               Componentes reutilizables
   content/                  ← TODO EL CONTENIDO
-    profile.ts              Datos personales, textos «Sobre mí», idiomas, contacto
+    profile.ts              Nombre, presentación breve, idiomas y contacto
     projects/*.ts           Un archivo por proyecto + index.ts
     achievements.ts         Premios y reconocimientos
     education.ts            Formación y experiencia laboral
     skills.ts               Competencias
     timeline.ts             Hitos extra de la trayectoria
-    interests.ts            Intereses personales
     types.ts                Tipos de todos los campos
   lib/                      Configuración del sitio y resolución de imágenes
 ```
@@ -93,7 +90,7 @@ Campos disponibles (todos los opcionales se ocultan si no tienen contenido): `fa
 
 ## 7. Modificar la información personal
 
-Edita `src/content/profile.ts`: nombre, edad, titular, presentación, párrafos de «Sobre mí», valores e idiomas.
+Edita `src/content/profile.ts`: nombre, titular, presentación breve, idiomas y contacto.
 
 ### Contacto y redes
 En el mismo archivo, rellena `contact` (`email`, `linkedin`, `github`, `instagram`, `youtube`). En cuanto haya al menos un dato:
@@ -122,7 +119,7 @@ Mientras esté todo vacío, no se muestra nada.
      ```
    - Los nombres con un número delante (`01-frontal.webp`, `02-lateral.webp`) se ordenan por ese número y el número no aparece en el texto alternativo.
 
-Lo mismo funciona en `public/images/awards/making-cities-2030/`, `public/images/awards/youlead/`, `public/images/interests/mountain/` y `public/images/interests/alpinism/`.
+Lo mismo funciona en `public/images/awards/making-cities-2030/` y `public/images/awards/youlead/`.
 
 Mientras una carpeta esté vacía, la web muestra una ilustración técnica abstracta (nunca una foto inventada) o, directamente, oculta la galería.
 
@@ -164,13 +161,9 @@ En `src/content/achievements.ts` añade un objeto con `id`, `title`, `year`, `da
 
 Se mostrará en la página de Reconocimientos, en el proyecto relacionado y en la Trayectoria.
 
-## 11. Intereses personales
+## 11. Información personal
 
-La página de intereses está retirada para que el portafolio se centre en proyectos y concursos. Los datos siguen en `src/content/interests.ts`; para recuperarla habría que volver a crear `src/app/intereses/page.tsx` y añadirla al menú en `src/lib/site.ts`. Para la montaña,
-
-```ts
-entries: [{ title: "Nombre de la ascensión o ruta", date: "Mes y año", text: "…" }],
-```
+El portafolio se centra en proyectos y concursos. No hay página «Sobre mí» ni de intereses: la edad, las aficiones y otros datos personales se han retirado del contenido.
 
 ## 12. Colores y tipografías
 

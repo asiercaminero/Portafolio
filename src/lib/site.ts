@@ -14,8 +14,7 @@ export const nav: NavItem[] = [
   { href: "/proyectos", label: "Proyectos", primary: true },
   { href: "/reconocimientos", label: "Concursos", primary: true },
   { href: "/trayectoria", label: "Trayectoria", primary: true },
-  { href: "/sobre-mi", label: "Sobre mí", primary: true },
-  { href: "/formacion", label: "Formación" },
+  { href: "/formacion", label: "Formación", primary: true },
   { href: "/competencias", label: "Competencias" },
   ...(hasContact ? [{ href: "/contacto", label: "Contacto" }] : []),
 ];

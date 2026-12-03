@@ -41,7 +41,7 @@ Los **capítulos negros** (`#000`) se crean poniendo la clase `dark` en la secci
 
 ## 5. Composición de la portada
 
-Hero → ficha técnica → proyectos en capítulos negros → concursos → pie. La información personal (sobre mí, intereses) queda fuera de la portada.
+Hero → ficha técnica → proyectos en capítulos negros → concursos → pie. No hay páginas de información personal.
 
 ## 6. Movimiento y accesibilidad
 

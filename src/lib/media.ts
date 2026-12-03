@@ -1,7 +1,7 @@
 import "server-only";
 import fs from "node:fs";
 import path from "node:path";
-import type { Award, ImageAsset, Interest, Project, VideoAsset } from "@/content/types";
+import type { Award, ImageAsset, Project, VideoAsset } from "@/content/types";
 
 /**
  * Resolución de recursos multimedia en tiempo de compilación.
@@ -98,7 +98,3 @@ export function awardImages(award: Award) {
   return collectImages(award.images, [`/images/awards/${award.id}`], award.title);
 }
 
-export function interestImages(interest: Interest) {
-  const folders = (interest.folders ?? [interest.id]).map((f) => `/images/interests/${f}`);
-  return collectImages(interest.images, folders, interest.title);
-}

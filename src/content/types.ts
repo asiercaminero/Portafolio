@@ -155,15 +155,3 @@ export type TimelineEntry = {
   href?: string;
 };
 
-export type Interest = {
-  id: string;
-  title: string;
-  summary: string;
-  body?: string[];
-  images?: ImageAsset[];
-  /** Carpetas dentro de /public/images/interests de las que cargar fotos automáticamente. */
-  folders?: string[];
-  /** Entradas futuras: ascensiones, rutas, experiencias… */
-  entries?: { title: string; date?: string; text?: string; image?: ImageAsset }[];
-  relatedProjects?: string[];
-};
