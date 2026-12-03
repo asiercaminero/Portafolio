@@ -4,11 +4,11 @@ const esp32Robot: Project = {
   slug: "esp32-robot",
   title: "AXIOM-R1",
   subtitle: "Robot ESP32 con seguimiento de líneas, conducción autónoma y control manual",
-  tagline: "Un robot con dos personalidades: decide solo o obedece desde el navegador",
+  tagline: "Un robot, tres modos: sigue la línea, conduce solo u obedece desde el navegador",
   summary:
-    "Un robot móvil con ESP32 que sigue líneas y esquiva obstáculos por sí mismo, y que también se puede conducir desde una interfaz web. Montado prácticamente entero en casa.",
+    "Un robot móvil 4WD con ESP32 que sigue líneas, esquiva obstáculos por sí mismo y también se puede conducir desde una interfaz web. Montado prácticamente entero en casa.",
   description: [
-    "El reto del ciclo de Automatización y Robótica Industrial era construir un robot móvil capaz de moverse de dos maneras: tomando sus propias decisiones o siguiendo las órdenes de una persona.",
+    "El reto del ciclo de Automatización y Robótica Industrial era construir un robot móvil capaz de moverse de varias maneras: siguiendo una línea, tomando sus propias decisiones o siguiendo las órdenes de una persona.",
     "Aunque era un proyecto de clase, lo hice prácticamente todo de forma individual en casa, desde el montaje hasta las pruebas.",
   ],
   date: "2026-09",
@@ -41,19 +41,22 @@ const esp32Robot: Project = {
   facts: [
     { label: "Fecha", value: "Sep 2026" },
     { label: "Estudios", value: "Automatización y Robótica Industrial" },
-    { label: "Desarrollo", value: "Individual" },
     { label: "Microcontrolador", value: "ESP32" },
+    { label: "Chasis", value: "4WD · motores DC" },
+    { label: "Modos", value: "Manual, autónomo y seguidor de líneas" },
+    { label: "Desarrollo", value: "Individual" },
     { label: "Entorno", value: "Arduino IDE" },
-    { label: "Sensor", value: "Ultrasónico HC-SR04" },
+    { label: "Sensores", value: "HC-SR04 · QTR-8RC" },
+    { label: "Motores", value: "Controlador L298N" },
   ],
   sections: [
     {
+      title: "Seguidor de líneas",
+      list: ["Seguimiento de líneas con el sensor QTR-8RC."],
+    },
+    {
       title: "Modo autónomo",
-      list: [
-        "Seguimiento de líneas.",
-        "Detección de obstáculos.",
-        "Evasión de obstáculos con un sensor ultrasónico HC-SR04.",
-      ],
+      list: ["Detección de obstáculos.", "Evasión de obstáculos con un sensor ultrasónico HC-SR04."],
     },
     {
       title: "Modo manual",
@@ -67,7 +70,7 @@ const esp32Robot: Project = {
     },
   ],
   challenges: [
-    "Lo más difícil no fue que cada modo funcionara por separado, sino conseguir que el programa respondiera correctamente y que los dos modos de conducción convivieran sin pisarse.",
+    "Lo más difícil no fue que cada modo funcionara por separado, sino conseguir que el programa respondiera correctamente y que los distintos modos de conducción convivieran sin pisarse.",
   ],
   skills: [
     "Robótica móvil",
@@ -80,8 +83,8 @@ const esp32Robot: Project = {
     "Resolución de problemas",
     "Programación asistida por IA",
   ],
-  technologies: ["ESP32", "Arduino IDE", "HC-SR04", "Interfaz web"],
-  modules: ["robot-diagram"],
+  technologies: ["ESP32", "Arduino IDE", "HC-SR04", "QTR-8RC", "L298N", "Servomotor MG90", "Interfaz web"],
+  modules: ["robot-specs", "robot-diagram"],
   related: ["electrobump", "fpv-drone-02"],
 };
 

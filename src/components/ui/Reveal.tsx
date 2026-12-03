@@ -20,7 +20,7 @@ export function Reveal({
   children: ReactNode;
   delay?: number;
   className?: string;
-  as?: "div" | "li" | "section" | "article" | "p";
+  as?: "div" | "li" | "section" | "article" | "p" | "tr";
   immediate?: boolean;
   y?: number;
 }) {

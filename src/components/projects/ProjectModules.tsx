@@ -1,5 +1,3 @@
-import Link from "next/link";
-import { getProject } from "@/content/projects";
 import { Reveal } from "@/components/ui/Reveal";
 
 /**
@@ -47,8 +45,9 @@ export function EnergySteps() {
 /** Robot: entradas, procesamiento y salida en cada modo. */
 export function RobotModes() {
   const modes = [
-    { mode: "Modo autónomo", input: "Sensores de línea y ultrasonidos HC-SR04", process: "ESP32", output: "Sigue la línea y esquiva obstáculos" },
-    { mode: "Modo manual", input: "Órdenes desde una interfaz web", process: "ESP32", output: "Ejecuta las instrucciones de movimiento" },
+    { mode: "Seguidor de líneas", input: "Sensor de línea QTR-8RC", process: "ESP32", output: "L298N y motores DC: sigue la línea" },
+    { mode: "Modo autónomo", input: "Sensor de distancia HC-SR04", process: "ESP32", output: "L298N y motores DC: detecta y esquiva obstáculos" },
+    { mode: "Modo manual", input: "Órdenes desde una interfaz web", process: "ESP32", output: "L298N y motores DC: ejecuta las instrucciones de movimiento" },
   ];
   return (
     <>
@@ -75,63 +74,6 @@ export function RobotModes() {
       </div>
       <Note>Esquema conceptual. No representa el circuito eléctrico real.</Note>
     </>
-  );
-}
-
-/** Comparación entre los dos drones. Solo datos confirmados: no hay mediciones de rendimiento. */
-export function DroneComparison({ current }: { current: string }) {
-  const a = getProject("fpv-drone-01");
-  const b = getProject("fpv-drone-02");
-  if (!a || !b) return null;
-  const rows: { label: string; a: string; b: string }[] = [
-    { label: "Fecha", a: a.dateLabel, b: b.dateLabel },
-    { label: "Color", a: "Rojo y negro", b: "Negro" },
-    { label: "Tamaño", a: "5 pulgadas", b: "5 pulgadas" },
-    { label: "Vídeo", a: "Analógico", b: "Analógico" },
-    { label: "Firmware", a: "Betaflight", b: "Betaflight" },
-    { label: "Objetivo", a: "Aprender a construir y volar FPV", b: "Más potencia y fiabilidad" },
-    { label: "Punto de partida", a: "Investigación autodidacta", b: "Experiencia del primer montaje" },
-  ];
-  const head = (p: typeof a) =>
-    p.slug === current ? (
-      <span aria-current="page" className="text-bone">
-        {p.title}
-      </span>
-    ) : (
-      <Link href={`/proyectos/${p.slug}`} className="link-ghost text-mist hover:text-bone">
-        {p.title}
-      </Link>
-    );
-  return (
-    <div className="overflow-x-auto">
-      <table className="w-full min-w-[520px] border-collapse text-left">
-        <caption className="sr-only">Comparación entre los drones IGNIS-5 y ONYX</caption>
-        <thead>
-          <tr>
-            <th scope="col" className="t-label w-1/4 pb-6 pr-6 font-semibold text-ash">
-              Dato
-            </th>
-            <th scope="col" className="t-subheading pb-6 pr-6 font-normal">
-              {head(a)}
-            </th>
-            <th scope="col" className="t-subheading pb-6 font-normal">
-              {head(b)}
-            </th>
-          </tr>
-        </thead>
-        <tbody>
-          {rows.map((r) => (
-            <tr key={r.label} className="align-top">
-              <th scope="row" className="t-label py-3 pr-6 font-semibold text-ash">
-                {r.label}
-              </th>
-              <td className="t-body py-3 pr-6 text-mist">{r.a}</td>
-              <td className="t-body py-3 text-mist">{r.b}</td>
-            </tr>
-          ))}
-        </tbody>
-      </table>
-    </div>
   );
 }
 

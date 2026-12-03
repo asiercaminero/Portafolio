@@ -40,9 +40,14 @@ const fpvDrone01: Project = {
   ],
   facts: [
     { label: "Fecha", value: "4 jul 2025" },
+    { label: "Batería", value: "LiPo 6S · 1550 mAh" },
+    { label: "Motores", value: "AE2207 V2 · 1960 KV" },
+    { label: "ESC", value: "Argus 60 A" },
     { label: "Tamaño", value: "5 pulgadas" },
-    { label: "Color", value: "Rojo y negro" },
-    { label: "Vídeo", value: "Analógico" },
+    { label: "Peso", value: "645 g con GoPro" },
+    { label: "Controladora", value: "AxisFlying Argus F405" },
+    { label: "Radio", value: "ExpressLRS 2,4 GHz" },
+    { label: "Vídeo", value: "Analógico 5,8 GHz" },
     { label: "Firmware", value: "Betaflight" },
     { label: "Montaje", value: "Propio" },
     { label: "Componentes", value: "Selección propia" },
@@ -76,8 +81,8 @@ const fpvDrone01: Project = {
     "Integración de sistemas electrónicos",
     "Aprendizaje autodidacta",
   ],
-  technologies: ["Betaflight", "Vídeo analógico", "Soldadura"],
-  modules: ["drone-evolution"],
+  technologies: ["Betaflight", "ExpressLRS", "Vídeo analógico 5,8 GHz", "Soldadura"],
+  modules: ["drone-specs"],
   related: ["fpv-drone-02"],
 };
 

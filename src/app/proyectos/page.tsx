@@ -4,6 +4,7 @@ import { projectVisual } from "@/lib/media";
 import { Frame, PageIntro } from "@/components/ui/primitives";
 import { ProjectFeature } from "@/components/projects/ProjectFeature";
 import { ProjectIndex } from "@/components/projects/ProjectIndex";
+import { DroneSpecSheet, RobotSpecSheet } from "@/components/projects/TechSheets";
 
 export const metadata: Metadata = {
   title: "Proyectos",
@@ -38,6 +39,9 @@ export default function ProjectsPage() {
       {projects.map((p, i) => (
         <ProjectFeature key={p.slug} project={p} visual={projectVisual(p)} number={projectNumber(p.slug)} index={i} headingLevel={2} />
       ))}
+
+      <DroneSpecSheet />
+      <RobotSpecSheet />
     </>
   );
 }

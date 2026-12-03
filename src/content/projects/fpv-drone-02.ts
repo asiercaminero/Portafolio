@@ -40,9 +40,14 @@ const fpvDrone02: Project = {
   ],
   facts: [
     { label: "Fecha", value: "16 feb 2026" },
+    { label: "Batería", value: "LiPo 4S · 1500 mAh" },
+    { label: "Motores", value: "XING-E Pro 2306 · 2450 KV" },
+    { label: "ESC", value: "BLS 55 A · 4 en 1" },
     { label: "Tamaño", value: "5 pulgadas" },
-    { label: "Color", value: "Negro" },
-    { label: "Vídeo", value: "Analógico" },
+    { label: "Peso", value: "569 g" },
+    { label: "Controladora", value: "SpeedyBee F405 V4" },
+    { label: "Radio", value: "ExpressLRS 2,4 GHz" },
+    { label: "Vídeo", value: "Analógico 5,8 GHz" },
     { label: "Firmware", value: "Betaflight" },
     { label: "Montaje", value: "Propio" },
     { label: "Componentes", value: "Selección propia" },
@@ -78,8 +83,8 @@ const fpvDrone02: Project = {
     "Configuración básica de Betaflight",
     "Sistemas de vídeo analógico",
   ],
-  technologies: ["Betaflight", "Vídeo analógico", "RadioMaster Boxer", "Fat Shark Dominator V3"],
-  modules: ["drone-evolution", "fpv-equipment"],
+  technologies: ["Betaflight", "ExpressLRS", "Vídeo analógico 5,8 GHz", "RadioMaster Boxer", "Fat Shark Dominator V3"],
+  modules: ["drone-specs", "fpv-equipment"],
   related: ["fpv-drone-01"],
 };
 

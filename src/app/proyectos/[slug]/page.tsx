@@ -13,7 +13,8 @@ import { FloatingPiece, SplitReveal } from "@/components/fx/Interactive";
 import { Gallery } from "@/components/projects/Gallery";
 import { VideoGallery } from "@/components/projects/VideoGallery";
 import { AwardList } from "@/components/projects/AwardList";
-import { DroneComparison, EnergySteps, FpvEquipment, RobotModes, Steps } from "@/components/projects/ProjectModules";
+import { EnergySteps, FpvEquipment, RobotModes, Steps } from "@/components/projects/ProjectModules";
+import { DroneSpecSheet, RobotSpecSheet } from "@/components/projects/TechSheets";
 
 export function generateStaticParams() {
   return projects.map((p) => ({ slug: p.slug }));
@@ -126,8 +127,6 @@ async function ProjectContent({ params }: { params: PageProps<"/proyectos/[slug]
   if (project.learnings?.length)
     blocks.push({ id: "aprendizajes", title: "Aprendizajes", content: <SparkList items={project.learnings} /> });
 
-  if (modules.includes("drone-evolution"))
-    blocks.push({ id: "evolucion", title: "De un dron al siguiente", content: <DroneComparison current={project.slug} /> });
   if (modules.includes("fpv-equipment")) blocks.push({ id: "equipo", title: "Equipo de vuelo", content: <FpvEquipment /> });
 
   if (awards.length)
@@ -238,6 +237,10 @@ async function ProjectContent({ params }: { params: PageProps<"/proyectos/[slug]
           )}
         </Frame>
       </section>
+
+      {/* Fichas técnicas */}
+      {modules.includes("drone-specs") && <DroneSpecSheet current={project.slug} />}
+      {modules.includes("robot-specs") && <RobotSpecSheet />}
 
       {/* Documentación por bloques */}
       {blocks.map((b, i) => (

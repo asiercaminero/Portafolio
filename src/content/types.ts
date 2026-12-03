@@ -35,7 +35,7 @@ export type Fact = { label: string; value: string };
 export type ProjectCategory = "innovacion" | "drones" | "robotica";
 
 /** Bloques especiales que algunas páginas de proyecto pueden activar. */
-export type ProjectModule = "energy-flow" | "drone-evolution" | "fpv-equipment" | "robot-diagram";
+export type ProjectModule = "energy-flow" | "drone-specs" | "fpv-equipment" | "robot-specs" | "robot-diagram";
 
 export type ProjectSection = {
   title: string;
