@@ -27,7 +27,10 @@ export default function ProjectsPage() {
             <li key={p.slug} className="border-t border-calibration-gray">
               <Link href={`/proyectos/${p.slug}`} className="group grid items-baseline gap-2 py-5 sm:grid-cols-12 sm:gap-6">
                 <span className="t-nav tabular-nums text-machine-gray sm:col-span-1">{projectNumber(p.slug)}</span>
-                <span className="t-media group-hover:text-machine-gray sm:col-span-6">{p.title}</span>
+                <span className="sm:col-span-6">
+                  <span className="t-media block group-hover:text-machine-gray">{p.title}</span>
+                  {p.subtitle && <span className="t-nav mt-2 block text-machine-gray">{p.subtitle}</span>}
+                </span>
                 <span className="t-nav text-machine-gray sm:col-span-3">{categories[p.category]}</span>
                 <span className="t-nav text-machine-gray sm:col-span-2 sm:text-right">{p.dateLabel}</span>
               </Link>

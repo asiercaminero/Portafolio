@@ -2,7 +2,8 @@ import type { Project } from "../types";
 
 const fpvDrone01: Project = {
   slug: "fpv-drone-01",
-  title: "Primer dron FPV",
+  title: "IGNIS-5",
+  subtitle: "Dron FPV de 5″ negro con detalles rojos",
   tagline: "De una caja de piezas a un dron que vuela: mi primer montaje FPV",
   summary:
     "Un dron de 5 pulgadas en rojo y negro, construido pieza a pieza: investigué y elegí cada componente, lo monté, lo soldé y lo configuré con Betaflight.",

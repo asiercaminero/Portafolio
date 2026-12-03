@@ -48,6 +48,8 @@ export type Project = {
   slug: string;
   title: string;
   /** Frase corta bajo el título. */
+  /** Descripción técnica breve que acompaña al título. */
+  subtitle?: string;
   tagline: string;
   /** Descripción breve para tarjetas y metadatos. */
   summary: string;

@@ -207,6 +207,7 @@ async function ProjectContent({ params }: { params: PageProps<"/proyectos/[slug]
               <span>{project.dateLabel}</span>
             </p>
             <h1 className="t-display mt-8 text-[clamp(48px,6.4vw,104px)] text-balance">{project.title}</h1>
+            {project.subtitle && <p className="t-nav mt-5 text-machine-gray">{project.subtitle}</p>}
             <p className="t-body mt-8 max-w-[30rem] text-pretty">{project.tagline}</p>
             <p className="t-nav mt-8 text-machine-gray">
               {project.type} · {project.status}

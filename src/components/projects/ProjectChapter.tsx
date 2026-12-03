@@ -51,6 +51,7 @@ function LabChapter({ project, cover, number, total, priority = false }: Chapter
             <h3 id={`cap-${project.slug}`} className="t-media">
               {project.title}
             </h3>
+            {project.subtitle && <p className="t-nav mt-3 text-machine-gray">{project.subtitle}</p>}
             <p className="t-body-lg mt-4 text-pretty">{project.summary}</p>
             {facts.length > 0 && (
               <dl className="mt-8 border-b border-calibration-gray">
@@ -129,6 +130,7 @@ function MediaChapter({ project, cover, number, total, priority = false }: Chapt
           <h3 id={`cap-${project.slug}`} className="t-media">
             {project.title}
           </h3>
+          {project.subtitle && <p className="t-nav mt-3 text-muted">{project.subtitle}</p>}
           <p className="t-body-lg mt-4 text-pretty">{project.summary}</p>
           <p className="mt-6 flex flex-wrap items-center gap-x-8 gap-y-3">
             <span className="t-button underline-control group-hover:no-underline">Ver proyecto</span>

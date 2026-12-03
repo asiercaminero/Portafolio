@@ -2,7 +2,8 @@ import type { Project } from "../types";
 
 const esp32Robot: Project = {
   slug: "esp32-robot",
-  title: "Robot móvil con ESP32",
+  title: "AXIOM-R1",
+  subtitle: "Robot ESP32 con seguimiento de líneas, conducción autónoma y control manual",
   tagline: "Un robot con dos personalidades: decide solo o obedece desde el navegador",
   summary:
     "Un robot móvil con ESP32 que sigue líneas y esquiva obstáculos por sí mismo, y que también se puede conducir desde una interfaz web. Montado prácticamente entero en casa.",

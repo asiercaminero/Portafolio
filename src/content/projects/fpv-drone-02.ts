@@ -2,7 +2,8 @@ import type { Project } from "../types";
 
 const fpvDrone02: Project = {
   slug: "fpv-drone-02",
-  title: "Segundo dron FPV",
+  title: "ONYX",
+  subtitle: "Dron FPV de 5″ completamente negro",
   tagline: "Segunda versión: más potencia, más fiabilidad y todo lo aprendido con el primero",
   summary:
     "Un 5 pulgadas completamente negro. Mi segundo montaje, pensado desde el principio para ganar potencia y fiabilidad a partir de los aciertos y errores del primero.",
