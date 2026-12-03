@@ -1,7 +1,10 @@
 import { hasContact } from "@/content/profile";
 
-/** URL pública del sitio. Define NEXT_PUBLIC_SITE_URL en Vercel / Netlify. */
-export const siteUrl = (process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3000").replace(/\/$/, "");
+/**
+ * URL pública del sitio. Orden: NEXT_PUBLIC_SITE_URL si se define,
+ * después la dirección principal que Netlify da al compilar (URL) y, en local, localhost.
+ */
+export const siteUrl = (process.env.NEXT_PUBLIC_SITE_URL || process.env.URL || "http://localhost:3000").replace(/\/$/, "");
 
 export const siteName = "Asier Caminero";
 export const siteDescription =
