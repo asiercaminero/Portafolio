@@ -20,20 +20,20 @@ const fpvDrone01: Project = {
   featured: true,
   cover: {
     src: "/images/projects/fpv-drone-01/portada.webp",
-    alt: "Primer dron FPV, vista delantera, con la cámara FPV roja y la antena de vídeo.",
+    alt: "IGNIS-5, vista delantera, con la cámara FPV roja y la antena de vídeo.",
     ratio: 1.3333,
     cutout: true,
   },
   gallery: [
     {
       src: "/images/projects/fpv-drone-01/delantera-gopro.webp",
-      alt: "Primer dron FPV, vista delantera con una cámara GoPro montada.",
+      alt: "IGNIS-5, vista delantera con una cámara GoPro montada.",
       ratio: 1.4883,
       cutout: true,
     },
     {
       src: "/images/projects/fpv-drone-01/trasera.webp",
-      alt: "Primer dron FPV, vista trasera.",
+      alt: "IGNIS-5, vista trasera.",
       ratio: 1.5000,
       cutout: true,
     },

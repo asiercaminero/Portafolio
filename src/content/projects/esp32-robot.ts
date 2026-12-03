@@ -20,20 +20,20 @@ const esp32Robot: Project = {
   featured: true,
   cover: {
     src: "/images/projects/esp32-robot/portada.webp",
-    alt: "Robot móvil con ESP32, vista delantera izquierda, con el sensor de ultrasonidos y el chasis transparente.",
+    alt: "AXIOM-R1, vista delantera izquierda, con el sensor de ultrasonidos y el chasis transparente.",
     ratio: 1.2725,
     cutout: true,
   },
   gallery: [
     {
       src: "/images/projects/esp32-robot/delantera-derecha.webp",
-      alt: "Robot móvil con ESP32, vista delantera derecha.",
+      alt: "AXIOM-R1, vista delantera derecha.",
       ratio: 1.3333,
       cutout: true,
     },
     {
       src: "/images/projects/esp32-robot/trasera.webp",
-      alt: "Robot móvil con ESP32, vista trasera.",
+      alt: "AXIOM-R1, vista trasera.",
       ratio: 1.3333,
       cutout: true,
     },
