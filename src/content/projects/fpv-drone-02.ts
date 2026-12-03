@@ -1,0 +1,65 @@
+import type { Project } from "../types";
+
+const fpvDrone02: Project = {
+  slug: "fpv-drone-02",
+  title: "Segundo dron FPV",
+  tagline: "Segunda versión: más potencia, más fiabilidad y todo lo aprendido con el primero",
+  summary:
+    "Un 5 pulgadas completamente negro. Mi segundo montaje, pensado desde el principio para ganar potencia y fiabilidad a partir de los aciertos y errores del primero.",
+  description: [
+    "El primer dron me enseñó lo que funcionaba y lo que podía mejorar. Con esa experiencia decidí construir un segundo modelo con un objetivo claro: más potencia y más fiabilidad.",
+    "No fue repetir el proceso, sino mejorarlo. Volví a investigar y a elegir personalmente cada componente, esta vez sabiendo qué preguntas hacerme.",
+  ],
+  date: "2026-02-16",
+  dateLabel: "16 de febrero de 2026",
+  category: "drones",
+  type: "Proyecto personal",
+  status: "Construido",
+  accent: "var(--fg)",
+  featured: true,
+  facts: [
+    { label: "Fecha", value: "16 feb 2026" },
+    { label: "Tamaño", value: "5 pulgadas" },
+    { label: "Color", value: "Negro" },
+    { label: "Vídeo", value: "Analógico" },
+    { label: "Firmware", value: "Betaflight" },
+    { label: "Montaje", value: "Propio" },
+    { label: "Componentes", value: "Selección propia" },
+  ],
+  process: [
+    { title: "Nueva investigación", text: "Revisar componentes con un objetivo claro: potencia y fiabilidad." },
+    { title: "Selección de componentes", text: "Elección personal, esta vez con la experiencia del primer montaje." },
+    { title: "Montaje y conexiones", text: "Ensamblaje y cableado, más limpio y ordenado." },
+    { title: "Soldadura", text: "Soldadura de todas las conexiones electrónicas." },
+    { title: "Configuración", text: "Configuración en Betaflight y listo para volar." },
+  ],
+  sections: [
+    {
+      title: "Reparaciones y modificaciones",
+      body: [
+        "Quien vuela FPV sabe que tarde o temprano toca reparar. Y cada reparación es también una forma de aprender. Con ambos drones he hecho reparaciones y modificaciones como estas:",
+      ],
+      list: [
+        "Sustitución de motores.",
+        "Sustitución de cámaras FPV.",
+        "Sustitución de transmisores de vídeo (VTX).",
+        "Mantenimiento de componentes electrónicos.",
+        "Modificaciones del montaje.",
+      ],
+    },
+  ],
+  skills: [
+    "Selección de componentes",
+    "Soldadura electrónica",
+    "Montaje",
+    "Reparación",
+    "Mantenimiento",
+    "Configuración básica de Betaflight",
+    "Sistemas de vídeo analógico",
+  ],
+  technologies: ["Betaflight", "Vídeo analógico", "RadioMaster Boxer", "Fat Shark Dominator V3"],
+  modules: ["drone-evolution", "fpv-equipment"],
+  related: ["fpv-drone-01"],
+};
+
+export default fpvDrone02;

@@ -1,0 +1,227 @@
+@import "tailwindcss";
+
+/* ──────────────────────────────────────────────────────────────
+   Sistema de diseño · «Dossier técnico»
+   Lienzo blanco de laboratorio, texto negro exacto y titulares
+   técnicos en mayúsculas. Sin color: la jerarquía la dan la escala,
+   las reglas de 1 px y los capítulos negros a sangre.
+   Documentado en DESIGN.md.
+   ────────────────────────────────────────────────────────────── */
+
+@custom-variant dark (&:where(.dark, .dark *));
+@custom-variant light (&:where(.light, .light *));
+
+:root,
+.light {
+  color-scheme: light;
+  --bg: #ffffff; /* blanco laboratorio */
+  --bg-2: #ffffff;
+  --bg-3: #f2f2f2; /* fondo de láminas */
+  --fg: #0c0c0c; /* negro Figure */
+  --fg-2: #3a3a3a;
+  --fg-3: #6d6d6d; /* gris máquina */
+  --line: #cecece; /* gris calibración */
+  --line-strong: #9a9a9a;
+  --line-soft: #e6e6e6;
+  --accent: #0c0c0c;
+  --accent-fg: #ffffff;
+  --accent-text: #0c0c0c;
+  --spark: #0c0c0c;
+  --verdant: #0c0c0c;
+  --p-violet: #0c0c0c;
+  --p-amber: #6d6d6d;
+  --p-teal: #9a9a9a;
+  --p-magenta: #0c0c0c;
+  --p-blue: #6d6d6d;
+}
+
+/* Capítulos negros (y tema oscuro) */
+.dark {
+  color-scheme: dark;
+  --bg: #000000;
+  --bg-2: #000000;
+  --bg-3: #0c0c0c;
+  --fg: #ffffff;
+  --fg-2: #c8c8c8;
+  --fg-3: #9a9a9a;
+  --line: #2e2e2e;
+  --line-strong: #5a5a5a;
+  --line-soft: #1a1a1a;
+  --accent: #ffffff;
+  --accent-fg: #0c0c0c;
+  --accent-text: #ffffff;
+  --spark: #ffffff;
+  --verdant: #ffffff;
+  --p-violet: #ffffff;
+  --p-amber: #9a9a9a;
+  --p-teal: #c8c8c8;
+  --p-magenta: #ffffff;
+  --p-blue: #9a9a9a;
+}
+
+@theme inline {
+  --color-bg: var(--bg);
+  --color-bg-2: var(--bg-2);
+  --color-bg-3: var(--bg-3);
+  --color-line: var(--line);
+  --color-line-strong: var(--line-strong);
+  --color-line-soft: var(--line-soft);
+  --color-fg: var(--fg);
+  --color-fg-2: var(--fg-2);
+  --color-fg-3: var(--fg-3);
+  --color-accent: var(--accent);
+  --color-accent-fg: var(--accent-fg);
+  --color-accent-text: var(--accent-text);
+  --color-spark: var(--spark);
+  --color-verdant: var(--verdant);
+  --font-sans: var(--font-body), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-tech), ui-monospace, monospace;
+  --font-display: var(--font-tech), ui-sans-serif, system-ui, sans-serif;
+  --ease-out-soft: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@layer base {
+  html {
+    background: var(--bg);
+    color: var(--fg);
+    -webkit-text-size-adjust: 100%;
+    scroll-behavior: smooth;
+    scroll-padding-top: 6rem;
+  }
+  body {
+    background: transparent;
+    color: var(--fg);
+    font-family: var(--font-sans);
+    font-weight: 400;
+    letter-spacing: -0.01em;
+    text-rendering: optimizeLegibility;
+  }
+  strong,
+  b {
+    font-weight: 500;
+  }
+  ::selection {
+    background: var(--fg);
+    color: var(--bg);
+  }
+  :focus-visible {
+    outline: 1px solid var(--fg);
+    outline-offset: 3px;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.001ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.001ms !important;
+    }
+  }
+}
+
+@layer components {
+  /* Etiqueta técnica: navegación, fechas, índices (mayúsculas, 400) */
+  .label {
+    font-family: var(--font-display);
+    font-weight: 400;
+    font-size: 0.8125rem;
+    line-height: 1.1;
+    letter-spacing: 0.02em;
+    text-transform: uppercase;
+    color: var(--fg-3);
+  }
+  /* Titular técnico: mayúsculas, peso 400, interlineado 1 */
+  .display {
+    font-family: var(--font-display);
+    font-weight: 400;
+    text-transform: uppercase;
+    letter-spacing: -0.02em;
+    line-height: 0.98;
+  }
+  /* Encabezado editorial: grotesca en minúsculas, tranquilo */
+  .heading {
+    font-weight: 400;
+    letter-spacing: -0.01em;
+    line-height: 1.15;
+  }
+  /* Texto de lectura */
+  .lede {
+    font-weight: 400;
+    font-size: 1.0625rem;
+    line-height: 1.6;
+    letter-spacing: -0.01em;
+    color: var(--fg-2);
+  }
+  .prose-body p + p {
+    margin-top: 1.1em;
+  }
+  .hairline {
+    border-color: var(--line);
+  }
+  .link-underline {
+    background-image: linear-gradient(currentColor, currentColor);
+    background-size: 0% 1px;
+    background-position: 0 100%;
+    background-repeat: no-repeat;
+    transition: background-size 0.35s var(--ease-out-soft);
+  }
+  .link-underline:hover,
+  .link-underline:focus-visible {
+    background-size: 100% 1px;
+  }
+  .text-outline {
+    color: transparent;
+    -webkit-text-stroke: 1px var(--fg-3);
+  }
+  .spotlight {
+    position: relative;
+  }
+  .marquee-track {
+    animation: marquee var(--marquee-speed, 40s) linear infinite;
+  }
+  .marquee:hover .marquee-track {
+    animation-play-state: paused;
+  }
+  .pulse-dot {
+    animation: pulse-dot 2.4s ease-out infinite;
+  }
+}
+
+@layer utilities {
+  .text-balance {
+    text-wrap: balance;
+  }
+  .text-pretty {
+    text-wrap: pretty;
+  }
+}
+
+@keyframes marquee {
+  to { transform: translateX(-50%); }
+}
+@keyframes pulse-dot {
+  0% { outline: 0 solid color-mix(in srgb, var(--p, var(--spark)) 70%, transparent); outline-offset: 0; }
+  100% { outline: 8px solid transparent; outline-offset: 2px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .marquee-track, .pulse-dot { animation: none !important; }
+}
+
+/* Animaciones de las láminas de proyecto */
+.plate-spin { transform-box: fill-box; transform-origin: center; animation: spin 14s linear infinite; }
+.plate-spin-fast { transform-box: fill-box; transform-origin: center; animation: spin 0.9s linear infinite; opacity: 0; transition: opacity .4s; }
+.group:hover .plate-spin-fast { opacity: .6; }
+.plate-bar { transform-box: fill-box; transform-origin: bottom; animation: bar 2.2s ease-in-out infinite; }
+.plate-dash { animation: dash 3s linear infinite; }
+.plate-ping { animation: ping-op 1.8s ease-in-out infinite; }
+@keyframes spin { to { transform: rotate(360deg); } }
+@keyframes bar { 0%, 100% { transform: scaleY(1); } 50% { transform: scaleY(0.55); } }
+@keyframes dash { to { stroke-dashoffset: -40; } }
+@keyframes ping-op { 0%, 100% { opacity: .2; } 50% { opacity: 1; } }
+@media (prefers-reduced-motion: reduce) {
+  .plate-spin, .plate-spin-fast, .plate-bar, .plate-dash, .plate-ping { animation: none !important; }
+}
