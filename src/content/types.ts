@@ -110,7 +110,7 @@ export type Education = {
   title: string;
   center: string;
   status: string;
-  kind: "Formación Profesional" | "Bachillerato" | "Formación complementaria" | string;
+  kind?: "Formación Profesional" | "Bachillerato" | "Formación complementaria" | string;
   language?: string;
   /** Solo si se conocen. No inventar fechas. */
   period?: string;

@@ -21,7 +21,7 @@ const manual: TimelineEntry[] = [
     date: "9999",
     dateLabel: "Actualidad",
     kind: "formacion",
-    title: "Automatización y Robótica Industrial",
+    title: "Grado Superior en Automatización y Robótica Industrial",
     description: "Cursando en FP Barakaldo y sumando base técnica con cada proyecto.",
     href: "/#formacion",
   },

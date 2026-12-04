@@ -3,9 +3,8 @@ import type { Education, Experience } from "./types";
 export const education: Education[] = [
   {
     id: "automatizacion-robotica",
-    title: "Automatización y Robótica Industrial",
+    title: "Grado Superior en Automatización y Robótica Industrial",
     center: "FP Barakaldo",
-    kind: "Formación Profesional",
     status: "Cursando actualmente",
     language: "Euskera",
     description: [
