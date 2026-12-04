@@ -16,7 +16,7 @@ export const profile = {
   languages: [
     { name: "Castellano", level: "Nativo" },
     { name: "Euskera", level: "Nivel B1", note: "Curso mis estudios actuales en euskera." },
-    { name: "Inglés", level: "Nivel B1", note: "Nivel correspondiente al Bachillerato." },
+    { name: "Inglés", level: "Nivel B1" },
   ],
 
   /** Deja en blanco ("") lo que no quieras mostrar. */
