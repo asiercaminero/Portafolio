@@ -22,7 +22,7 @@ const manual: TimelineEntry[] = [
     dateLabel: "Actualidad",
     kind: "formacion",
     title: "Grado Superior en Automatización y Robótica Industrial",
-    description: "Cursando en FP Barakaldo y sumando base técnica con cada proyecto.",
+    description: "Cursando en FP Barakaldo LH y sumando base técnica con cada proyecto.",
     href: "/#formacion",
   },
 ];

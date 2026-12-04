@@ -4,7 +4,7 @@ export const education: Education[] = [
   {
     id: "automatizacion-robotica",
     title: "Grado Superior en Automatización y Robótica Industrial",
-    center: "FP Barakaldo",
+    center: "FP Barakaldo LH",
     status: "Cursando actualmente",
     language: "Euskera",
     description: [
@@ -27,7 +27,7 @@ export const education: Education[] = [
   {
     id: "prl",
     title: "Prevención de Riesgos Laborales",
-    center: "FP Barakaldo",
+    center: "FP Barakaldo LH",
     kind: "Formación complementaria",
     status: "45 horas · integrada en el ciclo",
     description: [
