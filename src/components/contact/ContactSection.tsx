@@ -25,8 +25,7 @@ export function ContactSection({ inline = false }: { inline?: boolean }) {
             </h1>
           )}
           <Reveal immediate={!inline} delay={0.4} className="mt-10">
-            <p className="t-body max-w-[26rem] text-mist">Para colaborar, preguntar por un proyecto o proponer una idea.</p>
-            <a href={`mailto:${email}`} className="t-title link-ghost mt-8 inline-block break-all text-bone">
+            <a href={`mailto:${email}`} className="t-title link-ghost inline-block break-all text-bone">
               {email}
             </a>
             {others.length > 0 && (

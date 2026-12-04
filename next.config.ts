@@ -12,7 +12,7 @@ const nextConfig: NextConfig = {
       { source: "/competencias", destination: "/#competencias", permanent: false },
       { source: "/sobre-mi", destination: "/#sobre-mi", permanent: false },
       { source: "/formacion", destination: "/#formacion", permanent: false },
-      { source: "/trayectoria", destination: "/#trayectoria", permanent: false },
+      { source: "/trayectoria", destination: "/#sobre-mi", permanent: false },
       { source: "/contacto", destination: "/#contacto", permanent: false },
     ];
   },

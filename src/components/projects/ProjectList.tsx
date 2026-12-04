@@ -73,8 +73,9 @@ export function ProjectList({
                   ))}
                   {awards > 0 && <span className="t-label text-spark">{awards} premios · en equipo</span>}
                 </span>
-                <span aria-hidden className="t-heading text-spark transition-transform duration-300 group-hover:translate-x-1.5">
-                  →
+                <span aria-hidden className="inline-flex items-center gap-3 text-spark">
+                  <span className="t-nav whitespace-nowrap">Ver proyecto</span>
+                  <span className="t-heading transition-transform duration-300 group-hover:translate-x-1.5">→</span>
                 </span>
               </span>
             </Link>

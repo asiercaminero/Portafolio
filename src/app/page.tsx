@@ -3,20 +3,16 @@ import { projects, getProject } from "@/content/projects";
 import { awards } from "@/content/achievements";
 import { profile, hasContact } from "@/content/profile";
 import { education, experience } from "@/content/education";
-import { timeline, timelineKinds } from "@/content/timeline";
-import type { TimelineEntry } from "@/content/types";
 import { Button, Chips, Frame, GhostLink, Label, SectionHead } from "@/components/ui/primitives";
 import { Reveal } from "@/components/ui/Reveal";
 import { Constellation } from "@/components/fx/Constellation";
-import { Magnetic, Marquee, ScrollText, Spark, SplitReveal } from "@/components/fx/Interactive";
+import { Magnetic, Marquee, ScrollText, SplitReveal } from "@/components/fx/Interactive";
 import { ProjectList } from "@/components/projects/ProjectList";
 import { AwardShowcase } from "@/components/projects/AwardShowcase";
 import { StatRow } from "@/components/projects/AwardList";
 import { SkillGroups } from "@/components/home/SkillGroups";
 import { ContactSection } from "@/components/contact/ContactSection";
 import { HashScroll } from "@/components/home/HashScroll";
-
-const kindIndex: Record<TimelineEntry["kind"], number> = { proyecto: 0, reconocimiento: 1, formacion: 2, experiencia: 3, personal: 4 };
 
 /**
  * Todo el portafolio en una sola página, hacia abajo.
@@ -65,8 +61,7 @@ export default function HomePage() {
       <section id="proyectos" aria-labelledby="proyectos-t" className="scroll-mt-24 py-20 md:py-28">
         <Frame>
           <SectionHead id="proyectos-t" label={`Proyectos · ${String(projects.length).padStart(2, "0")}`} title="Del primer boceto al primer vuelo.">
-            {drones} drones, un robot y una idea de energía urbana. Cada proyecto empieza donde terminó el anterior: entra en
-            cualquiera para ver fotos, ficha técnica y todo el proceso.
+            {drones} drones, un robot y una idea de energía urbana.
           </SectionHead>
           <div className="mt-14 md:mt-20">
             <ProjectList projects={projects} />
@@ -78,8 +73,7 @@ export default function HomePage() {
       <section id="concursos" aria-labelledby="concursos-t" className="scroll-mt-24 py-20 md:py-28">
         <Frame>
           <SectionHead id="concursos-t" label="Concursos · en equipo" title="Dos concursos, dos premios.">
-            Con Electrobump, badenes que aprovechan la energía del paso de los coches, competimos en Bilbao y en Valencia.
-            Lo desarrollamos cuatro estudiantes de Bachillerato en La Salle Bilbao: los reconocimientos son de los cuatro.
+            Con Electrobump, junto a tres compañeros de Bachillerato. Los premios son de los cuatro.
           </SectionHead>
           <div className="mt-14 md:mt-20">
             <StatRow
@@ -99,17 +93,14 @@ export default function HomePage() {
       {/* ── Competencias ── */}
       <section id="competencias" aria-labelledby="competencias-t" className="scroll-mt-24 py-20 md:py-28">
         <Frame>
-          <SectionHead id="competencias-t" label="Competencias" title="Lo que sé hacer, y lo que estoy aprendiendo.">
-            Sin porcentajes ni barras: cada competencia indica si la he aplicado en un proyecto, si es básica o si la estoy
-            aprendiendo en el ciclo.
-          </SectionHead>
+          <SectionHead id="competencias-t" label="Competencias" title="Lo que sé hacer, y lo que estoy aprendiendo." />
           <div className="mt-14 md:mt-16">
             <SkillGroups />
           </div>
         </Frame>
       </section>
 
-      {/* ── Sobre mí: formación, idiomas y trayectoria ── */}
+      {/* ── Sobre mí: formación e idiomas ── */}
       <section id="sobre-mi" aria-labelledby="sobre-t" className="scroll-mt-24 py-20 md:py-28">
         <Frame>
           <div className="grid gap-10 md:grid-cols-12">
@@ -121,7 +112,7 @@ export default function HomePage() {
             </div>
             <ScrollText
               className="t-subheading text-balance md:col-span-8"
-              text="Estudio Automatización* y* Robótica* Industrial* y aprendo como mejor sé: con las manos dentro del proyecto. Monto y reparo mis propios drones, he construido un robot con ESP32 y, en equipo, llevamos una idea de energía urbana a dos concursos."
+              text="Estudio Automatización* y* Robótica* Industrial* y aprendo con las manos dentro del proyecto: drones, un robot y una idea que llegó a dos concursos."
             />
           </div>
 
@@ -137,7 +128,6 @@ export default function HomePage() {
                       {[e.center, e.kind, e.status, e.language && `En ${e.language.toLowerCase()}`, e.period].filter(Boolean).join(" · ")}
                     </p>
                     <p className="t-subheading mt-3">{e.title}</p>
-                    {e.description?.[0] && <p className="t-body mt-4 max-w-[40rem] text-mist text-pretty">{e.description[0]}</p>}
                     {e.areas && <Chips items={e.areas} className="mt-5" />}
                     {related.length > 0 && (
                       <p className="mt-5 flex flex-wrap gap-x-6 gap-y-2">
@@ -177,34 +167,6 @@ export default function HomePage() {
                 </Reveal>
               ))}
             </dl>
-          </div>
-
-          {/* Trayectoria */}
-          <div id="trayectoria" className="mt-20 grid scroll-mt-24 gap-10 md:mt-24 md:grid-cols-12">
-            <h3 className="t-heading md:col-span-4">Trayectoria</h3>
-            <ol className="md:col-span-8">
-              {timeline.map((e) => (
-                <Reveal
-                  as="li"
-                  key={`${e.date}-${e.title}`}
-                  y={12}
-                  className="grid grid-cols-[4.5rem_20px_1fr] items-baseline gap-x-4 border-b border-white/12 py-5 first:pt-0"
-                >
-                  <span className="t-label tabular-nums text-ash">{e.date === "9999" ? "Hoy" : e.date.slice(0, 4)}</span>
-                  <Spark index={kindIndex[e.kind]} className="h-3.5 w-3.5 translate-y-0.5" />
-                  <span>
-                    <span className="t-label block text-spark">{timelineKinds[e.kind]}</span>
-                    {e.href ? (
-                      <Link href={e.href} className="t-title link-ghost mt-2 inline-block text-bone">
-                        {e.title}
-                      </Link>
-                    ) : (
-                      <span className="t-title mt-2 block">{e.title}</span>
-                    )}
-                  </span>
-                </Reveal>
-              ))}
-            </ol>
           </div>
         </Frame>
       </section>
