@@ -7,7 +7,7 @@ import { Reveal } from "@/components/ui/Reveal";
 
 /**
  * Lista de proyectos a lo ancho, con líneas finas entre filas.
- * - variant "plain": número, nombre grande, una frase y dos datos clave.
+ * - variant "plain": número, nombre grande, una frase y, si los hay, los premios.
  * - variant "thumb": lo mismo con una miniatura de la pieza a la izquierda.
  */
 export function ProjectList({
@@ -24,7 +24,6 @@ export function ProjectList({
     <ol className="border-t border-white/12">
       {projects.map((p, i) => {
         const visual = variant === "thumb" ? projectVisual(p) : undefined;
-        const facts = (p.facts ?? []).filter((f) => !/fecha|año|estudios|tipo|centro|etapa/i.test(f.label)).slice(0, 2);
         const awards = p.awards?.length ?? 0;
         return (
           <Reveal as="li" key={p.slug} delay={i * 0.05} y={16} className="border-b border-white/12">
@@ -65,14 +64,7 @@ export function ProjectList({
               <span
                 className={`flex flex-wrap items-center gap-x-6 gap-y-2 md:justify-end md:text-right ${variant === "thumb" ? "col-span-2 md:col-span-1" : ""}`}
               >
-                <span className="grid gap-1.5">
-                  {facts.map((f) => (
-                    <span key={f.label} className="font-mono text-[13px] text-mist">
-                      <span className="text-ash">{f.label}</span> {f.value}
-                    </span>
-                  ))}
-                  {awards > 0 && <span className="t-label text-spark">{awards} premios · en equipo</span>}
-                </span>
+                {awards > 0 && <span className="t-label text-spark">{awards} premios · en equipo</span>}
                 <span aria-hidden className="inline-flex items-center gap-3 text-spark">
                   <span className="t-nav whitespace-nowrap">Ver proyecto</span>
                   <span className="t-heading transition-transform duration-300 group-hover:translate-x-1.5">→</span>
