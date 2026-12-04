@@ -167,7 +167,6 @@ export default function HomePage() {
           <div className="mt-20 grid gap-10 md:mt-24 md:grid-cols-12">
             <div className="md:col-span-4">
               <h3 className="t-heading">Idiomas</h3>
-              <p className="t-small mt-3 text-ash">{profile.languagesNote}</p>
             </div>
             <dl className="grid gap-8 sm:grid-cols-3 md:col-span-8">
               {profile.languages.map((l, i) => (

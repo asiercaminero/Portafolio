@@ -15,10 +15,9 @@ export const profile = {
 
   languages: [
     { name: "Castellano", level: "Nativo" },
-    { name: "Euskera", level: "B1 aproximado", note: "Curso mis estudios actuales en euskera." },
-    { name: "Inglés", level: "B1 aproximado", note: "Nivel correspondiente al Bachillerato." },
+    { name: "Euskera", level: "Nivel B1", note: "Curso mis estudios actuales en euskera." },
+    { name: "Inglés", level: "Nivel B1", note: "Nivel correspondiente al Bachillerato." },
   ],
-  languagesNote: "Niveles orientativos, sin certificación oficial.",
 
   /** Deja en blanco ("") lo que no quieras mostrar. */
   contact: {

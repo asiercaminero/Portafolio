@@ -57,16 +57,6 @@ export const skillGroups: SkillGroup[] = [
     ],
   },
   {
-    id: "sistemas",
-    title: "Sistemas y bases de datos",
-    note: "Conocimientos adquiridos durante la formación académica.",
-    skills: [
-      { name: "VirtualBox", level: "formacion" },
-      { name: "Ubuntu", level: "formacion" },
-      { name: "DBeaver", level: "formacion" },
-    ],
-  },
-  {
     id: "ofimatica",
     title: "Ofimática",
     skills: [{ name: "LibreOffice", level: "practica" }],
