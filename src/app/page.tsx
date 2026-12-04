@@ -170,7 +170,7 @@ export default function HomePage() {
       {/* ── Contacto ── */}
       {hasContact && (
         <div className="relative overflow-hidden">
-          <div aria-hidden className="absolute inset-0 opacity-50">
+          <div aria-hidden className="absolute inset-0 opacity-40 md:right-[40%]">
             <Constellation seed={29} count={700} motes={60} spread={1.2} />
           </div>
           <div className="relative">
