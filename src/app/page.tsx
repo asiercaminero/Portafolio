@@ -19,8 +19,6 @@ import { HashScroll } from "@/components/home/HashScroll";
  * El menú de arriba salta a cada sección; solo los proyectos tienen página propia.
  */
 export default function HomePage() {
-  const drones = projects.filter((p) => p.category === "drones").length;
-
   return (
     <>
       <HashScroll />
@@ -60,9 +58,7 @@ export default function HomePage() {
       {/* ── Proyectos ── */}
       <section id="proyectos" aria-labelledby="proyectos-t" className="scroll-mt-24 py-20 md:py-28">
         <Frame>
-          <SectionHead id="proyectos-t" label={`Proyectos · ${String(projects.length).padStart(2, "0")}`} title="Del primer boceto al primer vuelo.">
-            {drones} drones, un robot y una idea de energía urbana.
-          </SectionHead>
+          <SectionHead id="proyectos-t" label={`Proyectos · ${String(projects.length).padStart(2, "0")}`} title="Del primer boceto al primer vuelo." />
           <div className="mt-14 md:mt-20">
             <ProjectList projects={projects} />
           </div>
@@ -112,7 +108,7 @@ export default function HomePage() {
             </div>
             <ScrollText
               className="t-subheading text-balance md:col-span-8"
-              text="Estudio Automatización* y* Robótica* Industrial* y aprendo con las manos dentro del proyecto: drones, un robot y una idea que llegó a dos concursos."
+              text="Estudio Automatización* y* Robótica* Industrial* y aprendo con las manos dentro del proyecto."
             />
           </div>
 
